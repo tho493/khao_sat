@@ -3,420 +3,750 @@
 @section('title', 'Trang chủ')
 
 @section('content')
-    <section class="relative overflow-hidden w-full min-h-screen flex items-center justify-center pt-24 pb-12 lg:pt-20"
-        style="background: radial-gradient(circle at top right, #2a76c9, #174a7e);">
-        <!-- Font Inter -->
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
+    @php
+        $surveys = $dotKhaoSats ?? collect();
+        $totalActiveSurveys = $surveys->count();
+        $totalResponses = $surveys->sum('responses_count');
+        $nextClosingSurvey = $surveys->first();
 
-            .glow-nhe {
-                box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
-            }
+        $defaultFaqs = collect([
+            (object) [
+                'question' => 'Thông tin trả lời khảo sát có được bảo mật và ẩn danh không?',
+                'answer' => 'Có. Các ý kiến đóng góp được hệ thống tổng hợp phục vụ công tác đảm bảo và nâng cao chất lượng đào tạo, dịch vụ của Nhà trường. Dữ liệu phản hồi được bảo vệ và không sử dụng cho mục đích ngoài khảo sát.',
+            ],
+            (object) [
+                'question' => 'Mỗi đợt khảo sát mất khoảng bao lâu để hoàn thành?',
+                'answer' => 'Trung bình từ 2 đến 4 phút. Phiếu khảo sát được chia theo từng nhóm câu hỏi rõ ràng và có thanh tiến trình giúp bạn theo dõi số câu đã trả lời.',
+            ],
+            (object) [
+                'question' => 'Nếu đang làm dở hoặc muốn biết đợt nào đã tham gia thì sao?',
+                'answer' => 'Sau khi nộp phiếu thành công, trình duyệt sẽ tự động đánh dấu trạng thái "Đã khảo sát" trên danh sách đợt khảo sát để bạn dễ dàng theo dõi và không làm trùng lặp.',
+            ],
+            (object) [
+                'question' => 'Tôi gặp lỗi không truy cập được đợt khảo sát thì liên hệ ai?',
+                'answer' => 'Bạn vui lòng kiểm tra lại thời hạn mở đợt hiển thị trên thẻ khảo sát, hoặc liên hệ bộ phận quản trị hệ thống qua email info@saodo.edu.vn hoặc điện thoại (0220) 3882 402.',
+            ],
+        ]);
 
-            .glow-nhe:hover {
-                box-shadow: 0 0 25px rgba(250, 204, 21, 0.6);
-            }
+        $faqItems = (isset($faqs) && $faqs->isNotEmpty()) ? $faqs : $defaultFaqs;
+        $urgentCount = 0;
+        $now = now();
 
-            /* Responsive 3D Transform cho Dashboard */
-            .dashboard-3d {
-                transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1);
-                transition: transform 0.5s ease;
-            }
-
-            @media (min-width: 1024px) {
-                .dashboard-3d {
-                    transform: perspective(1000px) rotateY(-8deg) rotateX(5deg) scale(1.02);
-                }
-
-                .dashboard-3d:hover {
-                    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05);
-                }
-            }
-
-            /* Responsive Typography */
-            .hero-title {
-                font-family: 'Inter', sans-serif;
-                font-weight: 700;
-                line-height: 1.2;
-                font-size: 38px;
-            }
-
-            @media (min-width: 640px) {
-                .hero-title {
-                    font-size: 48px;
+        foreach ($surveys as $item) {
+            if (!$item->isClosed() && !$now->gt($item->denngay) && !$now->lt($item->tungay)) {
+                $daysToEnd = (int) $now->diffInDays($item->denngay);
+                if ($daysToEnd <= 7) {
+                    $urgentCount++;
                 }
             }
+        }
+    @endphp
 
-            @media (min-width: 1024px) {
-                .hero-title {
-                    font-size: 56px;
-                }
-            }
-
-            /* Typing Cursor Blink */
-            @keyframes typing-cursor-blink {
-                50% { opacity: 0; }
-            }
-
-            .typing-cursor {
-                display: inline-block;
-                width: 2px;
-                height: 18px;
-                background-color: currentColor;
-                margin-left: 4px;
-                vertical-align: middle;
-                animation: typing-cursor-blink 1s step-end infinite;
-            }
-        </style>
-
-        <!-- BACKGROUND Shapes -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-            <!-- Blur circles -->
-            <div
-                class="absolute -top-[10%] -right-[5%] w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full bg-[#6aa8f7]/30 blur-[80px] sm:blur-[100px]">
-            </div>
-            <div
-                class="absolute top-[50%] -left-[10%] w-[400px] h-[400px] sm:w-[600px] sm:h-[600px] rounded-full bg-white/10 blur-[90px] sm:blur-[120px]">
-            </div>
-
-            <!-- Floating shapes -->
-            <div class="absolute top-[15%] left-[10%] w-10 h-10 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 animate-bounce"
-                style="animation-duration: 4s;"></div>
-            <div class="absolute bottom-[10%] right-[10%] w-12 h-12 sm:w-16 sm:h-16 bg-white/10 backdrop-blur-md rounded-full border border-white/20 animate-bounce"
-                style="animation-duration: 5s;"></div>
-            <div class="absolute top-[40%] right-[20%] w-6 h-6 sm:w-8 sm:h-8 bg-white/10 backdrop-blur-md rounded-lg border border-white/20 animate-pulse"
-                style="animation-duration: 3s; transform: rotate(45deg);"></div>
+    {{-- 1. CAMPUS ARCHITECTURAL HERO --}}
+    <section id="hero-section" class="hero-section hero-full-screen relative overflow-hidden w-full bg-[#0b1c36] text-white flex flex-col justify-between">
+        <div class="hero-depth-stage absolute -inset-[8%] pointer-events-none" aria-hidden="true">
+            <img src="{{ asset('image/img_sdu.jpg') }}"
+                alt="Khuôn viên Trường Đại học Sao Đỏ"
+                fetchpriority="high"
+                class="hero-campus-img w-full h-full object-cover object-[62%_30%] select-none pointer-events-none" />
         </div>
+        <div class="hero-campus-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-light-sweep absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-        <div class="mx-auto px-4 sm:px-6 relative z-10 w-full" style="max-width: 100%; lg:max-w-[90%]">
-            <!-- Grid 6/6 layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+        <div class="hero-fg-layer flex-1 flex items-center w-full relative z-10">
+            <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="max-w-xl lg:max-w-2xl">
+                    <div class="flex items-center gap-3 mb-5 hero-reveal-item" style="--reveal-delay: 0ms;">
+                        <span class="hero-accent-line w-8 h-0.5 bg-red-500 flex-shrink-0" aria-hidden="true"></span>
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-slate-200">
+                            Trường Đại học Sao Đỏ
+                        </span>
+                    </div>
 
-                <!-- LEFT CONTENT (col-span-6) -->
-                <div
-                    class="lg:col-span-6 reveal-banner-text text-center lg:text-left flex flex-col items-center lg:items-start space-y-5 sm:space-y-6 lg:space-y-8">
-
-                    <!-- Heading -->
-                    <h1 class="tracking-tight hero-title">
-                        <span class="block"
-                            style="background: linear-gradient(90deg, #ffffff, #70ccf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hệ
-                            thống khảo sát</span>
-                        <span class="block"
-                            style="background: linear-gradient(90deg, #ffffff, #70ccf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Trường
-                            Đại học Sao Đỏ</span>
+                    <h1 class="font-extrabold tracking-tight text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] text-white">
+                        <span class="hero-clip-line">
+                            <span class="hero-clip-inner" style="--reveal-delay: 90ms;">Khảo sát chất lượng</span>
+                        </span>
+                        <span class="hero-clip-line">
+                            <span class="hero-clip-inner text-sky-200 mt-1" style="--reveal-delay: 190ms;">trực tuyến</span>
+                        </span>
                     </h1>
 
-                    <!-- Subtext -->
-                    <p
-                        class="text-base sm:text-[18px] max-w-xl text-center lg:text-left pb-1 sm:pb-2 font-medium px-2 lg:px-0 text-white/90 min-h-[56px] sm:min-h-[28px] block"
-                        id="hero-typing-text">
-                        &nbsp;
+                    <p class="mt-5 text-base sm:text-lg text-slate-200/95 max-w-lg leading-relaxed hero-reveal-item" style="--reveal-delay: 280ms;">
+                        Tiếp nhận phản hồi của sinh viên, giảng viên và doanh nghiệp về hoạt động đào tạo, cơ sở vật chất và dịch vụ hỗ trợ.
                     </p>
 
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto px-4 sm:px-0">
-                        <!-- Primary Button -->
+                    <div class="mt-8 flex flex-wrap items-center gap-4 hero-reveal-item" style="--reveal-delay: 360ms;">
                         <a href="#survey-list"
-                            class="w-full sm:w-auto text-[#1e3a8a] font-bold text-center glow-nhe transition-transform duration-300 hover:-translate-y-1 py-3 sm:py-4 px-6 sm:px-8 bg-gradient-to-r from-yellow-400 to-yellow-300 rounded-xl block"
-                            onclick="event.preventDefault(); document.querySelector('#survey-list').scrollIntoView({ behavior: 'smooth' });">
-                            Khám phá ngay
+                            class="group min-h-[48px] px-6 py-3 rounded-lg bg-white hover:bg-sky-50 text-slate-950 font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 shadow-lg">
+                            <span>Chọn đợt khảo sát</span>
+                            <i class="bi bi-arrow-down text-base transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true"></i>
                         </a>
 
-                        <!-- Secondary Button -->
-                        <a href="https://saodo.edu.vn" target="_blank"
-                            class="w-full sm:w-auto text-white font-semibold text-center transition-all duration-300 hover:bg-white/10 py-3 sm:py-4 px-6 sm:px-8 border border-white/30 rounded-xl block">
-                            Tìm hiểu thêm
+                        <a href="#faq"
+                            class="min-h-[44px] px-2 py-2 text-sm sm:text-base font-medium text-white/90 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
+                            Câu hỏi thường gặp
                         </a>
                     </div>
+                </div>
+            </div>
+        </div>
 
-
+        {{-- Bottom Summary Ledger --}}
+        <div class="relative z-10 border-t border-white/15 bg-slate-950/45 backdrop-blur-sm hero-reveal-item" style="--reveal-delay: 440ms;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs sm:text-sm text-slate-200">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                    <span>
+                        Đợt đang mở: <strong class="text-white font-bold">{{ $totalActiveSurveys }}</strong>
+                    </span>
+                    <span class="text-white/30 hidden sm:inline" aria-hidden="true">|</span>
+                    <span>
+                        Lượt đã gửi: <strong class="text-white font-bold">{{ number_format($totalResponses) }}</strong>
+                    </span>
+                    <span class="text-white/30 hidden sm:inline" aria-hidden="true">|</span>
+                    <span>
+                        Đã hoàn thành: <strong class="text-white font-bold"><span id="hero-user-completed">0</span>/{{ $totalActiveSurveys }}</strong>
+                    </span>
                 </div>
 
-                <!-- RIGHT CONTENT (Dashboard mockup / Chart animation) (col-span-6) -->
-                <div class="lg:col-span-6 reveal-banner-image mt-8 sm:mt-10 lg:mt-0 relative w-full px-2 sm:px-0">
-                    <!-- Dashboard container with 3D rotation effect -->
-                    <div class="relative w-full max-w-lg lg:max-w-2xl mx-auto dashboard-3d">
-
-                        <!-- Main Dashboard Frame -->
-                        <div
-                            class="rounded-xl sm:rounded-2xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 p-2 sm:p-3 lg:p-5 shadow-2xl">
-
-                            <!-- Mac OS style top bar -->
-                            <div class="flex gap-1.5 sm:gap-2 mb-2 sm:mb-4 px-1">
-                                <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400"></div>
-                                <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400"></div>
-                                <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-400"></div>
-                            </div>
-
-                            <!-- Dashboard Content Area -->
-                            <div
-                                class="rounded-lg sm:rounded-xl overflow-hidden bg-white relative aspect-[4/3] shadow-inner flex flex-col">
-
-                                <!-- Top nav mockup -->
-                                <div
-                                    class="h-10 sm:h-12 border-b border-gray-100 flex items-center px-3 sm:px-4 justify-between bg-slate-50/80">
-                                    <div class="flex items-center gap-2 sm:gap-3">
-                                        <div
-                                            class="w-6 h-6 sm:w-8 sm:h-8 rounded bg-[#1f66b3]/10 flex items-center justify-center">
-                                            <i class="bi bi-grid-fill text-[#1f66b3] text-[10px] sm:text-xs"></i>
-                                        </div>
-                                        <div class="w-16 sm:w-24 h-3 sm:h-4 bg-gray-200 rounded animate-pulse"></div>
-                                    </div>
-                                    <div class="flex gap-2">
-                                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gray-200 hidden sm:block"></div>
-                                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#1f66b3]"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Main content mockup with Chart Animation -->
-                                <div class="flex-1 p-3 sm:p-4 lg:p-6 flex flex-col gap-3 sm:gap-4 lg:gap-6 bg-slate-50">
-
-                                    <!-- Stats Row -->
-                                    <div class="grid grid-cols-3 gap-2 sm:gap-3 lg:gap-4">
-                                        <div
-                                            class="bg-white p-2 sm:p-3 rounded-md sm:rounded-lg shadow-sm border border-gray-100">
-                                            <div class="w-6 sm:w-8 h-1.5 sm:h-2 bg-gray-200 rounded mb-2 sm:mb-3"></div>
-                                            <div class="w-full h-6 sm:h-8 flex items-end gap-0.5 sm:gap-1">
-                                                <div class="w-1/3 bg-[#6aa8f7] rounded-[1px] sm:rounded-sm h-1/2"></div>
-                                                <div class="w-1/3 bg-[#2a76c9] rounded-[1px] sm:rounded-sm h-3/4"></div>
-                                                <div class="w-1/3 bg-[#1f66b3] rounded-[1px] sm:rounded-sm h-full"></div>
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="bg-white p-2 sm:p-3 rounded-md sm:rounded-lg shadow-sm border border-gray-100">
-                                            <div class="w-8 sm:w-10 h-1.5 sm:h-2 bg-gray-200 rounded mb-2 sm:mb-3"></div>
-                                            <div class="w-10 sm:w-12 h-3 sm:h-4 bg-yellow-400 rounded"></div>
-                                        </div>
-                                        <div
-                                            class="bg-white p-2 sm:p-3 rounded-md sm:rounded-lg shadow-sm border border-gray-100">
-                                            <div class="w-6 sm:w-8 h-1.5 sm:h-2 bg-gray-200 rounded mb-2 sm:mb-3"></div>
-                                            <div class="w-10 sm:w-14 h-3 sm:h-4 bg-[#6aa8f7] rounded"></div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Chart Area -->
-                                    <div
-                                        class="flex-1 bg-white rounded-md sm:rounded-lg shadow-sm border border-gray-100 p-2 sm:p-4 relative flex items-end gap-1.5 sm:gap-2 lg:gap-4 justify-between min-h-[80px] sm:min-h-0 sm:h-32 overflow-hidden">
-                                        <div class="absolute inset-x-0 top-1/4 h-[1px] bg-gray-100"></div>
-                                        <div class="absolute inset-x-0 top-1/2 h-[1px] bg-gray-100"></div>
-                                        <div class="absolute inset-x-0 top-3/4 h-[1px] bg-gray-100"></div>
-
-                                        <!-- Animated Bars -->
-                                        <div class="w-full bg-[#6aa8f7] rounded-t-sm animate-[h-grow_3s_ease-out_infinite] origin-bottom"
-                                            style="height: 40%"></div>
-                                        <div class="w-full bg-[#1f66b3] rounded-t-sm animate-[h-grow_3.2s_ease-out_infinite] origin-bottom"
-                                            style="height: 65%"></div>
-                                        <div class="w-full bg-yellow-400 rounded-t-sm animate-[h-grow_2.8s_ease-out_infinite] origin-bottom"
-                                            style="height: 45%"></div>
-                                        <div class="w-full bg-[#2a76c9] rounded-t-sm animate-[h-grow_3.5s_ease-out_infinite] origin-bottom"
-                                            style="height: 85%"></div>
-                                        <div class="w-full bg-emerald-400 rounded-t-sm animate-[h-grow_3.1s_ease-out_infinite] origin-bottom"
-                                            style="height: 55%"></div>
-                                        <div class="w-full bg-[#6aa8f7] rounded-t-sm animate-[h-grow_2.9s_ease-out_infinite] origin-bottom"
-                                            style="height: 35%"></div>
-                                        <div class="w-full bg-[#174a7e] rounded-t-sm animate-[h-grow_3.4s_ease-out_infinite] origin-bottom"
-                                            style="height: 75%"></div>
-                                    </div>
-                                    <style>
-                                        @keyframes h-grow {
-                                            0% {
-                                                transform: scaleY(0.8);
-                                            }
-
-                                            50% {
-                                                transform: scaleY(1.05);
-                                            }
-
-                                            100% {
-                                                transform: scaleY(0.8);
-                                            }
-                                        }
-                                    </style>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                @if ($nextClosingSurvey)
+                    @php
+                        $nextDays = (int) $now->diffInDays($nextClosingSurvey->denngay);
+                        $nextHint = $now->gt($nextClosingSurvey->denngay)
+                            ? 'Đã hết hạn'
+                            : ($nextDays > 0 ? "còn {$nextDays} ngày" : 'hết hạn hôm nay');
+                    @endphp
+                    <a href="{{ route('khao-sat.show', $nextClosingSurvey->id) }}"
+                        class="inline-flex items-center gap-2 text-sky-200 hover:text-white font-medium transition-colors truncate max-w-full md:max-w-md">
+                        <span class="text-slate-300 flex-shrink-0">Sắp hết hạn:</span>
+                        <span class="truncate underline underline-offset-2">{{ $nextClosingSurvey->ten_dot }}</span>
+                        <span class="text-amber-300 flex-shrink-0">({{ $nextHint }})</span>
+                        <i class="bi bi-arrow-right flex-shrink-0" aria-hidden="true"></i>
+                    </a>
+                @endif
             </div>
         </div>
     </section>
 
-    <section class="relative overflow-hidden py-12 sm:py-16 md:py-20" id="survey-list">
-        <div class="absolute inset-0 bg-gradient-to-br from-blue-300 to-slate-50 -z-10"></div>
+    {{-- 3. SURVEY DIRECTORY SECTION --}}
+    <section class="bg-slate-50 dark:bg-slate-900 py-12 sm:py-16 lg:py-20" id="survey-list">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 lens-reveal" style="--lens-delay: 0ms;">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#1f66b3] dark:text-sky-400 mb-2">
+                        Danh sách hoạt động
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Các Khảo sát Đang diễn ra
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+                        Hãy chọn đợt khảo sát phù hợp để chia sẻ ý kiến và đóng góp xây dựng Nhà trường.
+                    </p>
+                </div>
 
-        <div class="mx-auto px-3 sm:px-4" style="max-width: 90%;">
-            <div class="text-center mb-8 sm:mb-12 reveal-section-title">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 tracking-wide">
-                    Các Khảo sát Đang diễn ra
-                </h2>
-                <p class="mt-2 sm:mt-3 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-2">
-                    Hãy chọn khảo sát phù hợp để chia sẻ ý kiến và đóng góp của bạn.
-                </p>
+                @if($surveys->isNotEmpty())
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 self-start md:self-auto shadow-sm">
+                        <i class="bi bi-collection-fill text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                        <span>Hiển thị <strong id="visible-survey-count">{{ $totalActiveSurveys }}</strong> / {{ $totalActiveSurveys }} đợt</span>
+                    </div>
+                @endif
             </div>
 
-            @if(isset($dotKhaoSats) && $dotKhaoSats->isNotEmpty())
-                <div class="grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($dotKhaoSats as $dot)
+            @if($surveys->isNotEmpty())
+                {{-- Search & Filter Toolbar --}}
+                <div
+                    class="lens-reveal mb-8 p-4 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    style="--lens-delay: 60ms;">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true"></i>
+                        <input type="search" id="survey-search-input"
+                            class="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#1f66b3] dark:focus:border-sky-400 focus:ring-2 focus:ring-[#1f66b3]/20 focus:outline-none transition"
+                            placeholder="Tìm theo tên đợt khảo sát, năm học..."
+                            aria-label="Tìm kiếm đợt khảo sát">
+                        <button type="button" id="survey-search-clear"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white items-center justify-center cursor-pointer"
+                            aria-label="Xóa từ khóa tìm kiếm">
+                            <i class="bi bi-x-lg text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div id="survey-filter-group" role="group" aria-label="Lọc trạng thái khảo sát"
+                        class="survey-filter-group flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80">
+                        <span id="survey-filter-indicator" class="survey-filter-indicator" aria-hidden="true"></span>
+                        <button type="button" data-filter="all" aria-pressed="true"
+                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white">
+                            Tất cả (<span data-filter-count="all">{{ $totalActiveSurveys }}</span>)
+                        </button>
+                        <button type="button" data-filter="pending" aria-pressed="false"
+                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                            Chưa tham gia (<span data-filter-count="pending">{{ $totalActiveSurveys }}</span>)
+                        </button>
+                        <button type="button" data-filter="completed" aria-pressed="false"
+                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                            Đã khảo sát (<span data-filter-count="completed">0</span>)
+                        </button>
+                        <button type="button" data-filter="urgent" aria-pressed="false"
+                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                            Sắp hết hạn (<span data-filter-count="urgent">{{ $urgentCount }}</span>)
+                        </button>
+                    </div>
+                </div>
+
+                {{-- Survey Cards Grid --}}
+                <div id="survey-cards-grid" class="grid gap-6 lg:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($surveys as $dot)
                         @php
-                            $now = now();
                             $startDate = $dot->tungay;
                             $endDate = $dot->denngay;
-                            
                             $totalSeconds = $startDate->diffInSeconds($endDate);
-                            $progress = 100;
+                            $timeElapsedPercent = 100;
                             if ($totalSeconds > 0) {
                                 $passedSeconds = $startDate->diffInSeconds($now);
-                                $progress = min(100, max(0, ($passedSeconds / $totalSeconds) * 100));
+                                $timeElapsedPercent = min(100, max(0, ($passedSeconds / $totalSeconds) * 100));
                             }
-                            
+
                             $responsesCount = $dot->responses_count ?? 0;
-                            
                             $daysLeft = (int) $now->diffInDays($endDate);
-                            if ($daysLeft > 0) {
-                                $timeText = "<strong>{$daysLeft}</strong> ngày còn lại";
+                            $isClosedOrExpired = $dot->isClosed() || $now->gt($endDate);
+                            $isUpcoming = $now->lt($startDate);
+                            $isUrgent = !$isClosedOrExpired && !$isUpcoming && $daysLeft <= 7;
+
+                            if ($isClosedOrExpired) {
+                                $remainingText = 'Đã kết thúc';
+                                $timeElapsedPercent = 100;
+                            } elseif ($isUpcoming) {
+                                $remainingText = 'Chưa bắt đầu';
+                                $timeElapsedPercent = 0;
+                            } elseif ($daysLeft > 0) {
+                                $remainingText = "Còn {$daysLeft} ngày";
                             } else {
-                                $timeText = "<strong>" . $endDate->diffForHumans($now, null, true) . "</strong> còn lại";
+                                $remainingText = 'Còn ' . $endDate->diffForHumans($now, null, true);
                             }
-                            if ($dot->isClosed() || $now->gt($endDate)) {
-                                $timeText = '<strong class="text-red-400">Đã kết thúc</strong>';
-                                $progress = 100;
-                            } elseif ($now->lt($startDate)) {
-                                $timeText = '<strong>Chưa bắt đầu</strong>';
-                                $progress = 0;
-                            }
+
+                            $hasCustomImage = !empty($dot->image_url) && !\Illuminate\Support\Str::endsWith($dot->image, 'image/logo.png');
+                            $schoolYear = $dot->namHoc?->namhoc;
+                            $templateName = $dot->mauKhaoSat?->ten_mau;
+                            $cardSummary = $dot->mota ?: $templateName;
+                            $searchPayload = trim(implode(' ', array_filter([$dot->ten_dot, $cardSummary, $schoolYear, $templateName])));
                         @endphp
-                        
-                        <a href="{{ route('khao-sat.show', $dot->id) }}" data-survey-id="{{ $dot->id }}"
-                            class="group relative rounded-[20px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[4/5] reveal-survey-card survey-card-link flex flex-col justify-end">
-                            
-                            <img src="{{ $dot->image }}" alt="{{ $dot->ten_dot }}"
-                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
 
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/30 transition-opacity duration-300 group-hover:opacity-90"></div>
+                        <a href="{{ route('khao-sat.show', $dot->id) }}"
+                            data-survey-id="{{ $dot->id }}"
+                            data-search-text="{{ mb_strtolower($searchPayload, 'UTF-8') }}"
+                            data-completed="0"
+                            data-urgent="{{ $isUrgent ? '1' : '0' }}"
+                            style="--lens-delay: {{ min($loop->index, 5) * 55 }}ms;"
+                            class="group survey-card-link lens-reveal rounded-2xl bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 overflow-hidden flex flex-col">
 
-                            <div class="relative z-10 w-full h-full p-5 sm:p-6 flex flex-col justify-between">
-                                <!-- Top Info -->
-                                <div class="flex justify-between items-start w-full">
-                                    @if($dot->isClosed() || $now->gt($endDate))
-                                        <span class="px-3 py-[4px] bg-red-500/90 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-widest shadow-sm border border-red-400">Đã kết thúc</span>
-                                    @elseif($now->lt($startDate))
-                                        <span class="px-3 py-[4px] bg-black/50 backdrop-blur-md text-white text-[10px] font-bold rounded-lg uppercase tracking-widest border border-white/20 shadow-sm">Chưa bắt đầu</span>
-                                    @else
-                                        <span class="px-3 py-[4px] bg-blue-600/90 backdrop-blur-md text-white text-[10px] font-bold rounded-lg border border-white/20 uppercase tracking-widest shadow-sm">Đang diễn ra</span>
-                                    @endif
-                                    
-                                    <div class="bg-black/40 backdrop-blur-md rounded-lg px-3 py-[4px] border border-white/20 flex items-center gap-1.5 shadow-sm">
-                                        <i class="bi bi-calendar3 text-white/80 text-[10px]"></i>
-                                        <span class="text-[11px] text-white font-medium tracking-wide">
-                                            {{ $endDate->format('d/m/Y') }}
+                            {{-- Card Cover Media --}}
+                            <div class="survey-cover-media relative aspect-[16/9] overflow-hidden bg-slate-900">
+                                @if ($hasCustomImage)
+                                    <img src="{{ $dot->image }}" alt="{{ $dot->ten_dot }}" loading="lazy"
+                                        class="survey-cover-visual w-full h-full object-cover" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/15 to-transparent"></div>
+                                @else
+                                    <div class="survey-cover-visual w-full h-full bg-gradient-to-br from-[#0d223f] to-[#1a497d] flex flex-col justify-end p-4 relative overflow-hidden">
+                                        <div class="absolute -right-4 -bottom-5 text-white/[0.07] text-[96px] leading-none pointer-events-none select-none">
+                                            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="text-[11px] font-bold uppercase tracking-widest text-sky-200/90 relative z-10">
+                                            Đại học Sao Đỏ · {{ $schoolYear ?? 'Khảo sát' }}
                                         </span>
+                                    </div>
+                                @endif
+
+                                {{-- Status Badges --}}
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                                    @if ($isClosedOrExpired)
+                                        <span class="px-2.5 py-1 rounded-lg bg-rose-600/95 text-white text-[11px] font-bold uppercase tracking-wide shadow-sm">
+                                            Đã kết thúc
+                                        </span>
+                                    @elseif ($isUpcoming)
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-white text-[11px] font-bold uppercase tracking-wide shadow-sm">
+                                            Chưa bắt đầu
+                                        </span>
+                                    @elseif ($daysLeft <= 3)
+                                        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold uppercase tracking-wide shadow-sm">
+                                            Sắp đóng
+                                        </span>
+                                    @else
+                                        <span class="px-2.5 py-1 rounded-lg bg-[#1f66b3]/95 text-white text-[11px] font-bold uppercase tracking-wide shadow-sm">
+                                            Đang diễn ra
+                                        </span>
+                                    @endif
+
+                                    <span class="survey-completed-pill hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shadow-sm">
+                                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                        <span>Đã khảo sát</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            {{-- Card Body --}}
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+                                    @if ($schoolYear)
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-sky-500/10 text-[#1f66b3] dark:text-sky-300 font-semibold border border-blue-200/70 dark:border-sky-500/20">
+                                            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+                                            {{ $schoolYear }}
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1 font-medium">
+                                            <i class="bi bi-journal-text" aria-hidden="true"></i>
+                                            Khảo sát SDU
+                                        </span>
+                                    @endif
+
+                                    <span class="inline-flex items-center gap-1 font-medium">
+                                        <i class="bi bi-calendar3" aria-hidden="true"></i>
+                                        Hạn: {{ $endDate->format('d/m/Y') }}
+                                    </span>
+                                </div>
+
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50 leading-snug line-clamp-2 group-hover:text-[#1f66b3] dark:group-hover:text-sky-300 transition-colors">
+                                    {{ $dot->ten_dot }}
+                                </h3>
+
+                                @if ($cardSummary)
+                                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                                        {{ $cardSummary }}
+                                    </p>
+                                @endif
+
+                                {{-- Campaign Window Progress --}}
+                                <div class="mt-auto pt-5">
+                                    <div class="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                                        <span>Thời gian mở đợt</span>
+                                        <span class="font-bold {{ $isUrgent ? 'text-amber-600 dark:text-amber-400' : 'text-slate-800 dark:text-slate-100' }}">
+                                            {{ $remainingText }}
+                                        </span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                        <div class="survey-time-fill h-full rounded-full {{ $isUrgent ? 'bg-amber-500' : 'bg-[#2a76c9] dark:bg-sky-400' }}"
+                                            style="width: {{ round($timeElapsedPercent) }}%"></div>
                                     </div>
                                 </div>
 
-                                <!-- Bottom Info -->
-                                <div class="w-full flex flex-col justify-end mt-auto">
-                                    <!-- Title -->
-                                    <h3 class="font-bold text-[18px] sm:text-[20px] text-white drop-shadow-lg leading-snug mb-5 line-clamp-3 group-hover:text-blue-300 transition-colors">
-                                        {{ $dot->ten_dot }}
-                                    </h3>
-
-                                    <!-- Progress Bar -->
-                                    <div class="mb-5 flex flex-col justify-end">
-                                        <div class="flex justify-between items-end text-xs font-semibold text-white/90 drop-shadow-sm mb-2">
-                                            <span>Tiến độ</span>
-                                            <span class="text-white drop-shadow-md leading-none">{{ round($progress) }}%</span>
-                                        </div>
-                                        <div class="w-full bg-white/20 backdrop-blur-sm rounded-full h-[6px] overflow-hidden border border-white/10 shadow-inner">
-                                            <div class="bg-gradient-to-r from-[#4185d6] to-[#7fb2f0] h-full rounded-full transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(109,179,250,0.5)]" style="width: {{ $progress }}%"></div>
-                                        </div>
+                                {{-- Card Footer --}}
+                                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3">
+                                    <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                        <i class="bi bi-people-fill text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                                        <span><strong class="text-slate-900 dark:text-white">{{ number_format($responsesCount) }}</strong> lượt</span>
                                     </div>
 
-                                    <!-- Tiêu chí người tham gia & thời gian -->
-                                    <div class="flex justify-between items-center mb-6 text-sm font-medium text-white/90 drop-shadow-sm">
-                                        <div class="flex items-center gap-2">
-                                            <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-sm">
-                                                <i class="bi bi-people-fill text-[13px]"></i>
-                                            </div>
-                                            <span><strong class="text-white">{{ $responsesCount }}</strong> người</span>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <div class="w-8 h-8 rounded-full bg-orange-500/30 backdrop-blur-md flex items-center justify-center text-orange-200 border border-orange-300/40 shadow-sm">
-                                                <i class="bi bi-hourglass-bottom text-[13px]"></i>
-                                            </div>
-                                            <span>{!! $timeText !!}</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Tham gia Button -->
-                                    <div class="block w-full text-center bg-white text-[#2a76c9] hover:bg-[#2a76c9] hover:text-white font-bold py-[12px] rounded-xl transition-all duration-300 shadow-xl border border-transparent hover:border-white survey-action-btn">
-                                        Tham gia khảo sát
-                                    </div>
+                                    <span
+                                        class="survey-action-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1f66b3] group-hover:bg-[#174a7e] text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                                        <span>Tham gia</span>
+                                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                    </span>
                                 </div>
                             </div>
                         </a>
                     @endforeach
                 </div>
+
+                {{-- Empty Search/Filter Result --}}
+                <div id="survey-empty-filter"
+                    class="hidden text-center py-12 px-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-400 flex items-center justify-center text-2xl mb-3">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Không tìm thấy đợt khảo sát phù hợp</h3>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        Thử thay đổi từ khóa hoặc chọn lại bộ lọc trạng thái.
+                    </p>
+                    <button type="button" id="reset-survey-filters"
+                        class="mt-4 min-h-[40px] px-4 py-2 rounded-xl bg-[#1f66b3] hover:bg-[#174a7e] text-white text-sm font-semibold transition cursor-pointer">
+                        Đặt lại bộ lọc
+                    </button>
+                </div>
             @else
-                <div class="text-center text-slate-500 py-12 sm:py-16 glass-effect mx-2">
-                    <i class="bi bi-cloud-drizzle text-4xl sm:text-6xl text-slate-400 mb-3 sm:mb-4"></i>
-                    <h3 class="text-xl sm:text-2xl font-semibold text-slate-700">Không có khảo sát nào.</h3>
-                    <p class="mt-2 text-sm sm:text-base px-2">Hiện tại không có đợt khảo sát nào đang diễn ra. Vui lòng quay lại
-                        sau.</p>
+                <div class="text-center py-14 px-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 dark:bg-sky-500/10 text-[#1f66b3] dark:text-sky-400 flex items-center justify-center text-3xl mb-4">
+                        <i class="bi bi-inbox" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Hiện chưa có đợt khảo sát nào</h3>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+                        Hiện tại chưa có đợt khảo sát nào đang trong thời gian mở. Vui lòng quay lại sau.
+                    </p>
                 </div>
             @endif
+        </div>
     </section>
+
+    {{-- 4. FAQ ACCORDION SECTION --}}
+    <section id="faq" class="bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div class="lg:col-span-4 lens-reveal" style="--lens-delay: 0ms;">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#1f66b3] dark:text-sky-400 mb-2">
+                        Hỗ trợ người tham gia
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Câu hỏi thường gặp
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Giải đáp nhanh các thắc mắc phổ biến trước khi bắt đầu điền phiếu khảo sát trực tuyến.
+                    </p>
+                    <a href="mailto:info@saodo.edu.vn"
+                        class="mt-5 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold border border-slate-200 dark:border-slate-700 transition">
+                        <i class="bi bi-envelope-fill text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                        <span>Liên hệ hỗ trợ</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-8 space-y-3" id="faq-accordion">
+                    @foreach ($faqItems as $idx => $faq)
+                        @php
+                            $faqPanelId = 'faq-panel-' . $idx;
+                            $isFirst = $idx === 0;
+                        @endphp
+                        <div class="lens-reveal rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden" style="--lens-delay: {{ min($idx, 5) * 60 }}ms;">
+                            <button type="button"
+                                class="faq-toggle w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition"
+                                aria-expanded="{{ $isFirst ? 'true' : 'false' }}"
+                                aria-controls="{{ $faqPanelId }}">
+                                <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                                    {{ $faq->question }}
+                                </span>
+                                <i class="bi bi-chevron-down faq-chevron text-slate-500 dark:text-slate-400 transition-transform duration-300 flex-shrink-0 {{ $isFirst ? 'rotate-180' : '' }}"
+                                    aria-hidden="true"></i>
+                            </button>
+                            <div id="{{ $faqPanelId }}"
+                                class="faq-panel faq-panel-grid {{ $isFirst ? 'is-open' : '' }}"
+                                aria-hidden="{{ $isFirst ? 'false' : 'true' }}">
+                                <div class="faq-panel-inner">
+                                    <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        @php
+                                            $rawAnswer = (string) ($faq->answer ?? '');
+                                            $cleanAnswer = strip_tags($rawAnswer, '<br><strong><b><em><i><u><p><ul><ol><li>');
+                                            $cleanAnswer = preg_replace('/<(\/?(?:br|strong|b|em|i|u|p|ul|ol|li))\b[^>]*>/i', '<$1>', $cleanAnswer);
+                                            if (!preg_match('/<br\s*\/?>/i', $cleanAnswer)) {
+                                                $cleanAnswer = nl2br($cleanAnswer, false);
+                                            }
+                                        @endphp
+                                        <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5">
+                                            {!! $cleanAnswer !!}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
     </section>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const surveyCards = document.querySelectorAll('.survey-card-link');
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const heroSection = document.getElementById('hero-section');
+            const surveyCards = Array.from(document.querySelectorAll('.survey-card-link'));
+            const searchInput = document.getElementById('survey-search-input');
+            const searchClear = document.getElementById('survey-search-clear');
+            const filterGroup = document.getElementById('survey-filter-group');
+            const filterIndicator = document.getElementById('survey-filter-indicator');
+            const filterButtons = Array.from(document.querySelectorAll('.survey-filter-btn'));
+            const emptyState = document.getElementById('survey-empty-filter');
+            const resetFiltersBtn = document.getElementById('reset-survey-filters');
+            const visibleCountEl = document.getElementById('visible-survey-count');
+            const heroUserCompletedEl = document.getElementById('hero-user-completed');
+
+            let activeFilter = 'all';
+
+            // Hero entrance (wait for splash if showing on first session visit)
+            function startHeroEntrance() {
+                if (!heroSection || heroSection.classList.contains('hero-run')) return;
+                requestAnimationFrame(() => {
+                    heroSection.classList.add('hero-run');
+                });
+            }
+
+            if (heroSection) {
+                if (prefersReduced || document.documentElement.classList.contains('no-splash') || sessionStorage.getItem('splash_shown')) {
+                    startHeroEntrance();
+                } else {
+                    document.addEventListener('splashDismissed', startHeroEntrance, { once: true });
+                    setTimeout(startHeroEntrance, 3800);
+                }
+
+                // Multi-layer Campus Depth (Scroll Parallax + Desktop Pointer Perspective)
+                if (!prefersReduced) {
+                    let scrollTicking = false;
+                    let targetMx = 0;
+                    let targetMy = 0;
+                    let currentMx = 0;
+                    let currentMy = 0;
+                    let mouseRafId = null;
+
+                    function updateScrollDepth() {
+                        const scrollY = window.scrollY;
+                        const heroHeight = heroSection.offsetHeight || 600;
+                        const progress = Math.min(1, Math.max(0, scrollY / heroHeight));
+
+                        const bgY = progress * 56;
+                        const bgScale = 1.04 + progress * 0.08;
+                        const fgY = progress * -32;
+                        const fgOpacity = Math.max(0.35, 1 - progress * 0.85);
+
+                        heroSection.style.setProperty('--hero-scroll-y', `${bgY.toFixed(1)}px`);
+                        heroSection.style.setProperty('--hero-scroll-scale', bgScale.toFixed(4));
+                        heroSection.style.setProperty('--hero-fg-y', `${fgY.toFixed(1)}px`);
+                        heroSection.style.setProperty('--hero-fg-opacity', fgOpacity.toFixed(3));
+                    }
+
+                    updateScrollDepth();
+                    window.addEventListener('scroll', function () {
+                        if (scrollTicking) return;
+                        scrollTicking = true;
+                        requestAnimationFrame(() => {
+                            updateScrollDepth();
+                            scrollTicking = false;
+                        });
+                    }, { passive: true });
+
+                    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                    if (canHover) {
+                        function tickMouseDepth() {
+                            currentMx += (targetMx - currentMx) * 0.12;
+                            currentMy += (targetMy - currentMy) * 0.12;
+
+                            heroSection.style.setProperty('--hero-mx', `${currentMx.toFixed(2)}px`);
+                            heroSection.style.setProperty('--hero-my', `${currentMy.toFixed(2)}px`);
+                            heroSection.style.setProperty('--hero-fg-mx', `${(-currentMx * 0.32).toFixed(2)}px`);
+                            heroSection.style.setProperty('--hero-fg-my', `${(-currentMy * 0.32).toFixed(2)}px`);
+
+                            if (Math.abs(targetMx - currentMx) > 0.05 || Math.abs(targetMy - currentMy) > 0.05) {
+                                mouseRafId = requestAnimationFrame(tickMouseDepth);
+                            } else {
+                                mouseRafId = null;
+                            }
+                        }
+
+                        heroSection.addEventListener('mousemove', function (e) {
+                            const rect = heroSection.getBoundingClientRect();
+                            if (!rect.width || !rect.height) return;
+
+                            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+                            targetMx = -nx * 28;
+                            targetMy = -ny * 18;
+
+                            heroSection.style.setProperty('--spot-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+                            heroSection.style.setProperty('--spot-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+
+                            if (!mouseRafId) {
+                                mouseRafId = requestAnimationFrame(tickMouseDepth);
+                            }
+                        }, { passive: true });
+
+                        heroSection.addEventListener('mouseleave', function () {
+                            targetMx = 0;
+                            targetMy = 0;
+                            if (!mouseRafId) {
+                                mouseRafId = requestAnimationFrame(tickMouseDepth);
+                            }
+                        });
+                    }
+                }
+            }
+
+            function normalizeText(str) {
+                return (str || '')
+                    .toString()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'D')
+                    .toLowerCase()
+                    .trim();
+            }
+
+            // Hydrate completion status from localStorage
+            let completedTotal = 0;
+            let urgentTotal = 0;
 
             surveyCards.forEach(card => {
                 const surveyId = card.getAttribute('data-survey-id');
-                const completedKey = `survey_completed_${surveyId}`;
-                const completedData = localStorage.getItem(completedKey);
+                const isCompleted = Boolean(localStorage.getItem(`survey_completed_${surveyId}`));
+                const isUrgent = card.getAttribute('data-urgent') === '1';
 
-                if (completedData) {
+                if (isUrgent) urgentTotal++;
+                card.setAttribute('data-search-normalized', normalizeText(card.getAttribute('data-search-text')));
+
+                if (isCompleted) {
+                    completedTotal++;
+                    card.setAttribute('data-completed', '1');
+
+                    const pill = card.querySelector('.survey-completed-pill');
+                    if (pill) {
+                        pill.classList.remove('hidden');
+                        pill.classList.add('inline-flex');
+                    }
+
                     const btn = card.querySelector('.survey-action-btn');
                     if (btn) {
-                        btn.innerHTML = '<i class="bi bi-check-circle-fill me-1.5 text-sm"></i>Đã khảo sát';
-                        btn.className = 'block w-full text-center bg-emerald-500/95 backdrop-blur-md text-white font-bold py-[12px] rounded-xl transition-all duration-300 shadow-lg border border-white/20 hover:bg-emerald-600 survey-action-btn';
+                        btn.innerHTML = '<i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Đã khảo sát</span>';
+                        btn.className = 'survey-action-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors shadow-sm';
                     }
                 }
             });
 
-            // Hiệu ứng gõ chữ (Typing animation) cho phụ đề
-            const text = "Lắng nghe để thay đổi. Trải nghiệm khảo sát thông minh.";
-            const target = document.getElementById('hero-typing-text');
-            if (target) {
-                let i = 0;
-                const typingSpeed = 45; // Tốc độ gõ (ms mỗi ký tự)
-                
-                function startTyping() {
-                    if (target.getAttribute('data-typing-started')) return;
-                    target.setAttribute('data-typing-started', 'true');
-                    target.innerHTML = '';
-                    
-                    function type() {
-                        if (i < text.length) {
-                            target.innerHTML = text.substring(0, i + 1) + '<span class="typing-cursor"></span>';
-                            i++;
-                            setTimeout(type, typingSpeed);
-                        } else {
-                            target.innerHTML = text + '<span class="typing-cursor"></span>'; // Giữ cursor nhấp nháy ở cuối
-                        }
-                    }
-                    type();
-                }
-
-                // Kích hoạt typing ngay nếu không có splash screen, ngược lại đợi splashDismissed
-                if (document.documentElement.classList.contains('no-splash') || sessionStorage.getItem('splash_shown')) {
-                    startTyping();
+            if (heroUserCompletedEl) {
+                if (completedTotal > 0 && typeof window.updateNumberWithAnimation === 'function') {
+                    setTimeout(() => window.updateNumberWithAnimation(heroUserCompletedEl, String(completedTotal)), 320);
                 } else {
-                    document.addEventListener('splashDismissed', startTyping);
+                    heroUserCompletedEl.textContent = String(completedTotal);
                 }
             }
+
+            const countMap = {
+                all: surveyCards.length,
+                pending: Math.max(0, surveyCards.length - completedTotal),
+                completed: completedTotal,
+                urgent: urgentTotal,
+            };
+
+            Object.entries(countMap).forEach(([key, val]) => {
+                const el = document.querySelector(`[data-filter-count="${key}"]`);
+                if (el) el.textContent = String(val);
+            });
+
+            // Segmented Filter Pill Indicator
+            function positionFilterIndicator(activeBtn) {
+                if (!filterGroup || !filterIndicator || !activeBtn) return;
+                const groupRect = filterGroup.getBoundingClientRect();
+                const btnRect = activeBtn.getBoundingClientRect();
+                const x = btnRect.left - groupRect.left;
+                const y = btnRect.top - groupRect.top;
+
+                filterIndicator.style.width = `${btnRect.width}px`;
+                filterIndicator.style.height = `${btnRect.height}px`;
+                filterIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                filterIndicator.style.opacity = '1';
+            }
+
+            const initialActiveBtn = filterButtons.find(b => b.getAttribute('data-filter') === activeFilter);
+            if (initialActiveBtn) {
+                requestAnimationFrame(() => positionFilterIndicator(initialActiveBtn));
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => {
+                        const currentBtn = filterButtons.find(b => b.getAttribute('data-filter') === activeFilter);
+                        positionFilterIndicator(currentBtn);
+                    });
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                const currentBtn = filterButtons.find(b => b.getAttribute('data-filter') === activeFilter);
+                positionFilterIndicator(currentBtn);
+            }, { passive: true });
+
+            function applyFilters() {
+                const query = normalizeText(searchInput ? searchInput.value : '');
+                if (searchClear) {
+                    searchClear.classList.toggle('hidden', query.length === 0);
+                    searchClear.classList.toggle('inline-flex', query.length > 0);
+                }
+
+                let visible = 0;
+                surveyCards.forEach(card => {
+                    const isCompleted = card.getAttribute('data-completed') === '1';
+                    const isUrgent = card.getAttribute('data-urgent') === '1';
+                    const text = card.getAttribute('data-search-normalized') || '';
+
+                    const matchesFilter =
+                        activeFilter === 'all' ||
+                        (activeFilter === 'pending' && !isCompleted) ||
+                        (activeFilter === 'completed' && isCompleted) ||
+                        (activeFilter === 'urgent' && isUrgent);
+
+                    const matchesQuery = !query || text.includes(query);
+                    const shouldShow = matchesFilter && matchesQuery;
+
+                    card.classList.toggle('hidden', !shouldShow);
+                    if (shouldShow) {
+                        if (!card.classList.contains('lens-done')) {
+                            card.classList.add('is-visible');
+                        }
+                        visible++;
+                    }
+                });
+
+                if (visibleCountEl) {
+                    if (typeof window.updateNumberWithAnimation === 'function') {
+                        window.updateNumberWithAnimation(visibleCountEl, String(visible));
+                    } else {
+                        visibleCountEl.textContent = String(visible);
+                    }
+                }
+                if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
+            }
+
+            function setActiveFilter(nextFilter) {
+                activeFilter = nextFilter;
+                let selectedBtn = null;
+
+                filterButtons.forEach(btn => {
+                    const isSelected = btn.getAttribute('data-filter') === nextFilter;
+                    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                    if (isSelected) {
+                        selectedBtn = btn;
+                        btn.className = 'survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white';
+                    } else {
+                        btn.className = 'survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
+                    }
+                });
+
+                positionFilterIndicator(selectedBtn);
+                applyFilters();
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveFilter(btn.getAttribute('data-filter') || 'all');
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilters);
+            }
+
+            if (searchClear && searchInput) {
+                searchClear.addEventListener('click', () => {
+                    searchInput.value = '';
+                    applyFilters();
+                    searchInput.focus();
+                });
+            }
+
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', () => {
+                    if (searchInput) searchInput.value = '';
+                    setActiveFilter('all');
+                });
+            }
+
+            // Smooth CSS Grid FAQ Accordion
+            const faqButtons = document.querySelectorAll('.faq-toggle');
+            faqButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const panelId = button.getAttribute('aria-controls');
+                    const panel = panelId ? document.getElementById(panelId) : null;
+                    const chevron = button.querySelector('.faq-chevron');
+                    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                    button.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+                    if (panel) {
+                        panel.classList.toggle('is-open', !isExpanded);
+                        panel.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
+                    }
+                    if (chevron) chevron.classList.toggle('rotate-180', !isExpanded);
+                });
+            });
         });
     </script>
 @endsection

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChatbotQa;
 use App\Models\DotKhaoSat;
 use App\Models\PhieuKhaoSat;
 use App\Models\PhieuKhaoSatChiTiet;
@@ -18,7 +19,7 @@ class KhaoSatController extends Controller
     public function index()
     {
         $dotKhaoSats = Cache::remember('survey_active_dots', 300, function () {
-            return DotKhaoSat::with(['mauKhaoSat'])
+            return DotKhaoSat::with(['mauKhaoSat', 'namHoc'])
                 ->withCount([
                     'phieuKhaoSat as responses_count' => function ($query) {
                         $query->where('trangthai', 'completed');
@@ -27,10 +28,24 @@ class KhaoSatController extends Controller
                 ->where('trangthai', 'active')
                 ->where('tungay', '<=', now())
                 ->where('denngay', '>=', now())
+                ->orderBy('denngay', 'asc')
                 ->get();
         });
 
-        return view('khao-sat.index', compact('dotKhaoSats'));
+        $faqs = Cache::remember('landing_faqs', 300, function () {
+            try {
+                return ChatbotQa::where('is_enabled', true)
+                    ->whereNotNull('question')
+                    ->where('question', '!=', '')
+                    ->orderBy('id', 'asc')
+                    ->take(6)
+                    ->get();
+            } catch (\Throwable $e) {
+                return collect();
+            }
+        });
+
+        return view('khao-sat.index', compact('dotKhaoSats', 'faqs'));
     }
 
     public function show(DotKhaoSat $dotKhaoSat)

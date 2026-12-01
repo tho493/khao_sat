@@ -11,8 +11,9 @@
 (function () {
     'use strict';
 
-    // 1. Skip nếu đã xem splash trong session này và không phải trang chủ
-    if (sessionStorage.getItem('splash_shown') && !window.isHomepage) {
+    // 1. Skip nếu đã xem splash trong session này hoặc bật reduced motion
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (sessionStorage.getItem('splash_shown') || prefersReducedMotion) {
         document.documentElement.classList.add('no-splash');
         var splash = document.getElementById('splash-screen');
         var main = document.getElementById('main-content');

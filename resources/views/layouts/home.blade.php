@@ -12,8 +12,13 @@
             }
 
             window.isHomepage = {{ Request::routeIs('khao-sat.index') ? 'true' : 'false' }};
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            if (sessionStorage.getItem('splash_shown') && !window.isHomepage) {
+            if (!prefersReducedMotion) {
+                document.documentElement.classList.add('js-lens');
+            }
+
+            if (sessionStorage.getItem('splash_shown') || prefersReducedMotion) {
                 document.documentElement.classList.add('no-splash');
             }
         })();
@@ -78,26 +83,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.google.com https://www.gstatic.com https://unpkg.com https://cdn.jsdelivr.net https://code.jquery.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: https:; frame-src 'self' https://www.google.com https://www.gstatic.com; connect-src 'self' https://www.google.com https://www.gstatic.com https://maps.googleapis.com">
-    <meta name="referrer" content="strict-origin-when-cross-origin"> -->
     <meta name="description"
-        content="@yield('description', 'Hệ thống khảo sát trực tuyến - Nền tảng khảo sát hiện đại, bảo mật và dễ sử dụng.')" />
-    <title> @yield('title', "Trang chủ") - Hệ thống khảo sát trực tuyến </title>
+        content="@yield('description', 'Hệ thống khảo sát trực tuyến Trường Đại học Sao Đỏ - Nền tảng thu thập ý kiến hiện đại, bảo mật và dễ sử dụng.')" />
+    <title>@yield('title', 'Trang chủ') - Hệ thống khảo sát trực tuyến</title>
 
     <meta property="og:site_name" content="Hệ thống khảo sát trực tuyến">
     <meta name="keywords"
         content="khảo sát, survey, trực tuyến, online, hệ thống, khảo sát trực tuyến, sdu, sao đỏ, trường đại học sao đỏ" />
-    <meta name="author" content="Hệ thống khảo sát trực tuyến" />
+    <meta name="author" content="Trường Đại học Sao Đỏ" />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="@yield('title', 'Trang chủ') - Hệ thống khảo sát trực tuyến" />
     <meta property="og:description"
-        content="@yield('og:description', 'Hệ thống khảo sát trực tuyến - Nền tảng khảo sát hiện đại, bảo mật và dễ sử dụng.')" />
+        content="@yield('og:description', 'Hệ thống khảo sát trực tuyến Trường Đại học Sao Đỏ - Nền tảng thu thập ý kiến hiện đại, bảo mật và dễ sử dụng.')" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ url()->current() }}" />
 
     <meta property="og:image" content="@yield('og:image', asset('/image/logo.png'))">
     <meta property="og:image:type" content="@yield('og:image:type', 'image/png')">
-    <meta property="og:image:alt" content="Ảnh khảo sát">
+    <meta property="og:image:alt" content="Logo Hệ thống khảo sát Trường Đại học Sao Đỏ">
     <meta property="og:image:secure_url" content="@yield('og:image', asset('/image/logo.png'))">
     <meta property="og:image:width" content="@yield('og:image:width', 300)">
     <meta property="og:image:height" content="@yield('og:image:height', 300)">
@@ -106,36 +109,44 @@
     <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- PWA -->
-    <meta name="theme-color" content="#1e40af">
+    <meta name="theme-color" content="#174a7e">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="apple-touch-icon" href="{{ asset('image/logo.png') }}">
 
     <link rel="stylesheet"
         href="{{ asset('css/splash-screen.css') }}?v={{ @filemtime(public_path('css/splash-screen.css')) }}">
+    <link rel="stylesheet"
+        href="{{ asset('css/home.css') }}?v={{ @filemtime(public_path('css/home.css')) }}">
 
-    {{-- CSS for Glassmorphism & Improvements --}}
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}?v={{ @filemtime(public_path('css/home.css')) }}">
-
-    {{-- Christmas Theme CSS --}}
+    {{-- Seasonal Theme CSS --}}
     @if (date('m') == 12 && date('d') >= 20 && date('d') <= 25)
         <link rel="stylesheet" href="/css/christmas-theme.css">
     @endif
-
-    {{-- Happy New Year Theme CSS (Dec 28 - Jan 5) --}}
     @if ((date('m') == 12 && date('d') >= 29) || (date('m') == 1 && date('d') <= 3))
         <link rel="stylesheet" href="/css/newyear-theme.css">
     @endif
 
-
-    <!-- CSS NProgress -->
+    <!-- CSS NProgress & SweetAlert2 -->
     <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css" />
-
-    {{-- CSS SweetAlert2 --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
-    {{-- Tailwind CSS & Scripts --}}
+    {{-- Tailwind CSS + Class Dark Mode Config --}}
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    screens: {
+                        xs: '420px',
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
 
     {{-- Icons --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -194,159 +205,188 @@
 </head>
 
 <body>
+    <a href="#main-content-body"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100000] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-yellow-400 focus:text-slate-900 focus:font-bold focus:shadow-lg">
+        Chuyển tới nội dung chính
+    </a>
+
     @include('layouts.splash-screen')
     <script src="{{ asset('js/splash-screen.js') }}?v={{ @filemtime(public_path('js/splash-screen.js')) }}"></script>
 
-    <div class="bg-gradient-to-br from-blue-500 to-slate-50 text-slate-800">
+    <div class="bg-gradient-to-br from-blue-500 to-slate-50 text-slate-800 min-h-screen flex flex-col">
         {{-- Main Content Wrapper --}}
-        <div id="main-content" style="visibility: hidden;">
+        <div id="main-content" class="flex-1 flex flex-col" style="visibility: hidden;">
 
             <header class="sticky-header">
-                <div class="mx-auto px-2 sm:px-4" style="max-width: 90%;">
-                    <div class="flex items-center justify-between py-2">
-                        <a href="{{ route('khao-sat.index') }}" class="flex items-center gap-2 sm:gap-3">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between gap-3 py-1.5">
+                        <a href="{{ route('khao-sat.index') }}" class="flex items-center gap-2.5 sm:gap-3 rounded-lg py-0.5">
                             <div id="header-logo-container"
-                                class="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white/95 grid place-items-center shadow-md p-1">
+                                class="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-white/95 grid place-items-center shadow-md p-1 flex-shrink-0">
                                 <img id="header-logo-img" src="/image/logo.png" alt="Logo Trường Đại học Sao Đỏ"
                                     class="h-full w-full object-contain">
                             </div>
                             <div id="header-text-container"
                                 class="hidden min-[320px]:flex flex-col justify-center items-start">
                                 <span id="header-title-line"
-                                    class="text-white font-extrabold text-base sm:text-lg leading-tight inline-block tracking-tight">Hệ
-                                    thống khảo sát</span>
-                                <!-- <span id="header-subtitle-line"
-                                    class="hidden sm:block text-white/80 text-xs font-medium leading-tight inline-block">Thu
-                                    thập ý kiến, nâng cao chất lượng</span> -->
+                                    class="text-white font-extrabold text-sm sm:text-base lg:text-lg leading-tight inline-block tracking-tight">
+                                    Hệ thống khảo sát
+                                </span>
+                                <span class="hidden md:inline-block text-sky-100/85 text-[11px] font-medium leading-tight">
+                                    Trường Đại học Sao Đỏ
+                                </span>
                             </div>
                         </a>
-                        <nav class="flex items-center gap-2 sm:gap-4">
+
+                        <nav aria-label="Điều hướng chính" class="flex items-center gap-1.5 sm:gap-3">
+                            @if (Request::routeIs('khao-sat.index'))
+                                <a href="#survey-list"
+                                    class="nav-text-link hidden md:inline-flex items-center px-2.5 py-2 text-white/90 hover:text-white text-sm font-medium rounded-lg">
+                                    Đợt khảo sát
+                                </a>
+                                <a href="#faq"
+                                    class="nav-text-link hidden lg:inline-flex items-center px-2.5 py-2 text-white/90 hover:text-white text-sm font-medium rounded-lg">
+                                    Hỏi đáp
+                                </a>
+                            @endif
+
                             <a href="https://saodo.edu.vn/vi/about/Gioi-thieu-ve-truong-Dai-hoc-Sao-Do.html"
-                                target="_blank"
-                                class="text-white/90 hover:text-white text-xs sm:text-sm font-medium transition xs:inline">GIỚI
-                                THIỆU</a>
+                                target="_blank" rel="noopener noreferrer"
+                                class="nav-text-link hidden sm:inline-flex items-center px-2.5 py-2 text-white/90 hover:text-white text-xs sm:text-sm font-medium rounded-lg">
+                                Giới thiệu
+                            </a>
 
                             <!-- Nút cài đặt PWA -->
-                            <a href="javascript:void(0)" id="pwa-install-btn"
-                                class="hidden h-[32px] sm:h-[38px] px-2 sm:px-3 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition backdrop-blur-sm shadow-md"
-                                title="Cài đặt ứng dụng">
-                                <i class="bi bi-download text-xs sm:text-sm"></i>
+                            <button type="button" id="pwa-install-btn"
+                                class="hidden min-h-[40px] sm:min-h-[42px] px-3 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-md cursor-pointer"
+                                aria-label="Cài đặt ứng dụng" title="Cài đặt ứng dụng">
+                                <i class="bi bi-download text-sm" aria-hidden="true"></i>
                                 <span class="text-xs sm:text-sm font-semibold hidden xs:inline">Cài đặt</span>
-                            </a>
+                            </button>
 
-                            <a href="javascript:void(0)" id="theme-toggle"
-                                class="h-[32px] w-[32px] sm:h-[38px] sm:w-[38px] flex items-center justify-center rounded-lg bg-white/20 text-white hover:bg-white/30 transition backdrop-blur-sm"
-                                title="Chuyển chế độ tối/sáng">
-                                <i id="theme-toggle-icon" class="bi bi-moon-fill text-xs sm:text-sm"></i>
-                            </a>
+                            <button type="button" id="theme-toggle"
+                                class="min-h-[40px] min-w-[40px] sm:min-h-[42px] sm:min-w-[42px] flex items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 border border-white/15 transition backdrop-blur-sm cursor-pointer"
+                                aria-label="Chuyển chế độ sáng hoặc tối" aria-pressed="false" title="Chuyển chế độ sáng/tối">
+                                <i id="theme-toggle-icon" class="bi bi-moon-fill text-sm" aria-hidden="true"></i>
+                            </button>
+
                             <a href="{{ route('admin.dashboard') }}"
-                                class="px-2 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-white/20 text-white text-xs font-semibold hover:bg-white/30 transition backdrop-blur-sm"
+                                class="min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/25 border border-white/15 transition backdrop-blur-sm"
                                 title="Truy cập trang quản trị">
-                                <i class="bi bi-shield-lock-fill sm:mr-1"></i> <span class="hidden xs:inline">Quản
-                                    trị</span>
+                                <i class="bi bi-shield-lock-fill text-sm" aria-hidden="true"></i>
+                                <span class="hidden xs:inline">Quản trị</span>
                             </a>
                         </nav>
                     </div>
                 </div>
+                <div id="header-scroll-progress" class="header-scroll-progress" aria-hidden="true"></div>
             </header>
 
             {{-- Page Content --}}
-            @yield('content')
+            <main id="main-content-body" class="flex-1">
+                @yield('content')
+            </main>
 
             {{-- Footer --}}
             <footer
-                class="relative text-white pt-16 pb-8 overflow-hidden bg-gradient-to-br from-[#174a7e] to-[#1f66b3]">
-                <!-- <div class="absolute inset-0 -z-10"></div> -->
-                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-white/5"></div>
-                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5"></div>
+                class="relative text-white pt-14 pb-8 overflow-hidden bg-gradient-to-br from-[#133b66] to-[#1d5ca0]">
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></div>
 
-                <div class="mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12" style="max-width: 90%;">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10 relative z-10">
 
-                    <div class="lg:col-span-1">
+                    <div class="lens-reveal" style="--lens-delay: 0ms;">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="h-14 w-14 rounded-full bg-white/95 grid place-items-center shadow-md p-1">
+                            <div class="h-14 w-14 rounded-full bg-white/95 grid place-items-center shadow-md p-1 flex-shrink-0">
                                 <img src="/image/logo.svg" alt="Logo Trường Đại học Sao Đỏ"
                                     class="h-full w-full object-contain">
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-xl">Trường Đại học Sao Đỏ</h4>
-                                <p class="text-white/80 text-sm">Chất lượng toàn diện - Hợp tác sâu rộng - Phát triển
-                                    bền vững</p>
+                                <h4 class="font-extrabold text-lg sm:text-xl text-white">Trường Đại học Sao Đỏ</h4>
+                                <p class="text-white/80 text-xs sm:text-sm">Chất lượng toàn diện - Hợp tác sâu rộng - Phát triển bền vững</p>
                             </div>
                         </div>
-                        <p class="text-white/70 text-sm mb-6">
-                            Hệ thống khảo sát trực tuyến nhằm nâng cao chất lượng đào tạo và dịch vụ, lắng nghe ý kiến
-                            đóng
-                            góp từ các bên liên quan.
+                        <p class="text-white/75 text-sm leading-relaxed mb-5">
+                            Hệ thống khảo sát trực tuyến nhằm nâng cao chất lượng đào tạo và dịch vụ, lắng nghe ý kiến đóng góp từ các bên liên quan.
                         </p>
-                        <div class="flex items-center gap-4">
-                            <a href="https://www.facebook.com/truongdhsaodo" target="_blank"
-                                class="text-white/70 hover:text-white transition text-2xl" title="Facebook">
-                                <i class="bi bi-facebook"></i>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.facebook.com/truongdhsaodo" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg"
+                                aria-label="Facebook Trường Đại học Sao Đỏ" title="Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
                             </a>
-                            <!-- <a href="https://www.youtube.com/channel/UCiP2q-gYq8-Y-g-q" target="_blank"
-                            class="text-white/70 hover:text-white transition text-2xl" title="YouTube">
-                            <i class="bi bi-youtube"></i>
-                        </a> -->
                             <a href="mailto:info@saodo.edu.vn"
-                                class="text-white/70 hover:text-white transition text-2xl" title="Email">
-                                <i class="bi bi-envelope-fill"></i>
+                                class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg"
+                                aria-label="Gửi email tới info@saodo.edu.vn" title="Email">
+                                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://saodo.edu.vn" target="_blank" rel="noopener noreferrer"
+                                class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg"
+                                aria-label="Website chính thức Trường Đại học Sao Đỏ" title="Website">
+                                <i class="bi bi-globe2" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-1">
-                        <h5 class="font-bold text-lg mb-4 tracking-wider">THÔNG TIN LIÊN HỆ</h5>
-                        <div class="text-white/80 space-y-4 text-sm">
-                            <div class="flex flex-row items-start gap-0" style="line-height:1.9;">
-                                <span class="flex-shrink-0 flex items-center justify-center" style="height:1.6em;">
-                                    <i class="bi bi-geo-alt-fill mr-3 text-base" style="vertical-align:middle;"></i>
-                                </span>
-                                <span class="flex-1">Số 76, Nguyễn Thị Duệ, Thái Học 2, phường Chu Văn An, thành phố Hải
-                                    Phòng.</span>
+                    <div class="lens-reveal" style="--lens-delay: 80ms;">
+                        <h5 class="font-bold text-base sm:text-lg mb-4 tracking-wider text-white">THÔNG TIN LIÊN HỆ</h5>
+                        <div class="text-white/85 space-y-3.5 text-sm">
+                            <div class="flex items-start gap-3 leading-relaxed">
+                                <i class="bi bi-geo-alt-fill text-sky-300 text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <span>Số 76, Nguyễn Thị Duệ, Thái Học 2, phường Chu Văn An, thành phố Hải Phòng.</span>
                             </div>
-                            <div class="flex flex-row items-start gap-0" style="line-height:1.9;">
-                                <span class="flex-shrink-0 flex items-center justify-center" style="height:1.6em;">
-                                    <i class="bi bi-telephone-fill mr-3 text-base" style="vertical-align:middle;"></i>
-                                </span>
-                                <span class="flex-1">Điện thoại: (0220) 3882 402</span>
+                            <div class="flex items-start gap-3 leading-relaxed">
+                                <i class="bi bi-telephone-fill text-sky-300 text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <span>Điện thoại: (0220) 3882 402</span>
                             </div>
-                            <div class="flex flex-row items-start gap-0" style="line-height:1.9;">
-                                <span class="flex-shrink-0 flex items-center justify-center" style="height:1.6em;">
-                                    <i class="bi bi-printer-fill mr-3 text-base" style="vertical-align:middle;"></i>
-                                </span>
-                                <span class="flex-1">Fax: (0220) 3882 921</span>
+                            <div class="flex items-start gap-3 leading-relaxed">
+                                <i class="bi bi-printer-fill text-sky-300 text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <span>Fax: (0220) 3882 921</span>
                             </div>
-                            <div class="flex flex-row items-start gap-0" style="line-height:1.9;">
-                                <span class="flex-shrink-0 flex items-center justify-center" style="height:1.6em;">
-                                    <i class="bi bi-globe2 mr-3 text-base" style="vertical-align:middle;"></i>
-                                </span>
-                                <span class="flex-1">
-                                    <a href="https://saodo.edu.vn" class="hover:text-white hover:underline transition"
-                                        target="_blank">https://saodo.edu.vn</a>
-                                </span>
+                            <div class="flex items-start gap-3 leading-relaxed">
+                                <i class="bi bi-globe2 text-sky-300 text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <a href="https://saodo.edu.vn" class="hover:text-sky-200 underline underline-offset-4 transition"
+                                    target="_blank" rel="noopener noreferrer">https://saodo.edu.vn</a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-1">
-                        <h5 class="font-bold text-lg mb-4 tracking-wider">BẢN ĐỒ</h5>
-                        <div class="rounded-lg overflow-hidden shadow-lg">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.080211255413!2d106.39125117529709!3d21.10936808500497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31357909df4b3bff%3A0xd8784721e55d91ca!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBTYW8gxJDhu48!5e0!3m2!1svi!2s!4v1757063624491!5m2!1svi!2s"
-                                class="w-full h-full" allowfullscreen="" loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade" title="Bản đồ vị trí Trường Đại học Sao Đỏ">
-                            </iframe>
+                    <div class="lens-reveal" style="--lens-delay: 160ms;">
+                        <h5 class="font-bold text-base sm:text-lg mb-4 tracking-wider text-white">BẢN ĐỒ</h5>
+                        <div id="footer-map-container"
+                            class="relative h-52 rounded-xl overflow-hidden shadow-lg border border-white/15 bg-slate-900/40 flex flex-col justify-between p-4">
+                            <div>
+                                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">
+                                    <i class="bi bi-pin-map-fill" aria-hidden="true"></i>
+                                    <span>Trụ sở chính</span>
+                                </div>
+                                <p class="text-sm font-semibold text-white">Trường Đại học Sao Đỏ</p>
+                                <p class="text-xs text-white/80 mt-1 leading-relaxed">
+                                    Số 76, Nguyễn Thị Duệ, Thái Học 2, P. Chu Văn An, TP. Hải Phòng
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-3">
+                                <button type="button" id="load-footer-map-btn"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#174a7e] hover:bg-sky-50 text-xs font-bold transition cursor-pointer">
+                                    <i class="bi bi-map-fill" aria-hidden="true"></i>
+                                    <span>Tải bản đồ tương tác</span>
+                                </button>
+                                <a href="https://maps.google.com/?q=21.109368,106.393440" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    <span>Google Maps</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-12 border-t border-white/20 pt-6 text-center text-white/60 text-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 border-t border-white/15 pt-6 text-center text-white/75 text-xs sm:text-sm">
                     © 2025 - {{ date('Y') }} Trường Đại học Sao Đỏ · Hệ thống khảo sát trực tuyến.
-                    <span class="text-white">
+                    <span class="text-white/90 block sm:inline mt-1 sm:mt-0">
                         Designed by
-                        <a style="color: aquamarine;" href="https://github.com/tho493" target="_blank"
-                            class="no-underline transition">
+                        <a href="https://github.com/tho493" target="_blank" rel="noopener noreferrer"
+                            class="text-sky-200 hover:text-white underline underline-offset-2 transition">
                             tho493
                         </a>
                     </span>
@@ -356,25 +396,27 @@
     </div>
 
     {{-- Interactive Effects Script --}}
-
-    <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/nprogress@0.2.0/nprogress.js"></script>
     <script>
-        // Đồng bộ icon Dark Mode ngay khi load DOM
         document.addEventListener('DOMContentLoaded', function () {
             const themeToggleIcon = document.getElementById('theme-toggle-icon');
-            if (themeToggleIcon) {
-                if (document.documentElement.classList.contains('dark')) {
-                    themeToggleIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
-                } else {
-                    themeToggleIcon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            function syncThemeUI() {
+                const isDark = document.documentElement.classList.contains('dark');
+                if (themeToggleIcon) {
+                    themeToggleIcon.classList.toggle('bi-sun-fill', isDark);
+                    themeToggleIcon.classList.toggle('bi-moon-fill', !isDark);
+                }
+                if (themeToggleBtn) {
+                    themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
                 }
             }
 
-            const themeToggleBtn = document.getElementById('theme-toggle');
+            syncThemeUI();
+
             if (themeToggleBtn && themeToggleIcon) {
-                // Cấu hình transition cho icon xoay
                 themeToggleIcon.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
 
                 function toggleTheme() {
@@ -382,25 +424,27 @@
                     if (isDark) {
                         document.documentElement.classList.remove('dark');
                         localStorage.setItem('theme', 'light');
-                        themeToggleIcon.classList.replace('bi-sun-fill', 'bi-moon-fill');
                     } else {
                         document.documentElement.classList.add('dark');
                         localStorage.setItem('theme', 'dark');
-                        themeToggleIcon.classList.replace('bi-moon-fill', 'bi-sun-fill');
                     }
+                    syncThemeUI();
                 }
 
-                themeToggleBtn.addEventListener('click', function (event) {
-                    // Hiệu ứng xoay và thu nhỏ icon trước
+                themeToggleBtn.addEventListener('click', function () {
+                    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (prefersReduced) {
+                        toggleTheme();
+                        return;
+                    }
+
                     themeToggleIcon.style.transform = 'rotate(180deg) scale(0.3)';
 
                     setTimeout(() => {
-                        // Nếu trình duyệt hỗ trợ View Transitions API
                         if (document.startViewTransition) {
                             const rect = themeToggleBtn.getBoundingClientRect();
                             const x = rect.left + rect.width / 2;
                             const y = rect.top + rect.height / 2;
-
                             const endRadius = Math.hypot(
                                 Math.max(x, window.innerWidth - x),
                                 Math.max(y, window.innerHeight - y)
@@ -411,52 +455,24 @@
                             });
 
                             transition.ready.then(() => {
-                                const clipPath = [
-                                    `circle(0px at ${x}px ${y}px)`,
-                                    `circle(${endRadius}px at ${x}px ${y}px)`
-                                ];
-
                                 document.documentElement.animate(
                                     {
-                                        clipPath: clipPath
+                                        clipPath: [
+                                            `circle(0px at ${x}px ${y}px)`,
+                                            `circle(${endRadius}px at ${x}px ${y}px)`
+                                        ]
                                     },
                                     {
-                                        duration: 500,
+                                        duration: 450,
                                         easing: 'ease-in-out',
                                         pseudoElement: '::view-transition-new(root)'
                                     }
                                 );
                             });
                         } else {
-                            // Fallback cho trình duyệt không hỗ trợ (ví dụ: Firefox)
-                            const overlay = document.createElement('div');
-                            Object.assign(overlay.style, {
-                                position: 'fixed',
-                                inset: '0',
-                                zIndex: '999999',
-                                pointerEvents: 'none',
-                                opacity: '0',
-                                transition: 'opacity 0.25s ease-in-out',
-                                backgroundColor: document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.15)' : 'rgba(15, 23, 42, 0.15)',
-                                backdropFilter: 'blur(4px)',
-                                webkitBackdropFilter: 'blur(4px)'
-                            });
-                            document.body.appendChild(overlay);
-
-                            requestAnimationFrame(() => {
-                                overlay.style.opacity = '1';
-                            });
-
-                            setTimeout(() => {
-                                toggleTheme();
-                                requestAnimationFrame(() => {
-                                    overlay.style.opacity = '0';
-                                });
-                                setTimeout(() => overlay.remove(), 250);
-                            }, 150);
+                            toggleTheme();
                         }
 
-                        // Khôi phục lại icon sau khi chuyển đổi hoàn tất
                         setTimeout(() => {
                             themeToggleIcon.style.transform = 'rotate(360deg) scale(1)';
                             setTimeout(() => {
@@ -467,19 +483,23 @@
                                 }, 50);
                             }, 400);
                         }, 50);
-
-                    }, 150);
+                    }, 120);
                 });
             }
 
-
+            // Click-to-load Footer Google Maps
+            const loadMapBtn = document.getElementById('load-footer-map-btn');
+            const mapContainer = document.getElementById('footer-map-container');
+            if (loadMapBtn && mapContainer) {
+                loadMapBtn.addEventListener('click', function () {
+                    mapContainer.className = 'relative h-52 rounded-xl overflow-hidden shadow-lg border border-white/15 bg-slate-900/40';
+                    mapContainer.innerHTML = '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.080211255413!2d106.39125117529709!3d21.10936808500497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31357909df4b3bff%3A0xd8784721e55d91ca!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBTYW8gxJDhu48!5e0!3m2!1svi!2s!4v1757063624491!5m2!1svi!2s" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ vị trí Trường Đại học Sao Đỏ"></iframe>';
+                });
+            }
         });
 
         NProgress.start();
-
-        window.addEventListener('load', function () {
-            NProgress.done();
-        });
+        window.addEventListener('load', () => NProgress.done());
         document.addEventListener('ajax:send', () => NProgress.start());
         document.addEventListener('ajax:complete', () => NProgress.done());
         if (window.jQuery) {
@@ -489,61 +509,285 @@
 
         const header = document.querySelector('header.sticky-header');
         if (header) {
-            let lastScrollY = window.scrollY;
+            const scrollProgressBar = document.getElementById('header-scroll-progress');
+            let cachedHeaderHeight = header.offsetHeight || 64;
+            let lastScrollY = Math.max(0, window.scrollY);
+            let wasScrolled = lastScrollY > 40;
+            let wasHidden = false;
+            let scrollRafId = null;
+
+            function measureHeaderDimensions() {
+                cachedHeaderHeight = header.offsetHeight || 64;
+                document.documentElement.style.setProperty('--header-height', `${cachedHeaderHeight}px`);
+                document.documentElement.style.setProperty(
+                    '--sticky-sidebar-top',
+                    wasHidden ? '20px' : `${cachedHeaderHeight + 16}px`
+                );
+            }
+
+            function applyHeaderScrollState() {
+                scrollRafId = null;
+                const currentScrollY = Math.max(0, window.scrollY);
+                const delta = currentScrollY - lastScrollY;
+
+                // Scrolled glass state
+                const shouldBeScrolled = currentScrollY > 40;
+                if (shouldBeScrolled !== wasScrolled) {
+                    wasScrolled = shouldBeScrolled;
+                    header.classList.toggle('scrolled', shouldBeScrolled);
+                }
+
+                // Hide / reveal with +/- 10px deadzone to eliminate trackpad jitter
+                let nextHidden = wasHidden;
+                if (currentScrollY <= 96) {
+                    nextHidden = false;
+                } else if (delta > 10 && currentScrollY > 140) {
+                    nextHidden = true;
+                } else if (delta < -10) {
+                    nextHidden = false;
+                }
+
+                if (nextHidden !== wasHidden) {
+                    wasHidden = nextHidden;
+                    header.classList.toggle('header-hidden', nextHidden);
+                    document.documentElement.classList.toggle('header-is-hidden', nextHidden);
+                    document.documentElement.style.setProperty(
+                        '--sticky-sidebar-top',
+                        nextHidden ? '20px' : `${cachedHeaderHeight + 16}px`
+                    );
+                }
+
+                // Smooth optical progress hairline
+                if (scrollProgressBar) {
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const ratio = Math.min(1, Math.max(0, currentScrollY / maxScroll));
+                    scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+                }
+
+                if (Math.abs(delta) > 10 || currentScrollY <= 96) {
+                    lastScrollY = currentScrollY;
+                }
+            }
+
+            measureHeaderDimensions();
+            if (wasScrolled) header.classList.add('scrolled');
+
+            window.addEventListener('resize', () => {
+                measureHeaderDimensions();
+                applyHeaderScrollState();
+            }, { passive: true });
+
+            window.addEventListener('load', () => {
+                measureHeaderDimensions();
+                applyHeaderScrollState();
+            }, { passive: true });
 
             window.addEventListener('scroll', () => {
-                const currentScrollY = window.scrollY;
-
-                // 1. Mờ nền khi cuộn xuống quá 50px
-                if (currentScrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
+                if (!scrollRafId) {
+                    scrollRafId = requestAnimationFrame(applyHeaderScrollState);
                 }
-
-                // 2. Trượt ẩn khi cuộn tiếp xuống xa, trượt hiển thị lại khi cuộn ngược lên
-                if (currentScrollY > 120 && currentScrollY > lastScrollY) {
-                    header.classList.add('header-hidden');
-                } else if (currentScrollY < lastScrollY) {
-                    header.classList.remove('header-hidden');
-                }
-
-                lastScrollY = Math.max(0, currentScrollY);
             }, { passive: true });
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const sr = ScrollReveal({
-                origin: 'bottom',    // Xuất hiện từ phía dưới
-                distance: '40px',    // Khoảng cách di chuyển
-                duration: 800,       // Thời gian hiệu ứng (ms)
-                delay: 200,          // Độ trễ trước khi bắt đầu (ms)
-                opacity: 0,          // Bắt đầu với trạng thái trong suốt
-                scale: 1,            // Không thay đổi kích thước
-                easing: 'cubic-bezier(0.5, 0, 0, 1)',
-                reset: false         // Chạy hiệu ứng lại
+        // Global Lens Reveal Observer across all pages
+        (function () {
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let lensObserver = null;
+
+            function markVisible(el) {
+                if (!el || el.classList.contains('is-visible') || el.classList.contains('lens-done')) return;
+                el.classList.add('is-visible');
+                el.addEventListener('transitionend', function onEnd(e) {
+                    if (e.target === el && e.propertyName === 'transform') {
+                        el.classList.remove('lens-reveal', 'is-visible');
+                        el.classList.add('lens-done');
+                        el.removeEventListener('transitionend', onEnd);
+                    }
+                });
+            }
+
+            window.revealLensIn = function (root) {
+                const scope = root || document;
+                const items = Array.from(scope.querySelectorAll('.lens-reveal'));
+                if (!items.length) return;
+
+                if (prefersReduced) {
+                    items.forEach(markVisible);
+                    return;
+                }
+
+                function trigger() {
+                    items.forEach(el => {
+                        if (lensObserver) lensObserver.unobserve(el);
+                        void el.offsetWidth;
+                    });
+                    requestAnimationFrame(() => {
+                        items.forEach(markVisible);
+                    });
+                }
+
+                if (document.documentElement.classList.contains('no-splash') || sessionStorage.getItem('splash_shown')) {
+                    trigger();
+                } else {
+                    document.addEventListener('splashDismissed', trigger, { once: true });
+                    setTimeout(trigger, 3800);
+                }
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const targets = document.querySelectorAll('.lens-reveal');
+                if (!targets.length) return;
+
+                if (prefersReduced || !('IntersectionObserver' in window)) {
+                    targets.forEach(markVisible);
+                    return;
+                }
+
+                function startObserver() {
+                    if (lensObserver) return;
+                    lensObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                markVisible(entry.target);
+                                lensObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+                    document.querySelectorAll('.lens-reveal').forEach(el => lensObserver.observe(el));
+                }
+
+                if (document.documentElement.classList.contains('no-splash') || sessionStorage.getItem('splash_shown')) {
+                    requestAnimationFrame(startObserver);
+                } else {
+                    document.addEventListener('splashDismissed', startObserver, { once: true });
+                    setTimeout(startObserver, 3800);
+                }
             });
+        })();
 
-            // Hiệu ứng cho Banner
-            sr.reveal('.reveal-banner-text', { origin: 'left', distance: '40px', duration: 600 });
-            sr.reveal('.reveal-banner-image', { origin: 'right', distance: '40px', duration: 600 });
+        // Shared iOS Numeric Roll Helper
+        (function () {
+            function parseComparableValue(str) {
+                const text = String(str).trim();
+                const timerMatch = text.match(/^(\d+):(\d{2})$/);
+                if (timerMatch) {
+                    return parseInt(timerMatch[1], 10) * 60 + parseInt(timerMatch[2], 10);
+                }
+                const num = parseFloat(text.replace(/[^\d.-]/g, ''));
+                return Number.isNaN(num) ? 0 : num;
+            }
 
-            // Hiệu ứng cho tiêu đề section khảo sát
-            sr.reveal('.reveal-section-title', { duration: 600, scale: 0.95 });
+            function splitNumericSuffix(str) {
+                const text = String(str);
+                const match = text.match(/^(.*?)([^0-9:]*)$/);
+                return match ? [match[1], match[2]] : [text, ''];
+            }
 
-            // Hiệu ứng cho các card khảo sát (xuất hiện lần lượt)
-            sr.reveal('.reveal-survey-card', { interval: 100 });
+            window.updateNumberWithAnimation = function ($elOrEl, newText) {
+                if (!$elOrEl) return;
+                const el = $elOrEl.jquery ? $elOrEl[0] : $elOrEl;
+                if (!el) return;
+
+                const targetText = String(newText);
+                const oldText = el.getAttribute('data-ios-value') ?? el.textContent ?? '';
+
+                if (oldText === targetText) return;
+                el.setAttribute('data-ios-value', targetText);
+
+                const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReduced || !oldText.trim()) {
+                    el.textContent = targetText;
+                    return;
+                }
+
+                const isIncreasing = parseComparableValue(targetText) >= parseComparableValue(oldText);
+                const dirClass = isIncreasing ? 'is-up' : 'is-down';
+
+                const [oldBody] = splitNumericSuffix(oldText);
+                const [newBody, newSuffix] = splitNumericSuffix(targetText);
+                const offset = oldBody.length - newBody.length;
+
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < newBody.length; i++) {
+                    const newChar = newBody[i];
+                    const oldIdx = i + offset;
+                    const oldChar = oldIdx >= 0 && oldIdx < oldBody.length ? oldBody[oldIdx] : '';
+
+                    if (/\d/.test(newChar) && oldChar !== newChar) {
+                        const slot = document.createElement('span');
+                        slot.className = 'ios-num-slot';
+
+                        const track = document.createElement('span');
+                        track.className = `ios-num-track ${dirClass}`;
+                        track.setAttribute('data-prev', oldChar);
+
+                        const curr = document.createElement('span');
+                        curr.className = 'ios-num-curr';
+                        curr.textContent = newChar;
+
+                        track.appendChild(curr);
+                        slot.appendChild(track);
+                        fragment.appendChild(slot);
+                    } else {
+                        const staticSpan = document.createElement('span');
+                        staticSpan.className = 'ios-num-static';
+                        staticSpan.textContent = newChar;
+                        fragment.appendChild(staticSpan);
+                    }
+                }
+
+                if (newSuffix) {
+                    const suffixSpan = document.createElement('span');
+                    suffixSpan.className = 'ios-num-static';
+                    suffixSpan.textContent = newSuffix;
+                    fragment.appendChild(suffixSpan);
+                }
+
+                if (!el.classList.contains('progress-bar-dynamic')) {
+                    el.classList.add('ios-num-inline');
+                }
+
+                el.textContent = '';
+                el.appendChild(fragment);
+            };
+        })();
+
+        // Back-to-top floating button visibility
+        document.addEventListener('DOMContentLoaded', function () {
+            const backTopBtn = document.getElementById('back-to-top-btn');
+            if (!backTopBtn) return;
+
+            function toggleBackTop() {
+                const show = window.scrollY > 480;
+                backTopBtn.classList.toggle('opacity-0', !show);
+                backTopBtn.classList.toggle('translate-y-4', !show);
+                backTopBtn.classList.toggle('pointer-events-none', !show);
+            }
+
+            toggleBackTop();
+            window.addEventListener('scroll', toggleBackTop, { passive: true });
+            backTopBtn.addEventListener('click', function () {
+                const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+            });
         });
-
     </script>
+
+    <button type="button" id="back-to-top-btn"
+        class="fixed bottom-5 right-5 z-40 min-h-[44px] min-w-[44px] w-11 h-11 rounded-full bg-[#174a7e]/90 hover:bg-[#1f66b3] dark:bg-slate-800/90 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-600/80 shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer"
+        aria-label="Lên đầu trang" title="Lên đầu trang">
+        <i class="bi bi-arrow-up text-lg" aria-hidden="true"></i>
+    </button>
 
     <!-- PWA Install Banner -->
     <div id="pwa-install-banner"
-        class="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-4 z-[100] p-4 max-w-md transition-all duration-500 transform translate-y-full opacity-0 hidden">
+        class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-4 z-[100] max-w-md transition-all duration-500 transform translate-y-full opacity-0 hidden">
         <div
-            class="glass-effect p-5 rounded-xl shadow-lg flex items-start gap-4 border border-white/10 dark:bg-slate-900/80">
+            class="glass-effect p-5 rounded-xl shadow-lg flex items-start gap-4 border border-slate-200/60 dark:border-white/10">
             <div class="text-2xl text-emerald-500 mt-1 flex-shrink-0">
-                <i class="bi bi-download"></i>
+                <i class="bi bi-download" aria-hidden="true"></i>
             </div>
             <div class="flex-1">
                 <h6 class="font-bold text-slate-800 dark:text-white text-sm mb-1">Cài đặt ứng dụng</h6>
@@ -551,12 +795,12 @@
                     Cài đặt ứng dụng Khảo sát trực tuyến SDU để truy cập nhanh chóng và có trải nghiệm tốt nhất.
                 </p>
                 <div class="flex justify-end gap-2">
-                    <button id="pwa-banner-dismiss"
-                        class="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                    <button type="button" id="pwa-banner-dismiss"
+                        class="px-3.5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition cursor-pointer">
                         Để sau
                     </button>
-                    <button id="pwa-banner-install"
-                        class="px-4 py-1.5 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition">
+                    <button type="button" id="pwa-banner-install"
+                        class="px-4 py-2 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition cursor-pointer">
                         Cài đặt
                     </button>
                 </div>
@@ -566,12 +810,13 @@
 
     <!-- PWA iOS Install Popup -->
     <div id="pwa-ios-popup"
-        class="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-4 z-[100] p-4 max-w-sm transition-all duration-500 transform translate-y-full opacity-0 hidden">
-        <div class="glass-effect p-5 rounded-xl shadow-lg border border-white/10 dark:bg-slate-900/80">
+        class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-4 z-[100] max-w-sm transition-all duration-500 transform translate-y-full opacity-0 hidden">
+        <div class="glass-effect p-5 rounded-xl shadow-lg border border-slate-200/60 dark:border-white/10">
             <div class="flex justify-between items-start mb-2">
                 <h6 class="font-bold text-slate-800 dark:text-white text-sm">Cài đặt trên iOS</h6>
-                <button id="pwa-ios-dismiss" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                    <i class="bi bi-x-lg"></i>
+                <button type="button" id="pwa-ios-dismiss" aria-label="Đóng hướng dẫn cài đặt"
+                    class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white cursor-pointer">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
@@ -579,75 +824,16 @@
             </p>
             <ol class="text-xs text-slate-700 dark:text-slate-200 space-y-2 list-decimal pl-4">
                 <li>Mở trang web này bằng trình duyệt <strong>Safari</strong>.</li>
-                <li>Bấm nút <strong>Chia sẻ</strong> <i class="bi bi-box-arrow-up text-blue-500"></i> ở dưới màn hình.
-                </li>
-                <li>Cuộn xuống và chọn <strong>Thêm vào MH chính</strong> <i class="bi bi-plus-square"></i>.</li>
+                <li>Bấm nút <strong>Chia sẻ</strong> <i class="bi bi-box-arrow-up text-blue-500" aria-hidden="true"></i> ở dưới màn hình.</li>
+                <li>Cuộn xuống và chọn <strong>Thêm vào MH chính</strong> <i class="bi bi-plus-square" aria-hidden="true"></i>.</li>
             </ol>
-        </div>
-    </div>
-
-    <div id="cookie-consent"
-        class="fixed bottom-20 right-0 left-0 sm:left-auto sm:bottom-24 sm:right-4 z-[100] p-4 max-w-md transition-all duration-500 transform translate-y-full opacity-0">
-        <div class="glass-effect p-5 rounded-xl shadow-lg flex items-start gap-4">
-            <div class="text-2xl text-blue-500 mt-1">
-                <i class="bi bi-cookie"></i>
-            </div>
-            <div>
-                <p class="text-sm text-slate-700 mb-3">
-                    Trang web này sử dụng cookie để đảm bảo bạn có trải nghiệm tốt nhất. Vui lòng chấp nhận để tiếp tục.
-                </p>
-                <div class="flex justify-end gap-2">
-                    <button id="cookie-decline"
-                        class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
-                        Từ chối
-                    </button>
-                    <button id="cookie-accept"
-                        class="px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors">
-                        Chấp nhận
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 
     @stack('scripts')
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const cookieConsent = document.getElementById('cookie-consent');
-            const acceptButton = document.getElementById('cookie-accept');
-            const declineButton = document.getElementById('cookie-decline');
-
-            // const hasResponded = localStorage.getItem('cookie_consent') || localStorage.getItem('cookie_accepted');
-            const hasResponded = true
-
-            if (!hasResponded) {
-                setTimeout(() => {
-                    cookieConsent.classList.remove('translate-y-full', 'opacity-0');
-                }, 1000);
-            }
-
-            function hideCookieBanner() {
-                cookieConsent.classList.add('opacity-0', 'translate-y-full');
-                setTimeout(() => cookieConsent.style.display = 'none', 500);
-            }
-
-            if (acceptButton) {
-                acceptButton.addEventListener('click', function () {
-                    localStorage.setItem('cookie_consent', 'accepted');
-                    hideCookieBanner();
-                });
-            }
-
-            if (declineButton) {
-                declineButton.addEventListener('click', function () {
-                    localStorage.setItem('cookie_consent', 'declined');
-                    hideCookieBanner();
-                });
-            }
-        });
-
-        // Hàm hiển thị thông báo
+        // Hàm hiển thị thông báo dùng chung cho các trang khảo sát
         function alert(type, title, message) {
             if (arguments.length === 1) {
                 message = type;
@@ -660,7 +846,6 @@
             const alertClass = type === 'success' ? 'bg-emerald-600 text-white shadow-emerald-500/20' : 'bg-rose-600 text-white shadow-rose-500/20';
             const iconClass = type === 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
 
-            // Tạo vùng chứa toast nếu chưa có
             let toastContainer = document.getElementById('custom-toast-container');
             if (!toastContainer) {
                 toastContainer = document.createElement('div');
@@ -677,28 +862,25 @@
             const toastHtml = `
                 <div id="${toastId}" class="${alertClass} px-4 py-3 rounded-xl shadow-xl mb-3 flex items-center justify-between border border-white/10 min-w-[280px] max-w-[350px] transition-all duration-300 transform translate-y-0 opacity-100" role="alert">
                     <div class="flex items-center gap-3">
-                        <i class="bi ${iconClass} text-lg flex-shrink-0"></i>
+                        <i class="bi ${iconClass} text-lg flex-shrink-0" aria-hidden="true"></i>
                         <div class="text-sm font-medium text-left leading-snug">
                             <strong>${title}:</strong> ${message}
                         </div>
                     </div>
-                    <button type="button" class="btn-close-toast text-white/70 hover:text-white transition-colors ml-4 text-lg flex-shrink-0" aria-label="Close">
-                        <i class="bi bi-x-lg"></i>
+                    <button type="button" class="btn-close-toast text-white/70 hover:text-white transition-colors ml-4 text-lg flex-shrink-0 cursor-pointer" aria-label="Đóng thông báo">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
                     </button>
                 </div>
             `;
 
-            // Thêm toast vào vùng chứa
             toastContainer.insertAdjacentHTML('beforeend', toastHtml);
 
-            // Bắt sự kiện tắt bằng nút close
             const toastElem = document.getElementById(toastId);
             toastElem.querySelector('.btn-close-toast').onclick = function () {
                 toastElem.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toastElem.remove(), 300);
             };
 
-            // Tự động ẩn sau 5 giây
             setTimeout(() => {
                 if (toastElem) {
                     toastElem.classList.add('opacity-0', 'translate-y-2');
@@ -718,15 +900,13 @@
         const iosPopup = document.getElementById('pwa-ios-popup');
         const iosDismiss = document.getElementById('pwa-ios-dismiss');
 
-        // iOS detection and manual install guidance
         const isIOS = (navigator.userAgent.includes("Mac") && "ontouchend" in document) || /iPad|iPhone|iPod/.test(navigator.userAgent);
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
         if (isIOS && !isStandalone) {
-            // Show the install button in header and point it to manual popup instructions
             if (installBtn) {
                 installBtn.classList.remove('hidden');
-                installBtn.classList.add('flex');
+                installBtn.classList.add('inline-flex');
                 installBtn.addEventListener('click', (e) => {
                     e.preventDefault();
                     showIOSPopup();
@@ -768,18 +948,14 @@
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
-            // Prevent Chrome 67 and earlier from automatically showing the prompt
             e.preventDefault();
-            // Stash the event so it can be triggered later.
             deferredPrompt = e;
 
-            // Show the install button in header
             if (installBtn) {
                 installBtn.classList.remove('hidden');
-                installBtn.classList.add('flex');
+                installBtn.classList.add('inline-flex');
             }
 
-            // Show the custom install banner if not dismissed before
             if (installBanner && localStorage.getItem('pwa_prompt_dismissed') !== 'true') {
                 installBanner.classList.remove('hidden');
                 setTimeout(() => {
@@ -788,14 +964,12 @@
             }
         });
 
-        // Click event on header button
         if (installBtn) {
             installBtn.addEventListener('click', () => {
                 triggerInstall();
             });
         }
 
-        // Click event on banner buttons
         if (bannerInstall) {
             bannerInstall.addEventListener('click', () => {
                 triggerInstall();
@@ -811,20 +985,14 @@
 
         function triggerInstall() {
             if (!deferredPrompt) return;
-            // Hide the custom banner
             dismissBanner();
-            // Show the install prompt
             deferredPrompt.prompt();
-            // Wait for the user to respond to the prompt
             deferredPrompt.userChoice.then((choiceResult) => {
                 if (choiceResult.outcome === 'accepted') {
-                    console.log('User accepted the install prompt');
                     if (installBtn) {
                         installBtn.classList.add('hidden');
-                        installBtn.classList.remove('flex');
+                        installBtn.classList.remove('inline-flex');
                     }
-                } else {
-                    console.log('User dismissed the install prompt');
                 }
                 deferredPrompt = null;
             });
@@ -839,11 +1007,10 @@
             }
         }
 
-        window.addEventListener('appinstalled', (evt) => {
-            console.log('SDU Survey App installed successfully');
+        window.addEventListener('appinstalled', () => {
             if (installBtn) {
                 installBtn.classList.add('hidden');
-                installBtn.classList.remove('flex');
+                installBtn.classList.remove('inline-flex');
             }
             dismissBanner();
         });

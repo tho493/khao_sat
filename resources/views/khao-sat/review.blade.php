@@ -404,7 +404,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <div class="card-clean" role="region" aria-labelledby="kh-sr-head">
+                    <div class="card-clean lens-reveal" role="region" aria-labelledby="kh-sr-head" style="--lens-delay: 0ms;">
                         <div class="head" role="region" aria-labelledby="kh-sr-head">
                             <div class="icon" aria-hidden="true">
                                 <i class="bi bi-check-circle-fill"></i>

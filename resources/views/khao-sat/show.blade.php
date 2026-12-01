@@ -24,8 +24,8 @@
 @endif
 
 @push('header-scripts')
-    <script src='https://cdn.jsdelivr.net/npm/disable-devtool'></script>
-    <script>/* Obfuscated by tho493 */function _0x1e7c() { var _0x4de245 = ['OK...\x20bạn\x20thì\x20giỏi\x20rồi\x20🥲', 'Ơ...\x20sao\x20lại\x20bật\x20DevTools?\x20🤨', 'margin-top:20px;\x20color:#8b8b94;', 'length', '649968ggjWBE', 'Không\x20tin\x20à?\x20Vào\x20console\x20gõ\x2010000\x20lần\x20true', '16917sFRYqS', '90MBETym', '2135944RTjJbU', 'body', 'DOMContentLoaded', 'createElement', 'align-items:center', 'contains', 'innerHTML', 'cssText', 'join', 'justify-content:center', 'Không\x20có\x20flag\x20đâu\x20😅', '21qsgJsP', 'button:hover\x20{\x20transform:translateY(-2px);\x20background:#1d4ed8;\x20}', 'cursor:pointer;\x20background:#2563eb;\x20color:#fff;\x20transition:.2s;', '<div\x20class=\x22sub\x22\x20id=\x22sub\x22>Tắt\x20devtool\x20và\x20reload\x20để\x20tiếp\x20tục</div>', '104915HSBRmS', 'toString', 'font-family:inherit;', 'font-size:15px;\x20transition:.4s;\x20min-height:24px;', '__guard_', 'textContent', 'documentElement', '4964860pJBFnB', 'span', 'loading', 'function', '<div\x20id=\x22typing\x22\x20style=\x22', '759936MrRoZj', 'inset:0', 'cursor', 'padding:14px\x2034px;\x20font-size:15px;\x20font-weight:600;', 'typing', '@keyframes\x20blink\x20{\x2050%\x20{\x20opacity:0\x20}\x20}', 'Đẳng\x20cấp\x20quá,\x20không\x20dám\x20bug\x20🤣', 'undefined', 'display:flex', 'getElementById', '</div>', 'slice', 'font-family:Inter,system-ui,sans-serif', '<button\x20onclick=\x22location.reload()\x22>Reload</button>', 'position:fixed', 'margin-top:40px;\x20border:none;\x20border-radius:14px;', 'appendChild', '__devtoolWarningFn', '</style>', 'line-height:1.2;\x20min-height:140px;', '\x22></div>', 'overflow:hidden', 'from', '4393314IXLxxN', '300DzrzSm', '<div\x20style=\x22text-align:center;max-width:760px;padding:40px\x22>', '.sub\x20{']; _0x1e7c = function () { return _0x4de245; }; return _0x1e7c(); } var _0x20e7dc = _0xe2c6; (function (_0x1a768d, _0x180aec) { var _0x35380c = _0xe2c6, _0x3a60a0 = _0x1a768d(); while (!![]) { try { var _0x53f40d = parseInt(_0x35380c(0x1ac)) / 0x1 + -parseInt(_0x35380c(0x18d)) / 0x2 + parseInt(_0x35380c(0x18f)) / 0x3 * (-parseInt(_0x35380c(0x186)) / 0x4) + -parseInt(_0x35380c(0x1a0)) / 0x5 * (parseInt(_0x35380c(0x190)) / 0x6) + parseInt(_0x35380c(0x19c)) / 0x7 * (parseInt(_0x35380c(0x191)) / 0x8) + parseInt(_0x35380c(0x185)) / 0x9 + -parseInt(_0x35380c(0x1a7)) / 0xa; if (_0x53f40d === _0x180aec) break; else _0x3a60a0['push'](_0x3a60a0['shift']()); } catch (_0xe09b68) { _0x3a60a0['push'](_0x3a60a0['shift']()); } } }(_0x1e7c, 0x779c1), (function () { var _0x2ab05f = _0xe2c6, _0xeefa7d = ![], _0x54aed0 = null, _0x4ebcb3 = _0x2ab05f(0x1a4) + Math['random']()[_0x2ab05f(0x1a1)](0x24)[_0x2ab05f(0x179)](0x2); function _0x2bce33() { var _0x2b82b1 = _0x2ab05f; if (!_0xeefa7d) return; if (_0x54aed0 && document[_0x2b82b1(0x1a6)][_0x2b82b1(0x196)](_0x54aed0)) return; if (!document[_0x2b82b1(0x192)]) { document['readyState'] === _0x2b82b1(0x1a9) ? document['addEventListener'](_0x2b82b1(0x193), _0x2bce33) : setTimeout(_0x2bce33, 0x32); return; } document[_0x2b82b1(0x192)][_0x2b82b1(0x197)] = ''; var _0x376305 = document[_0x2b82b1(0x194)]('div'); _0x376305['id'] = _0x4ebcb3, _0x376305['style'][_0x2b82b1(0x198)] = [_0x2b82b1(0x17c), _0x2b82b1(0x16f), 'z-index:2147483647', 'background:#09090b', _0x2b82b1(0x176), _0x2b82b1(0x195), _0x2b82b1(0x19a), _0x2b82b1(0x183), _0x2b82b1(0x17a), 'color:#fff'][_0x2b82b1(0x199)](';'), _0x376305['innerHTML'] = ['<style>', _0x2b82b1(0x173), '.cursor\x20{\x20animation:blink\x20.8s\x20infinite;\x20}', _0x2b82b1(0x188), _0x2b82b1(0x18b), _0x2b82b1(0x1a3), '}', 'button\x20{', _0x2b82b1(0x17d), _0x2b82b1(0x171), _0x2b82b1(0x19e), _0x2b82b1(0x1a2), '}', _0x2b82b1(0x19d), _0x2b82b1(0x180), _0x2b82b1(0x187), _0x2b82b1(0x1ab), 'margin-top:30px;\x20font-size:56px;\x20font-weight:800;', _0x2b82b1(0x181), _0x2b82b1(0x182), _0x2b82b1(0x19f), _0x2b82b1(0x17b), _0x2b82b1(0x178)][_0x2b82b1(0x199)](''), document['body'][_0x2b82b1(0x17e)](_0x376305), _0x54aed0 = _0x376305; var _0x4c4a5d = ['Làm\x20gì\x20đấy...\x20👀', _0x2b82b1(0x18a), 'Định\x20debug\x20em\x20à?\x20😭', _0x2b82b1(0x19b), _0x2b82b1(0x189), _0x2b82b1(0x174), _0x2b82b1(0x18e)], _0xba1618 = document[_0x2b82b1(0x177)](_0x2b82b1(0x172)), _0xe89456 = 0x0; function _0x32cda0(_0x1999d9) { var _0x591d85 = _0x2b82b1; if (!_0xba1618) return; _0xba1618[_0x591d85(0x197)] = ''; var _0x5bbcdb = Array[_0x591d85(0x184)](_0x1999d9), _0x377c8f = 0x0, _0x1d3947 = setInterval(function () { var _0x2ba884 = _0x591d85; _0xba1618[_0x2ba884(0x1a5)] = _0x5bbcdb[_0x2ba884(0x179)](0x0, _0x377c8f++)['join'](''); var _0x2984ce = document[_0x2ba884(0x194)](_0x2ba884(0x1a8)); _0x2984ce['className'] = _0x2ba884(0x170), _0x2984ce['textContent'] = '|', _0xba1618['appendChild'](_0x2984ce); if (_0x377c8f > _0x5bbcdb[_0x2ba884(0x18c)]) clearInterval(_0x1d3947); }, 0x2d); } function _0x76b11e() { _0x32cda0(_0x4c4a5d[_0xe89456]), _0xe89456 = (_0xe89456 + 0x1) % _0x4c4a5d['length']; } _0x76b11e(), setInterval(_0x76b11e, 0x1194); } function _0x40af43() { if (_0xeefa7d) return; _0xeefa7d = !![], _0x2bce33(), setInterval(_0x2bce33, 0x1f4); } window[_0x2ab05f(0x17f)] = _0x40af43; }())); typeof DisableDevtool !== _0x20e7dc(0x175) && DisableDevtool({ 'ondevtoolopen': function (_0x562588, _0x46a640) { var _0x6364cd = _0x20e7dc; window[_0x6364cd(0x17f)] && window[_0x6364cd(0x17f)](); }, 'clearLog': !![], 'disableMenu': !![], 'interval': 0xc8 }); function _0xe2c6(_0x4d9e74, _0x20e3ca) { _0x4d9e74 = _0x4d9e74 - 0x16f; var _0x1e7c28 = _0x1e7c(); var _0xe2c666 = _0x1e7c28[_0x4d9e74]; return _0xe2c666; } setInterval(function () { var _0x1e55ce = _0x20e7dc; typeof window[_0x1e55ce(0x17f)] !== _0x1e55ce(0x1aa) && (document['body'][_0x1e55ce(0x197)] = '', location['reload']()); }, 0x3e8);</script>
+    <!-- <script src='https://cdn.jsdelivr.net/npm/disable-devtool'></script>
+    <script>/* Obfuscated by tho493 */function _0x1e7c() { var _0x4de245 = ['OK...\x20bạn\x20thì\x20giỏi\x20rồi\x20🥲', 'Ơ...\x20sao\x20lại\x20bật\x20DevTools?\x20🤨', 'margin-top:20px;\x20color:#8b8b94;', 'length', '649968ggjWBE', 'Không\x20tin\x20à?\x20Vào\x20console\x20gõ\x2010000\x20lần\x20true', '16917sFRYqS', '90MBETym', '2135944RTjJbU', 'body', 'DOMContentLoaded', 'createElement', 'align-items:center', 'contains', 'innerHTML', 'cssText', 'join', 'justify-content:center', 'Không\x20có\x20flag\x20đâu\x20😅', '21qsgJsP', 'button:hover\x20{\x20transform:translateY(-2px);\x20background:#1d4ed8;\x20}', 'cursor:pointer;\x20background:#2563eb;\x20color:#fff;\x20transition:.2s;', '<div\x20class=\x22sub\x22\x20id=\x22sub\x22>Tắt\x20devtool\x20và\x20reload\x20để\x20tiếp\x20tục</div>', '104915HSBRmS', 'toString', 'font-family:inherit;', 'font-size:15px;\x20transition:.4s;\x20min-height:24px;', '__guard_', 'textContent', 'documentElement', '4964860pJBFnB', 'span', 'loading', 'function', '<div\x20id=\x22typing\x22\x20style=\x22', '759936MrRoZj', 'inset:0', 'cursor', 'padding:14px\x2034px;\x20font-size:15px;\x20font-weight:600;', 'typing', '@keyframes\x20blink\x20{\x2050%\x20{\x20opacity:0\x20}\x20}', 'Đẳng\x20cấp\x20quá,\x20không\x20dám\x20bug\x20🤣', 'undefined', 'display:flex', 'getElementById', '</div>', 'slice', 'font-family:Inter,system-ui,sans-serif', '<button\x20onclick=\x22location.reload()\x22>Reload</button>', 'position:fixed', 'margin-top:40px;\x20border:none;\x20border-radius:14px;', 'appendChild', '__devtoolWarningFn', '</style>', 'line-height:1.2;\x20min-height:140px;', '\x22></div>', 'overflow:hidden', 'from', '4393314IXLxxN', '300DzrzSm', '<div\x20style=\x22text-align:center;max-width:760px;padding:40px\x22>', '.sub\x20{']; _0x1e7c = function () { return _0x4de245; }; return _0x1e7c(); } var _0x20e7dc = _0xe2c6; (function (_0x1a768d, _0x180aec) { var _0x35380c = _0xe2c6, _0x3a60a0 = _0x1a768d(); while (!![]) { try { var _0x53f40d = parseInt(_0x35380c(0x1ac)) / 0x1 + -parseInt(_0x35380c(0x18d)) / 0x2 + parseInt(_0x35380c(0x18f)) / 0x3 * (-parseInt(_0x35380c(0x186)) / 0x4) + -parseInt(_0x35380c(0x1a0)) / 0x5 * (parseInt(_0x35380c(0x190)) / 0x6) + parseInt(_0x35380c(0x19c)) / 0x7 * (parseInt(_0x35380c(0x191)) / 0x8) + parseInt(_0x35380c(0x185)) / 0x9 + -parseInt(_0x35380c(0x1a7)) / 0xa; if (_0x53f40d === _0x180aec) break; else _0x3a60a0['push'](_0x3a60a0['shift']()); } catch (_0xe09b68) { _0x3a60a0['push'](_0x3a60a0['shift']()); } } }(_0x1e7c, 0x779c1), (function () { var _0x2ab05f = _0xe2c6, _0xeefa7d = ![], _0x54aed0 = null, _0x4ebcb3 = _0x2ab05f(0x1a4) + Math['random']()[_0x2ab05f(0x1a1)](0x24)[_0x2ab05f(0x179)](0x2); function _0x2bce33() { var _0x2b82b1 = _0x2ab05f; if (!_0xeefa7d) return; if (_0x54aed0 && document[_0x2b82b1(0x1a6)][_0x2b82b1(0x196)](_0x54aed0)) return; if (!document[_0x2b82b1(0x192)]) { document['readyState'] === _0x2b82b1(0x1a9) ? document['addEventListener'](_0x2b82b1(0x193), _0x2bce33) : setTimeout(_0x2bce33, 0x32); return; } document[_0x2b82b1(0x192)][_0x2b82b1(0x197)] = ''; var _0x376305 = document[_0x2b82b1(0x194)]('div'); _0x376305['id'] = _0x4ebcb3, _0x376305['style'][_0x2b82b1(0x198)] = [_0x2b82b1(0x17c), _0x2b82b1(0x16f), 'z-index:2147483647', 'background:#09090b', _0x2b82b1(0x176), _0x2b82b1(0x195), _0x2b82b1(0x19a), _0x2b82b1(0x183), _0x2b82b1(0x17a), 'color:#fff'][_0x2b82b1(0x199)](';'), _0x376305['innerHTML'] = ['<style>', _0x2b82b1(0x173), '.cursor\x20{\x20animation:blink\x20.8s\x20infinite;\x20}', _0x2b82b1(0x188), _0x2b82b1(0x18b), _0x2b82b1(0x1a3), '}', 'button\x20{', _0x2b82b1(0x17d), _0x2b82b1(0x171), _0x2b82b1(0x19e), _0x2b82b1(0x1a2), '}', _0x2b82b1(0x19d), _0x2b82b1(0x180), _0x2b82b1(0x187), _0x2b82b1(0x1ab), 'margin-top:30px;\x20font-size:56px;\x20font-weight:800;', _0x2b82b1(0x181), _0x2b82b1(0x182), _0x2b82b1(0x19f), _0x2b82b1(0x17b), _0x2b82b1(0x178)][_0x2b82b1(0x199)](''), document['body'][_0x2b82b1(0x17e)](_0x376305), _0x54aed0 = _0x376305; var _0x4c4a5d = ['Làm\x20gì\x20đấy...\x20👀', _0x2b82b1(0x18a), 'Định\x20debug\x20em\x20à?\x20😭', _0x2b82b1(0x19b), _0x2b82b1(0x189), _0x2b82b1(0x174), _0x2b82b1(0x18e)], _0xba1618 = document[_0x2b82b1(0x177)](_0x2b82b1(0x172)), _0xe89456 = 0x0; function _0x32cda0(_0x1999d9) { var _0x591d85 = _0x2b82b1; if (!_0xba1618) return; _0xba1618[_0x591d85(0x197)] = ''; var _0x5bbcdb = Array[_0x591d85(0x184)](_0x1999d9), _0x377c8f = 0x0, _0x1d3947 = setInterval(function () { var _0x2ba884 = _0x591d85; _0xba1618[_0x2ba884(0x1a5)] = _0x5bbcdb[_0x2ba884(0x179)](0x0, _0x377c8f++)['join'](''); var _0x2984ce = document[_0x2ba884(0x194)](_0x2ba884(0x1a8)); _0x2984ce['className'] = _0x2ba884(0x170), _0x2984ce['textContent'] = '|', _0xba1618['appendChild'](_0x2984ce); if (_0x377c8f > _0x5bbcdb[_0x2ba884(0x18c)]) clearInterval(_0x1d3947); }, 0x2d); } function _0x76b11e() { _0x32cda0(_0x4c4a5d[_0xe89456]), _0xe89456 = (_0xe89456 + 0x1) % _0x4c4a5d['length']; } _0x76b11e(), setInterval(_0x76b11e, 0x1194); } function _0x40af43() { if (_0xeefa7d) return; _0xeefa7d = !![], _0x2bce33(), setInterval(_0x2bce33, 0x1f4); } window[_0x2ab05f(0x17f)] = _0x40af43; }())); typeof DisableDevtool !== _0x20e7dc(0x175) && DisableDevtool({ 'ondevtoolopen': function (_0x562588, _0x46a640) { var _0x6364cd = _0x20e7dc; window[_0x6364cd(0x17f)] && window[_0x6364cd(0x17f)](); }, 'clearLog': !![], 'disableMenu': !![], 'interval': 0xc8 }); function _0xe2c6(_0x4d9e74, _0x20e3ca) { _0x4d9e74 = _0x4d9e74 - 0x16f; var _0x1e7c28 = _0x1e7c(); var _0xe2c666 = _0x1e7c28[_0x4d9e74]; return _0xe2c666; } setInterval(function () { var _0x1e55ce = _0x20e7dc; typeof window[_0x1e55ce(0x17f)] !== _0x1e55ce(0x1aa) && (document['body'][_0x1e55ce(0x197)] = '', location['reload']()); }, 0x3e8);</script> -->
 @endpush
 
 @push('styles')
@@ -102,12 +102,14 @@
     }
     .progress-section {
         position: sticky;
-        top: 100px;
+        top: var(--sticky-sidebar-top, 92px);
+        transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     
     @media (max-width: 1023px) {
         .progress-section {
             position: static;
+            transition: none;
         }
     }
 
@@ -158,13 +160,26 @@
     }
 
     .unanswered-question {
-        background-color: rgba(254, 202, 202, 0.3) !important; /* red-200 with opacity */
-        border-color: rgba(252, 165, 165, 0.5) !important; /* red-300 with opacity */
-        transition: all 0.3s ease-in-out;
+        background-color: rgba(254, 202, 202, 0.35) !important; /* red-200 with opacity */
+        border-color: rgba(248, 113, 113, 0.7) !important; /* red-400 with opacity */
+        transition: all 0.25s ease-in-out;
     }
 
     .unanswered-question label:first-child {
         color: #991b1b !important; /* red-800 for question text */
+    }
+
+    html.dark .unanswered-question {
+        background-color: rgba(127, 29, 29, 0.35) !important;
+        border-color: rgba(248, 113, 113, 0.7) !important;
+    }
+
+    html.dark .unanswered-question label:first-child {
+        color: #fecaca !important;
+    }
+
+    .question-card {
+        scroll-margin-top: 90px;
     }
 
     .question-card:focus-within {
@@ -174,53 +189,15 @@
         transition: all 0.3s ease-in-out;
     }
 
-    @keyframes rollUp {
-        0% {
-            transform: translateY(-80%);
-            opacity: 0;
-            filter: blur(2px);
-        }
-        50% {
-            filter: blur(1px);
-        }
-        100% {
-            transform: translateY(0);
-            opacity: 1;
-            filter: blur(0);
-        }
-    }
-
-    @keyframes rollOut {
-        0% {
-            transform: translateY(0);
-            opacity: 1;
-            filter: blur(0);
-        }
-        100% {
-            transform: translateY(80%);
-            opacity: 0;
-            filter: blur(2px);
-        }
-    }
-
-    .timer-container {
-        position: relative;
-        display: inline-block;
-    }
-
-    .timer-digit {
-        display: inline-block;
-        position: relative;
-        vertical-align: baseline;
-        transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-
-    .timer-roll-in {
-        animation: rollUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
-    }
-
-    .timer-roll-out {
-        animation: rollOut 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    #survey-timer,
+    #survey-timer-collapsed,
+    #answeredCount,
+    #totalCount,
+    #requiredCount,
+    #optionalCount,
+    #answeredCountCollapsed,
+    #totalCountCollapsed {
+        font-variant-numeric: tabular-nums;
     }
 
     .shake-effect {
@@ -259,13 +236,30 @@
         color: #ef4444 !important;
     }
 
-    html.dark #survey-completed-screen a[href*="index"] {
+    html.dark #btn-home-completed {
         background-color: #1e293b !important;
-        color: #cbd5e1 !important;
+        color: #f1f5f9 !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
     }
 
-    html.dark #survey-completed-screen a[href*="index"]:hover {
+    html.dark #btn-home-completed:hover {
         background-color: #334155 !important;
+    }
+
+    @keyframes completedSheen {
+        0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+        30% { opacity: 1; }
+        100% { transform: translate3d(125%, 0, 0); opacity: 0; }
+    }
+
+    #survey-completed-screen .completed-sheen {
+        background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.14) 48%, rgba(56, 189, 248, 0.12) 54%, transparent 72%);
+        transform: translate3d(-120%, 0, 0);
+        pointer-events: none;
+    }
+
+    #survey-completed-screen:not(.hidden) .completed-sheen {
+        animation: completedSheen 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
     }
 
     html.dark #completed-submission-id {
@@ -276,6 +270,7 @@
     /* Slide transition for survey pages */
     #survey-pages-container {
         position: relative;
+        scroll-margin-top: 90px;
         transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
@@ -298,35 +293,35 @@
         pointer-events: auto;
     }
 
-    /* Keyframes for sliding transition (Optimized for low-end mobile - no filter:blur) */
+    /* Keyframes for sliding transition with optical lens focus */
     .slide-out-left {
-        animation: slideOutLeft-effect 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation: slideOutLeft-effect 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .slide-in-right {
-        animation: slideInRight-effect 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation: slideInRight-effect 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .slide-out-right {
-        animation: slideOutRight-effect 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation: slideOutRight-effect 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .slide-in-left {
-        animation: slideInLeft-effect 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation: slideInLeft-effect 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes slideOutLeft-effect {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(-100%); opacity: 0; }
+        from { transform: translateX(0) scale(1); opacity: 1; filter: blur(0); }
+        to { transform: translateX(-100%) scale(0.97); opacity: 0; filter: blur(4px); }
     }
     @keyframes slideInRight-effect {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
+        from { transform: translateX(100%) scale(1.03); opacity: 0; filter: blur(5px); }
+        to { transform: translateX(0) scale(1); opacity: 1; filter: blur(0); }
     }
     @keyframes slideOutRight-effect {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(100%); opacity: 0; }
+        from { transform: translateX(0) scale(1); opacity: 1; filter: blur(0); }
+        to { transform: translateX(100%) scale(0.97); opacity: 0; filter: blur(4px); }
     }
     @keyframes slideInLeft-effect {
-        from { transform: translateX(-100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
+        from { transform: translateX(-100%) scale(1.03); opacity: 0; filter: blur(5px); }
+        to { transform: translateX(0) scale(1); opacity: 1; filter: blur(0); }
     }
 </style>
 @endpush
@@ -349,7 +344,7 @@
 
 @section('content')
     @if(!empty($adminModeWarning))
-        <div id="admin-warning" class="mb-4 sm:mb-6 px-3 sm:px-0" style="position: sticky; top:70px; z-index: 50;">
+        <div id="admin-warning" class="mb-4 sm:mb-6 px-3 sm:px-0" style="position: sticky; top: var(--sticky-sidebar-top, 76px); transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1); z-index: 50;">
             <div class="glass-effect bg-yellow-100/70 border-l-4 border-yellow-300 text-yellow-800 p-3 sm:p-4 rounded shadow flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-0 backdrop-blur-md">
                 <div class="flex items-start gap-2 flex-1">
                     <i class="bi bi-exclamation-triangle-fill mt-0.5 flex-shrink-0"></i>
@@ -369,37 +364,38 @@
 
     <!-- Màn hình đã hoàn thành (Ẩn mặc định) -->
     <div id="survey-completed-screen" class="hidden container mx-auto py-12 px-4">
-        <div class="max-w-2xl mx-auto glass-effect p-8 sm:p-12 text-center rounded-2xl shadow-2xl relative overflow-hidden">
-             <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-blue-50 -z-10 opacity-50"></div>
+        <div class="lens-reveal max-w-2xl mx-auto glass-effect p-8 sm:p-12 text-center rounded-2xl shadow-2xl relative overflow-hidden" style="--lens-delay: 0ms;">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-50 to-blue-50 -z-10 opacity-50"></div>
+            <div class="completed-sheen absolute inset-0 z-0" aria-hidden="true"></div>
             
-            <div class="mb-6 relative">
-                 <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto animate-bounce-slow">
-                    <i class="bi bi-check-lg text-5xl text-green-600"></i>
+            <div class="mb-6 relative z-10 lens-reveal" style="--lens-delay: 80ms;">
+                 <div class="w-24 h-24 bg-green-100 dark:bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto border border-emerald-200/70 dark:border-emerald-400/30 shadow-inner">
+                    <i class="bi bi-check-lg text-5xl text-green-600 dark:text-emerald-400"></i>
                  </div>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-4">
+            <h1 class="relative z-10 text-3xl sm:text-4xl font-extrabold text-slate-800 mb-4 lens-reveal" style="--lens-delay: 140ms;">
                 Bạn đã hoàn thành khảo sát này!
             </h1>
-            <p class="text-slate-600 text-lg mb-8">
+            <p class="relative z-10 text-slate-600 text-lg mb-8 lens-reveal" style="--lens-delay: 200ms;">
                 Cảm ơn bạn đã đóng góp ý kiến quý báu. Câu trả lời của bạn đã được hệ thống ghi nhận.
             </p>
 
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                 <a id="btn-review-answers" href="#" class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200/50">
+            <div class="relative z-10 flex flex-col sm:flex-row justify-center gap-4 lens-reveal" style="--lens-delay: 260ms;">
+                 <a id="btn-review-answers" href="#" class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-500/25">
                     <i class="bi bi-eye mr-2"></i> Xem lại đáp án
                 </a>
                 
-                 <button id="btn-redo-survey" type="button" class="inline-flex items-center justify-center px-6 py-3 bg-white text-slate-700 border border-slate-200 font-bold rounded-xl hover:bg-slate-50 hover:text-red-600 transition shadow-sm">
+                 <button id="btn-redo-survey" type="button" class="inline-flex items-center justify-center px-6 py-3 bg-white text-slate-700 border border-slate-200 font-bold rounded-xl hover:bg-slate-50 hover:text-red-600 transition shadow-sm cursor-pointer">
                     <i class="bi bi-arrow-repeat mr-2"></i> Làm lại
                 </button>
 
-                <a href="{{ route('khao-sat.index') }}" class="inline-flex items-center justify-center px-6 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition">
+                <a id="btn-home-completed" href="{{ route('khao-sat.index') }}" class="inline-flex items-center justify-center px-6 py-3 bg-slate-100 text-slate-800 border border-slate-200 font-bold rounded-xl hover:bg-slate-200 transition">
                     <i class="bi bi-house mr-2"></i> Trang chủ
                 </a>
             </div>
             
-             <p class="mt-8 text-xs text-slate-400">
+             <p class="relative z-10 mt-8 text-xs text-slate-400 lens-reveal" style="--lens-delay: 320ms;">
                 Mã phiếu: <span id="completed-submission-id" class="font-mono bg-slate-100 px-2 py-1 rounded"></span>
             </p>
         </div>
@@ -413,7 +409,7 @@
                 <div class="w-full lg:w-2/3 space-y-6">
                     
                     {{-- Header của khảo sát --}}
-                    <div class="glass-effect p-4 sm:p-6 text-center">
+                    <div class="glass-effect lens-reveal p-4 sm:p-6 text-center" style="--lens-delay: 0ms;">
                         <nav class="text-xs sm:text-sm text-slate-600 mb-3 sm:mb-4 flex flex-wrap justify-center items-center gap-1">
                             <a href="{{ url('/') }}" class="hover:text-blue-700">Trang chủ</a>
                             <span>/</span>
@@ -422,9 +418,9 @@
                             <span class="font-semibold text-slate-800">{{ Str::limit($dotKhaoSat->ten_dot, 30) }}</span>
                         </nav>
                         <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800 mb-2 px-2">{{ $dotKhaoSat->ten_dot }}</h1>
-                        <h3 class="text-sm sm:text-base text-slate-600 mb-2 px-2 text-justify">{{ $dotKhaoSat->mota ? $dotKhaoSat->mota : "Khảo sát này không có mô tả" }}</h3>
-                        <p class="text-xs sm:text-sm text-slate-500">
-                            Hạn cuối: {{ $dotKhaoSat->denngay }}
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-2 px-2 text-left sm:text-center leading-relaxed">{{ $dotKhaoSat->mota ? $dotKhaoSat->mota : "Khảo sát này không có mô tả" }}</p>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Hạn cuối: {{ $dotKhaoSat->denngay ? $dotKhaoSat->denngay->format('d/m/Y H:i') : '' }}
                         </p>
                     </div>
 
@@ -434,8 +430,8 @@
                         <input type="hidden" name="metadata[thoigian_hoanthanh]" id="thoigian_hoanthanh">
 
                         <!-- Thông tin người trả lời -->
-                        <div class="glass-effect" id="personal-info-section">
-                            <div class="bg-white/40 rounded-t-xl px-4 sm:px-6 py-3 sm:py-4 border-b border-white/30">
+                        <div class="glass-effect lens-reveal" id="personal-info-section" style="--lens-delay: 70ms;">
+                            <div class="bg-white/60 dark:bg-slate-800/70 rounded-t-xl px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200/60 dark:border-white/10">
                                 <h5 class="text-slate-800 font-bold text-base sm:text-lg m-0">Thông tin của bạn</h5>
                             </div>
                             <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -455,9 +451,9 @@
                                                         data-conditional-required-value="{{ $conditionalMap[$cauHoi->id]['requiredValue'] }}"
                                                 @endif>
                                             <label class="block font-bold text-slate-800 mb-2 sm:mb-3 text-base sm:text-lg">
-                                                <span class="text-blue-600">Câu {{ $questionCounterGlobal }}:</span>
+                                                <span class="text-blue-600 dark:text-sky-400">Câu {{ $questionCounterGlobal }}:</span>
                                                 {{ $cauHoi->noidung_cauhoi }}
-                                                @if($isRequired)<span class="text-red-600">*</span>@endif
+                                                @if($isRequired)<span class="text-red-600 dark:text-rose-400">*</span>@endif
                                             </label>
                                             @switch($cauHoi->loai_cauhoi)
                                                 @case('single_choice')
@@ -472,13 +468,13 @@
                                                         @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                             <label
                                                                 @click="setSelected('{{ $phuongAn->id }}')"
-                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                 :class="selected == '{{ $phuongAn->id }}' 
                                                                     ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                     : 'text-slate-700'">
                                                                 <input 
                                                                     type="radio" 
-                                                                    class="hidden" 
+                                                                    class="sr-only" 
                                                                     name="cau_tra_loi[{{ $cauHoi->id }}]" 
                                                                     value="{{ $phuongAn->id }}" 
                                                                     x-model="selected"
@@ -497,7 +493,7 @@
                                                                 </div>
                                                                 
                                                                 <span 
-                                                                    class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                    class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                     :class="selected == '{{ $phuongAn->id }}' ? 'font-bold' : 'font-normal'">
                                                                     {{ $phuongAn->noidung }}
                                                                 </span>
@@ -515,13 +511,13 @@
                                                     >
                                                         @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                             <label
-                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                 :class="selected.includes('{{ $phuongAn->id }}')
                                                                     ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                     : 'text-slate-700'">
                                                                 <input 
                                                                     type="checkbox" 
-                                                                    class="hidden"
+                                                                    class="sr-only"
                                                                     name="cau_tra_loi[{{ $cauHoi->id }}][]" 
                                                                     value="{{ $phuongAn->id }}"
                                                                     x-model="selected"
@@ -540,7 +536,7 @@
                                                                 </div>
                                                                 
                                                                 <span 
-                                                                    class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                    class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                     :class="selected.includes('{{ $phuongAn->id }}') ? 'font-bold' : 'font-normal'">
                                                                     {{ $phuongAn->noidung }}
                                                                 </span>
@@ -550,7 +546,7 @@
                                                     @break
 
                                                 @case('text')
-                                                    <textarea class="form-textarea mt-2 w-full rounded-lg bg-[#FFFFFF] border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                    <textarea class="form-textarea mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                             name="cau_tra_loi[{{ $cauHoi->id }}]" rows="4"
                                                             placeholder="Nhập câu trả lời của bạn..."
                                                             {{ $isRequired ? 'required' : '' }}></textarea>
@@ -566,11 +562,11 @@
                                                             @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                                 <label
                                                                     @click="setSelected('{{ $phuongAn->id }}')"
-                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                     :class="selected == '{{ $phuongAn->id }}' 
                                                                         ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                         : 'text-slate-700'">
-                                                                    <input type="radio" class="hidden" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $phuongAn->id }}" x-model="selected"
+                                                                    <input type="radio" class="sr-only" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $phuongAn->id }}" x-model="selected"
                                                                         {{ $isRequired ? 'required' : '' }}>
                                                                     
                                                                     <div 
@@ -586,7 +582,7 @@
                                                                     </div>
                                                                     
                                                                     <span 
-                                                                        class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                        class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                         :class="selected == '{{ $phuongAn->id }}' ? 'font-bold' : 'font-normal'">
                                                                         {{ $phuongAn->noidung }}
                                                                     </span>
@@ -602,17 +598,17 @@
                                                             selected: '',
                                                             setSelected(val) { this.selected = val },
                                                         }">
-                                                        <div class="flex items-center justify-between gap-2 w-full">
+                                                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 w-full">
                                                             @for($i = 1; $i <= 5; $i++)
                                                                 <label
                                                                     @click="setSelected('{{ $i }}')"
-                                                                    class="selectable-likert-card flex flex-row items-center justify-center w-12 h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                    class="selectable-likert-card flex flex-row items-center justify-center min-w-[44px] flex-1 max-w-[64px] h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                     :class="selected == '{{ $i }}' 
                                                                         ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800 font-bold' 
                                                                         : 'text-slate-700 font-normal'">
                                                                     <input 
                                                                         type="radio" 
-                                                                        class="hidden" 
+                                                                        class="sr-only" 
                                                                         name="cau_tra_loi[{{ $cauHoi->id }}]" 
                                                                         value="{{ $i }}"
                                                                         x-model="selected"
@@ -631,14 +627,14 @@
                                                     @break
 
                                                 @case('date')
-                                                    <input type="date" class="form-input mt-2 w-full rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                    <input type="date" class="form-input mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                 name="cau_tra_loi[{{ $cauHoi->id }}]"
                                                                 {{ $isRequired ? 'required' : '' }}>
                                                     @break
 
                                                 @case('number')
                                                     <input inputmode="decimal" pattern="[0-9]*" type="text" 
-                                                        class="form-input mt-2 w-full rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                        class="form-input mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                         name="cau_tra_loi[{{ $cauHoi->id }}]"
                                                         placeholder="Nhập số..."
                                                         {{ $isRequired ? 'required' : '' }}
@@ -647,7 +643,7 @@
 
                                                 @case('custom_select')
                                                      <div class="flex justify-center">
-                                                            <select class="form-input mt-2 w-full max-w-2xl rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                            <select class="form-input mt-2 w-full max-w-2xl rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                     name="cau_tra_loi[{{ $cauHoi->id }}]" {{ $isRequired ? 'required' : '' }}>
                                                                 <option value="">-- {{ $cauHoi->noidung_cauhoi }} --</option>
                                                                 @if($cauHoi->dataSource)
@@ -674,8 +670,8 @@
                         <div id="survey-pages-container">
                             @forelse($questionsByPage as $pageNumber => $questionsOnPage)
                                 <div class="survey-page" id="survey-page-{{ $pageNumber }}" style="{{ !$loop->first ? 'display: none;' : '' }}">
-                                    <div class="glass-effect">
-                                        <div class="bg-white/40 rounded-t-xl px-4 sm:px-6 py-3 sm:py-4 border-b border-white/30">
+                                    <div class="glass-effect {{ $loop->first ? 'lens-reveal' : '' }}" style="--lens-delay: 130ms;">
+                                        <div class="bg-white/60 dark:bg-slate-800/70 rounded-t-xl px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200/60 dark:border-white/10">
                                             <h5 class="text-slate-800 font-bold text-base sm:text-lg m-0">Phần {{ $pageNumber }}/{{ $questionsByPage->count() }}</h5>
                                         </div>
                                         <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -694,9 +690,9 @@
                                                         data-conditional-required-value="{{ $conditionalMap[$cauHoi->id]['requiredValue'] }}"
                                                      @endif>
                                                     <label class="block font-bold text-slate-800 mb-2 sm:mb-3 text-base sm:text-lg">
-                                                        <span class="text-blue-600">Câu {{ $questionCounterGlobal }}:</span>
+                                                        <span class="text-blue-600 dark:text-sky-400">Câu {{ $questionCounterGlobal }}:</span>
                                                         {{ $cauHoi->noidung_cauhoi }}
-                                                        @if($isRequired)<span class="text-red-600">*</span>@endif
+                                                        @if($isRequired)<span class="text-red-600 dark:text-rose-400">*</span>@endif
                                                     </label>
                                                     @switch($cauHoi->loai_cauhoi)
                                                         @case('single_choice')
@@ -711,13 +707,13 @@
                                                         @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                             <label
                                                                 @click="setSelected('{{ $phuongAn->id }}')"
-                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                 :class="selected == '{{ $phuongAn->id }}' 
                                                                     ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                     : 'text-slate-700'">
                                                                 <input 
                                                                     type="radio" 
-                                                                    class="hidden" 
+                                                                    class="sr-only" 
                                                                     name="cau_tra_loi[{{ $cauHoi->id }}]" 
                                                                     value="{{ $phuongAn->id }}" 
                                                                     x-model="selected"
@@ -736,7 +732,7 @@
                                                                 </div>
                                                                 
                                                                 <span 
-                                                                    class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                    class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                     :class="selected == '{{ $phuongAn->id }}' ? 'font-bold' : 'font-normal'">
                                                                     {{ $phuongAn->noidung }}
                                                                 </span>
@@ -753,13 +749,13 @@
                                                             }">
                                                             @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                                 <label
-                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                     :class="selected.includes('{{ $phuongAn->id }}')
                                                                         ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                         : 'text-slate-700'">
                                                                     <input 
                                                                         type="checkbox" 
-                                                                        class="hidden"
+                                                                        class="sr-only"
                                                                         name="cau_tra_loi[{{ $cauHoi->id }}][]" 
                                                                         value="{{ $phuongAn->id }}"
                                                                         x-model="selected"
@@ -778,7 +774,7 @@
                                                                     </div>
                                                                     
                                                                     <span 
-                                                                        class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                        class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                         :class="selected.includes('{{ $phuongAn->id }}') ? 'font-bold' : 'font-normal'">
                                                                         {{ $phuongAn->noidung }}
                                                                     </span>
@@ -788,7 +784,7 @@
                                                         @break
                                                             
                                                         @case('text')
-                                                            <textarea class="form-textarea mt-2 w-full rounded-lg bg-white border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                            <textarea class="form-textarea mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                     name="cau_tra_loi[{{ $cauHoi->id }}]" rows="4"
                                                                     placeholder="Nhập câu trả lời của bạn..."
                                                                     {{ $isRequired ? 'required' : '' }}></textarea>
@@ -804,11 +800,11 @@
                                                             @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                                 <label
                                                                     @click="setSelected('{{ $phuongAn->id }}')"
-                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                    class="selectable-likert-card flex flex-row items-center p-4 rounded-xl border cursor-pointer transition w-full min-h-[56px] text-center bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                     :class="selected == '{{ $phuongAn->id }}' 
                                                                         ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800' 
                                                                         : 'text-slate-700'">
-                                                                    <input type="radio" class="hidden" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $phuongAn->id }}" x-model="selected"
+                                                                    <input type="radio" class="sr-only" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $phuongAn->id }}" x-model="selected"
                                                                         {{ $isRequired ? 'required' : '' }}>
                                                                     
                                                                     <div 
@@ -824,7 +820,7 @@
                                                                     </div>
                                                                     
                                                                     <span 
-                                                                        class="text-[14px] sm:text-base leading-tight line-clamp-2 text-left flex-1"
+                                                                        class="text-[14px] sm:text-base leading-snug text-left flex-1"
                                                                         :class="selected == '{{ $phuongAn->id }}' ? 'font-bold' : 'font-normal'">
                                                                         {{ $phuongAn->noidung }}
                                                                     </span>
@@ -840,17 +836,17 @@
                                                                     selected: '',
                                                                     setSelected(val) { this.selected = val },
                                                                 }">
-                                                                <div class="flex items-center justify-between gap-2 w-full">
+                                                                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 w-full">
                                                                     @for($i = 1; $i <= 5; $i++)
                                                                         <label
                                                                             @click="setSelected('{{ $i }}')"
-                                                                            class="selectable-likert-card flex flex-row items-center justify-center w-12 h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300"
+                                                                            class="selectable-likert-card flex flex-row items-center justify-center min-w-[44px] flex-1 max-w-[64px] h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
                                                                             :class="selected == '{{ $i }}' 
                                                                                 ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800 font-bold' 
                                                                                 : 'text-slate-700 font-normal'">
                                                                             <input 
                                                                                 type="radio" 
-                                                                                class="hidden" 
+                                                                                class="sr-only" 
                                                                                 name="cau_tra_loi[{{ $cauHoi->id }}]" 
                                                                                 value="{{ $i }}"
                                                                                 x-model="selected"
@@ -869,14 +865,14 @@
                                                             @break
                 
                                                         @case('date')
-                                                            <input type="date" class="form-input mt-2 w-full rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                            <input type="date" class="form-input mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                 name="cau_tra_loi[{{ $cauHoi->id }}]"
                                                                 {{ $isRequired ? 'required' : '' }}>
                                                             @break
                 
                                                         @case('number')
                                                             <input inputmode="decimal" pattern="[0-9]*" type="text" 
-                                                                class="form-input mt-2 w-full rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                                class="form-input mt-2 w-full rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                 name="cau_tra_loi[{{ $cauHoi->id }}]"
                                                                 placeholder="Nhập số..."
                                                                 {{ $isRequired ? 'required' : '' }}
@@ -885,7 +881,7 @@
                 
                                                         @case('custom_select')
                                                             <div class="flex justify-center">
-                                                                <select class="form-input mt-2 w-full max-w-2xl rounded-lg bg-white/50 border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                                                                <select class="form-input mt-2 w-full max-w-2xl rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-sm sm:text-base text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                                                         name="cau_tra_loi[{{ $cauHoi->id }}]" {{ $isRequired ? 'required' : '' }}>
                                                                     <option value="">-- {{ $cauHoi->noidung_cauhoi }} --</option>
                                                                     @if($cauHoi->dataSource)
@@ -911,7 +907,7 @@
                         </div>
 
                         <!-- Captcha, nút Submit và điều hướng -->
-                        <div class="glass-effect p-4 sm:p-6">
+                        <div class="glass-effect lens-reveal p-4 sm:p-6" style="--lens-delay: 170ms;">
                             {{-- Captcha --}}
                             <!-- <div id="captcha-container" class="mb-4 flex justify-center" style="display: none;">
                                 <div class="g-recaptcha transform scale-90 sm:scale-100" data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"></div> 
@@ -920,7 +916,7 @@
                                 <div id="html_element"></div> 
                             </div>
 
-                            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadCallback&render=explicit" async defer></script>
+                            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
                             
                             {{-- Nút điều hướng --}}
                             <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
@@ -945,38 +941,39 @@
 
                 <!-- Sidebar Progress -->
                 <div class="w-full lg:w-1/3 order-first lg:order-last">
-                    <div class="progress-section space-y-4 sm:space-y-6">
-                        <!-- Thời gian -->
-                        <div class="glass-effect p-4 sm:p-6 flex flex-col items-center">
-                            <h6 class="font-bold text-slate-800 mb-2 sm:mb-3 text-sm sm:text-base">Đã làm trong:</h6>
-                            <div class="text-3xl sm:text-4xl font-extrabold text-blue-600" id="survey-timer">00:00</div>
-                        </div>
-                    
-                        <!-- Tiến độ -->
-                        <div id="progress-container" class="glass-effect p-4 sm:p-6 transition-all duration-300 ease-in-out lg:sticky lg:top-24 origin-top z-50">
+                    <div class="progress-section space-y-4">
+                        <!-- Thời gian & Tiến độ -->
+                        <div id="progress-container" class="glass-effect lens-reveal p-4 sm:p-5 transition-all duration-300 ease-in-out origin-top z-50" style="--lens-delay: 90ms;">
     
                             <div id="progress-content" class="transition-opacity duration-200">
-                                
-                                <div id="btn-collapse-view" class="flex justify-between items-center mb-3 sm:mb-4 group cursor-pointer lg:cursor-default">
-                                    <h6 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-blue-600 transition-colors">
+                                <div class="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-slate-200/60 dark:border-white/10">
+                                    <span class="font-semibold text-slate-700 dark:text-slate-200 text-xs sm:text-sm inline-flex items-center gap-1.5">
+                                        <i class="bi bi-clock text-blue-600 dark:text-sky-400" aria-hidden="true"></i>
+                                        Đã làm trong
+                                    </span>
+                                    <div class="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-sky-400 leading-none" id="survey-timer">00:00</div>
+                                </div>
+
+                                <div id="btn-collapse-view" class="flex justify-between items-center mb-2.5 sm:mb-3 group cursor-pointer lg:cursor-default">
+                                    <h6 class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-blue-600 dark:group-hover:text-sky-300 transition-colors">
                                         Tiến độ hoàn thành
                                     </h6>
                                     <i class="bi bi-chevron-up text-slate-500 bg-slate-100 hover:bg-slate-200 p-1 rounded-full text-xs transition-colors hidden" id="icon-collapse"></i>
                                 </div>
 
-                                <div class="w-full bg-white/40 rounded-full h-5 sm:h-6 mb-2 sm:mb-3 overflow-hidden border border-white/50">
+                                <div class="w-full bg-slate-200/70 dark:bg-slate-700/80 rounded-full h-5 sm:h-6 mb-2.5 overflow-hidden border border-slate-300/60 dark:border-white/15">
                                     <div class="progress-bar-dynamic h-5 sm:h-6 rounded-full flex items-center justify-center text-white text-xs sm:text-sm font-semibold transition-all duration-300"
                                         id="progressBar" style="width: 0%; background-color: #f59e42;">
                                     </div>
                                 </div>
                                 
-                                <div class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+                                <div class="space-y-1.5 text-xs sm:text-sm">
                                     <p class="text-slate-600 mb-1">
                                         <strong>Đã trả lời:</strong> <span id="answeredCount">0</span>/<span id="totalCount">0</span> câu
                                     </p>
-                                    <div class="flex flex-col xs:flex-row justify-between gap-1 xs:gap-0 text-[10px] sm:text-xs">
-                                        <span class="text-red-600"><i class="bi bi-asterisk"></i> Bắt buộc: <span id="requiredCount">0</span></span>
-                                        <span class="text-slate-500"><i class="bi bi-circle"></i> Không bắt buộc: <span id="optionalCount">0</span></span>
+                                    <div class="flex flex-col xs:flex-row justify-between gap-1 xs:gap-0 text-[11px] sm:text-xs">
+                                        <span class="text-red-600 dark:text-rose-400"><i class="bi bi-asterisk" aria-hidden="true"></i> Bắt buộc: <span id="requiredCount">0</span></span>
+                                        <span class="text-slate-500"><i class="bi bi-circle" aria-hidden="true"></i> Không bắt buộc: <span id="optionalCount">0</span></span>
                                     </div>
                                 </div>
                             </div>
@@ -1180,10 +1177,11 @@
 
                                 function activateSticky() {
                                     isSticky = true;
+                                    container.classList.remove('lens-reveal', 'is-visible');
+                                    container.classList.add('lens-done');
                                     placeholder.style.height = initialHeight + 'px';
                                     placeholder.classList.remove('hidden');
 
-                                    container.classList.remove('lg:sticky');
                                     container.classList.add('fixed', 'left-4', 'right-4', 'z-50');
                                     updateStickyTop();
                                     
@@ -1197,7 +1195,6 @@
                                     container.style.top = '';
 
                                     container.classList.remove('fixed', 'left-4', 'right-4', 'z-50');
-                                    container.classList.add('lg:sticky');
 
                                     clearContainerStyles();
                                     container.classList.add('glass-effect', 'p-4', 'sm:p-6');
@@ -1210,7 +1207,7 @@
                         </script>
 
                         <!-- Lưu ý -->
-                        <div class="glass-effect p-4 sm:p-6">
+                        <div class="glass-effect lens-reveal p-4 sm:p-6" style="--lens-delay: 160ms;">
                             <h6 class="font-bold text-slate-800 mb-2 text-sm sm:text-base">Lưu ý</h6>
                             <ul class="text-xs sm:text-sm text-slate-700 list-disc pl-4 sm:pl-5 space-y-1 mb-0">
                                 <li>Câu hỏi có dấu <span class="text-red-600">*</span> là bắt buộc.</li>
@@ -1248,46 +1245,6 @@
     
     document.getElementById('thoigian_batdau').value = getCurrentLocalDateTime();
     const surveyConditionalMap = @json($conditionalMap);
-
-    function updateNumberWithAnimation($el, newText) {
-        const oldText = $el.text();
-        if (oldText === newText) return;
-        
-        // Tạo wrapper nếu chưa có
-        if (!$el.hasClass('timer-container')) {
-            $el.addClass('timer-container');
-        }
-        
-        $el.find('.timer-digit').each(function(i) {
-            const oldChar = oldText[i] || '';
-            const newChar = newText[i] || '';
-            if (oldChar !== newChar) {
-                $(this).addClass('timer-roll-out');
-            }
-        });
-        
-        setTimeout(function() {
-            let html = '';
-            for (let i = 0; i < newText.length; i++) {
-                const char = newText[i];
-                const oldChar = oldText[i] || '';
-                
-                if (char !== oldChar) {
-                    html += `<span class="timer-digit timer-roll-in">${char}</span>`;
-                } else {
-                    html += `<span class="timer-digit">${char}</span>`;
-                }
-            }
-            $el.html(html);
-            
-            setTimeout(function() {
-                $el.find('.timer-roll-in').removeClass('timer-roll-in');
-            }, 500);
-        }, 250);
-    }
-    
-    // Đặt vào window để có thể truy cập từ DOMContentLoaded
-    window.updateNumberWithAnimation = updateNumberWithAnimation;
 
      $(document).ready(function() {
         const surveyForm = $('#formKhaoSat');
@@ -1423,6 +1380,9 @@
 
             $('.question-card').each(function() {
                 const $card = $(this);
+                if ($card.is('[data-conditional-parent-id]') && $card.attr('data-condition-met') !== 'true') {
+                    return;
+                }
                 totalVisibleQuestions++;
 
                 const isRequiredOriginally =
@@ -1529,6 +1489,7 @@
                 }
 
                 const $childInputs = $childCard.find('input[name^="cau_tra_loi"], textarea[name^="cau_tra_loi"], select[name^="cau_tra_loi"]');
+                $childCard.attr('data-condition-met', shouldShow ? 'true' : 'false');
 
                 if (shouldShow) {
                     if (!$childCard.is(':visible')) {
@@ -1541,7 +1502,12 @@
                     if ($childCard.is(':visible')) {
                         $childCard.slideUp(200, function() {
                             clearQuestionValues($childCard);
+                            if (typeof updateProgress === 'function') {
+                                updateProgress();
+                            }
                         });
+                    } else {
+                        clearQuestionValues($childCard);
                     }
                     $childInputs.prop('required', false);
                 }
@@ -1558,9 +1524,21 @@
          * @param {jQuery} questionCard - Đối tượng jQuery của .question-card
          */
         function clearQuestionValues($questionCard) {
+            $questionCard.data('touched', false).removeClass('unanswered-question shake-effect');
             $questionCard.find('input[type="radio"], input[type="checkbox"]').prop('checked', false);
             $questionCard.find('input[type="text"], input[type="number"], input[type="date"], textarea').val('');
             $questionCard.find('select').val('');
+            $questionCard.find('[x-data*="selected"]').each(function() {
+                let alpineData = null;
+                if (typeof Alpine !== 'undefined' && Alpine.$data) {
+                    alpineData = Alpine.$data(this);
+                } else if (this.__x) {
+                    alpineData = this.__x.$data;
+                }
+                if (alpineData && 'selected' in alpineData) {
+                    alpineData.selected = Array.isArray(alpineData.selected) ? [] : '';
+                }
+            });
         }
 
         // Check trạng thái đã hoàn thành
@@ -1575,6 +1553,9 @@
                     $('#survey-main-container').hide();
                     // Hiện màn hình hoàn thành
                     $('#survey-completed-screen').removeClass('hidden');
+                    if (typeof window.revealLensIn === 'function') {
+                        window.revealLensIn(document.getElementById('survey-completed-screen'));
+                    }
                     
                     // Cập nhật link xem lại
                     if (data.id) {
@@ -1617,11 +1598,11 @@
         }
 
         if (!checkCompletionStatus()) {
-            // Chạy lần đầu khi load nếu chưa hoàn thành
+            // Ẩn các câu điều kiện trước khi khôi phục dữ liệu & đánh giá điều kiện
+            $('.question-card[data-conditional-parent-id]').attr('data-condition-met', 'false').hide();
             loadProgress();
             checkAllConditions();
             updateProgress();
-            $('.question-card[data-conditional-parent-id]').hide();
         }
         
         surveyForm.on('input change', function() {
@@ -1636,10 +1617,15 @@
             }, 50);
         });
 
-        // Track khi người dùng đã interact với câu hỏi
-        $('.question-card').on('focusin click', function() {
-            $(this).data('touched', true);
-            updateProgress();
+        // Đánh dấu câu hỏi đã tương tác sau khi rời focus khỏi card
+        $('.question-card').on('focusout', function() {
+            const cardEl = this;
+            setTimeout(function() {
+                if (!cardEl.contains(document.activeElement)) {
+                    $(cardEl).data('touched', true);
+                    updateProgress();
+                }
+            }, 50);
         });
 
 
@@ -1808,31 +1794,31 @@
 // Biến kiểm tra trạng thái
 var isCaptchaRendered = false;
 
-var onloadCallback = function() {
-    console.log("Turnstile is ready!");
-};
+function renderTurnstileIfReady(retriesLeft = 10) {
+    if (isCaptchaRendered) return;
+    if (typeof turnstile !== 'undefined') {
+        turnstile.render('#html_element', {
+            'sitekey': "{{ $siteKey }}",
+            'response-field-name': 'g-recaptcha-response'
+        });
+        isCaptchaRendered = true;
+    } else if (retriesLeft > 0) {
+        setTimeout(() => renderTurnstileIfReady(retriesLeft - 1), 300);
+    }
+}
 
 function updateNavigationButtons() {
     // Ẩn/hiện nút Quay lại
     $('#prevBtn').toggle(currentPageIndex > 0);
     $('#prev-placeholder').toggle(currentPageIndex <= 0);
 
-    if (currentPageIndex === totalPages - 1) {
+    if (currentPageIndex >= totalPages - 1) {
         $('#nextBtn').hide();
         $('#submitBtn').show();
         
         // Hiện container trước
         $('#captcha-container').show(); 
-
-        if (!isCaptchaRendered) {
-            if (typeof turnstile !== 'undefined') {
-                turnstile.render('#html_element', {
-                    'sitekey' : "{{ $siteKey }}",
-                    'response-field-name': 'g-recaptcha-response'
-                });
-                isCaptchaRendered = true;
-            }
-        }
+        renderTurnstileIfReady();
 
     } else {
         $('#nextBtn').show();
@@ -1870,6 +1856,19 @@ function updateNavigationButtons() {
         const $currentPage = $(`#survey-page-${currentPageKey}`);
         const $newPage = $(`#survey-page-${newPageKey}`);
         const $container = $('#survey-pages-container');
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+            $currentPage.hide().removeClass('slide-out-left slide-out-right active-slide');
+            $newPage.show().removeClass('slide-in-left slide-in-right');
+            currentPageIndex = newIndex;
+            updateNavigationButtons();
+            const containerEl = document.getElementById('survey-pages-container');
+            if (containerEl) {
+                containerEl.scrollIntoView({ behavior: 'auto' });
+            }
+            return;
+        }
         
         const isNext = newIndex > currentPageIndex;
         
