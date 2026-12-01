@@ -12,6 +12,11 @@ require __DIR__ . '/admin.php';
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('login', [LoginController::class, 'login']);
 Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('refresh-csrf-token', function () {
+    return response()->json([
+        'csrf_token' => csrf_token(),
+    ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('csrf.refresh');
 
 // Route::prefix('api')->name('api.')->group(function () {
 //     Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])->name('ask');

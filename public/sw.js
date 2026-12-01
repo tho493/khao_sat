@@ -1,6 +1,5 @@
-const CACHE_NAME = 'sdu-survey-cache-v3';
+const CACHE_NAME = 'sdu-survey-cache-v4';
 const ASSETS_TO_CACHE = [
-  '/',
   '/favicon.ico',
   '/image/logo.png',
   '/css/splash-screen.css',
@@ -42,7 +41,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch events: Stale-While-Revalidate for pages, cache-first for static assets & CDNs
+// Fetch events: cache-first for static assets & CDNs only; never cache HTML/auth/dynamic routes
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') {
     return;
@@ -56,13 +55,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // For administrative or dynamic submission routes, always fetch from network (do not use cache)
-  if (isSameOrigin && (url.pathname.startsWith('/admin') || url.pathname.startsWith('/khao-sat/submit') || url.pathname.includes('/api/'))) {
-    event.respondWith(fetch(event.request));
+  if (isSameOrigin && url.pathname === '/sw.js') {
     return;
   }
 
-  // Check if it is a static asset (CSS, JS, images, fonts, CDN resources)
+  // Only cache immutable/static assets (CSS, JS, images, fonts, CDN resources)
   const isStaticAsset = isCDN || (
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js') ||
@@ -76,44 +73,24 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.ttf')
   );
 
-  if (isStaticAsset) {
-    // Cache-first strategy for static assets & CDN assets
-    event.respondWith(
-      caches.match(event.request).then(cachedResponse => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(event.request).then(networkResponse => {
-          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return networkResponse;
-        }).catch(() => {
-          // Silent catch for network failure
-        });
-      })
-    );
-  } else {
-    // Stale-While-Revalidate strategy for HTML pages:
-    // Serve cached HTML immediately (instant Splash display), fetch fresh page in background
-    event.respondWith(
-      caches.open(CACHE_NAME).then(cache => {
-        return cache.match(event.request).then(cachedResponse => {
-          const fetchPromise = fetch(event.request).then(networkResponse => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          }).catch(() => {
-            // Network failed, fallback gracefully
-          });
-
-          return cachedResponse || fetchPromise;
-        });
-      })
-    );
+  if (!isStaticAsset) {
+    return;
   }
+
+  event.respondWith(
+    caches.match(event.request).then(cachedResponse => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(event.request).then(networkResponse => {
+        if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(event.request, responseToCache);
+          });
+        }
+        return networkResponse;
+      }).catch(() => Response.error());
+    })
+  );
 });

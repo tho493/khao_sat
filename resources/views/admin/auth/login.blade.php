@@ -317,11 +317,89 @@
             passwordInput.focus();
         });
 
-        // Form submission state
-        document.getElementById('loginForm').addEventListener('submit', function () {
-            const btn = document.getElementById('loginBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Đang đăng nhập...';
+        const CSRF_STALE_MS = 10 * 60 * 1000;
+        const CSRF_KEEPALIVE_MS = 15 * 60 * 1000;
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        let lastTokenRefreshAt = Date.now();
+        let refreshInFlight = null;
+
+        function setSubmitLoading(loading) {
+            loginBtn.disabled = loading;
+            loginBtn.innerHTML = loading
+                ? '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Đang đăng nhập...'
+                : 'Đăng nhập';
+        }
+
+        function refreshCsrfToken() {
+            if (refreshInFlight) return refreshInFlight;
+
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null;
+
+            refreshInFlight = fetch('/refresh-csrf-token', {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'no-store',
+                signal: controller ? controller.signal : undefined,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+                .then(res => (res.ok ? res.json() : null))
+                .then(data => {
+                    if (data && data.csrf_token) {
+                        const tokenInput = loginForm.querySelector('input[name="_token"]');
+                        if (tokenInput) tokenInput.value = data.csrf_token;
+                        const metaTag = document.querySelector('meta[name="csrf-token"]');
+                        if (metaTag) metaTag.setAttribute('content', data.csrf_token);
+                        lastTokenRefreshAt = Date.now();
+                    }
+                })
+                .catch(() => {})
+                .finally(() => {
+                    if (timeoutId) clearTimeout(timeoutId);
+                    refreshInFlight = null;
+                });
+
+            return refreshInFlight;
+        }
+
+        // Trigger SW update if an older cached SW is installed at root scope
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistration().then(reg => {
+                if (reg) reg.update();
+            }).catch(() => {});
+        }
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                setSubmitLoading(false);
+                refreshCsrfToken();
+            }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible' && (Date.now() - lastTokenRefreshAt >= CSRF_STALE_MS)) {
+                refreshCsrfToken();
+            }
+        });
+
+        setInterval(function () {
+            if (document.visibilityState === 'visible') {
+                refreshCsrfToken();
+            }
+        }, CSRF_KEEPALIVE_MS);
+
+        // Form submission state (+ silent CSRF refresh if the login tab sat open idle)
+        loginForm.addEventListener('submit', function (e) {
+            if (Date.now() - lastTokenRefreshAt >= CSRF_STALE_MS) {
+                e.preventDefault();
+                setSubmitLoading(true);
+                refreshCsrfToken().finally(() => {
+                    HTMLFormElement.prototype.submit.call(loginForm);
+                });
+                return;
+            }
+            setSubmitLoading(true);
         });
     </script>
 </body>

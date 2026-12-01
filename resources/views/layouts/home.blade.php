@@ -168,7 +168,7 @@
         (function () {
             const prefetched = new Set();
             function prefetch(url) {
-                if (!url || prefetched.has(url) || url.includes('/admin') || url.includes('#') || url.startsWith('javascript:')) return;
+                if (!url || prefetched.has(url) || url.includes('/admin') || url.includes('/login') || url.includes('/logout') || url.includes('#') || url.startsWith('javascript:')) return;
                 prefetched.add(url);
                 const link = document.createElement('link');
                 link.rel = 'prefetch';
