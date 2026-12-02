@@ -52,7 +52,6 @@
         </div>
         <div class="hero-campus-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         <div class="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-        <div class="hero-light-sweep absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
         <div class="hero-fg-layer flex-1 flex items-center w-full relative z-10">
             <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16">

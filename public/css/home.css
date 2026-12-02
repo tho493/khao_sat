@@ -93,16 +93,6 @@ header.sticky-header::before {
     z-index: 0;
 }
 
-header.sticky-header::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.14) 48%, rgba(125, 211, 252, 0.12) 54%, transparent 72%);
-    transform: translate3d(-120%, 0, 0);
-    pointer-events: none;
-    z-index: 1;
-}
-
 header.sticky-header > :not(.header-scroll-progress) {
     position: relative;
     z-index: 2;
@@ -115,11 +105,6 @@ header.sticky-header.scrolled {
 
 header.sticky-header.scrolled::before {
     opacity: 1;
-}
-
-header.sticky-header.scrolled::after {
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    transform: translate3d(125%, 0, 0);
 }
 
 header.sticky-header.header-hidden {
@@ -542,34 +527,6 @@ html.dark .toast {
     }
 }
 
-.hero-light-sweep {
-    background: linear-gradient(
-        112deg,
-        transparent 28%,
-        rgba(255, 255, 255, 0.14) 47%,
-        rgba(125, 211, 252, 0.12) 52%,
-        transparent 70%
-    );
-    transform: translate3d(-110%, 0, 0);
-}
-
-.hero-section.hero-run .hero-light-sweep {
-    animation: heroSweepOnce 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-}
-
-@keyframes heroSweepOnce {
-    0% {
-        transform: translate3d(-110%, 0, 0);
-        opacity: 0;
-    }
-    25% {
-        opacity: 1;
-    }
-    100% {
-        transform: translate3d(115%, 0, 0);
-        opacity: 0;
-    }
-}
 
 .hero-fg-layer {
     transform: translate3d(
@@ -678,27 +635,6 @@ html.js-lens .survey-card-link.lens-reveal.is-visible:hover {
 .survey-cover-media {
     position: relative;
     overflow: hidden;
-}
-
-.survey-cover-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        112deg,
-        transparent 28%,
-        rgba(255, 255, 255, 0.22) 48%,
-        rgba(125, 211, 252, 0.14) 54%,
-        transparent 72%
-    );
-    transform: translate3d(-120%, 0, 0);
-    pointer-events: none;
-    z-index: 5;
-}
-
-.survey-card-link:hover .survey-cover-media::after {
-    transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
-    transform: translate3d(125%, 0, 0);
 }
 
 .survey-cover-visual {

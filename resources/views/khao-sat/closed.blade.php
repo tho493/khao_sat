@@ -25,36 +25,6 @@
             box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.2);
         }
 
-        .closed-sheen {
-            background: linear-gradient(
-                112deg,
-                transparent 28%,
-                rgba(255, 255, 255, 0.22) 48%,
-                rgba(56, 189, 248, 0.14) 54%,
-                transparent 72%
-            );
-            transform: translate3d(-120%, 0, 0);
-            pointer-events: none;
-        }
-
-        .closed-card.is-visible .closed-sheen,
-        .closed-card.lens-done .closed-sheen {
-            animation: closedCardSheen 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
-        }
-
-        @keyframes closedCardSheen {
-            0% {
-                transform: translate3d(-120%, 0, 0);
-                opacity: 0;
-            }
-            30% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate3d(125%, 0, 0);
-                opacity: 0;
-            }
-        }
 
         html.dark .closed-card {
             background: rgba(15, 23, 42, 0.78) !important;
@@ -67,7 +37,6 @@
 @section('content')
     <div class="closed-container">
         <div class="closed-card lens-reveal p-7 sm:p-11" style="--lens-delay: 0ms;">
-            <div class="closed-sheen absolute inset-0 z-0" aria-hidden="true"></div>
 
             <div class="relative z-10 text-center">
                 {{-- Icon --}}
