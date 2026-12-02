@@ -22,40 +22,11 @@ body {
     overflow-x: hidden;
 }
 
-/* Make custom cursor universal and seamless */
-html,
-* {
-    cursor:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='28' height='28' fill='none'><defs><filter id='shadow'><feDropShadow dx='0' dy='1' stdDeviation='1.2' flood-color='rgba(0,0,0,0.5)'/></filter></defs><g filter='url(%23shadow)'><path d='M5.5 3.21l11.68 11.68c.32.32.1.85-.35.85H10.4a1 1 0 0 0-.7.29l-4.55 4.55c-.32.32-.85.1-.85-.35V3.56c0-.45.54-.67.85-.35z' fill='white'/><path d='M5.5 3.21l11.68 11.68c.32.32.1.85-.35.85H10.4a1 1 0 0 0-.7.29l-4.55 4.55c-.32.32-.85.1-.85-.35V3.56c0-.45.54-.67.85-.35z' stroke='%234f46e5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></g></svg>")
-            0 0,
-        auto !important;
-}
-
+/* Keep native OS/browser cursors crisp across tables, resize handles and inputs */
 a,
 button,
-input[type="submit"],
-input[type="button"],
-.btn,
-.cursor-pointer,
-a *,
-button *,
-.btn *,
-.cursor-pointer *,
-.dropdown-item,
-.dropdown-item * {
-    cursor:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='28' height='28' fill='none'><defs><filter id='shadow'><feDropShadow dx='0' dy='1' stdDeviation='1.2' flood-color='rgba(0,0,0,0.5)'/></filter></defs><g filter='url(%23shadow)'><path d='M5.5 3.21l11.68 11.68c.32.32.1.85-.35.85H10.4a1 1 0 0 0-.7.29l-4.55 4.55c-.32.32-.85.1-.85-.35V3.56c0-.45.54-.67.85-.35z' fill='%234f46e5'/><path d='M5.5 3.21l11.68 11.68c.32.32.1.85-.35.85H10.4a1 1 0 0 0-.7.29l-4.55 4.55c-.32.32-.85.1-.85-.35V3.56c0-.45.54-.67.85-.35z' stroke='white' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></g></svg>")
-            0 0,
-        pointer !important;
-}
-
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-input[type="search"],
-textarea {
-    cursor: text !important;
+[role="button"] {
+    cursor: pointer;
 }
 
 #wrapper {
@@ -64,19 +35,98 @@ textarea {
 }
 
 #nprogress .bar {
-    background: #ff2d20 !important;
+    background: linear-gradient(90deg, #1f66b3, #38bdf8) !important;
     height: 3px !important;
 }
 
 #nprogress .peg {
     box-shadow:
-        0 0 10px #ff2d20,
-        0 0 5px #ff2d20 !important;
+        0 0 10px #38bdf8,
+        0 0 5px #38bdf8 !important;
 }
 
 #nprogress .spinner-icon {
-    border-top-color: #ff2d20 !important;
-    border-left-color: #ff2d20 !important;
+    border-top-color: #38bdf8 !important;
+    border-left-color: #38bdf8 !important;
+}
+
+/* Bento Card Polish & Tabular Metrics */
+.admin-kpi-card {
+    border-radius: 1rem !important;
+    border: 1px solid rgba(15, 23, 42, 0.07) !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.2s ease;
+}
+
+.admin-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.dark .admin-kpi-card:hover {
+    border-color: rgba(56, 189, 248, 0.25) !important;
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Quick Jump Command Palette (Ctrl+K) */
+.admin-cmdk-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12vh;
+}
+
+.admin-cmdk-dialog {
+    width: min(560px, calc(100vw - 24px));
+    background: #ffffff;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 28px 64px -18px rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+}
+
+html.dark .admin-cmdk-dialog {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+.admin-cmdk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: #0f172a;
+    transition: background-color 0.15s ease;
+}
+
+html.dark .admin-cmdk-item {
+    color: #e2e8f0;
+}
+
+.admin-cmdk-item:hover,
+.admin-cmdk-item.is-selected {
+    background: rgba(31, 102, 179, 0.1);
+    color: #1f66b3;
+}
+
+html.dark .admin-cmdk-item:hover,
+html.dark .admin-cmdk-item.is-selected {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
 }
 
 /* === Sidebar === */

@@ -56,66 +56,62 @@
     </div>
 
     <!-- Hàng 1: Các thẻ thống kê tổng quan -->
-    <div class="row mb-4">
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Tổng đợt KS</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ number_format($tongQuan['tong_dot'] ?? 0) }}</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-calendar-check fa-2x text-gray-300"></i>
-                        </div>
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card admin-kpi-card shadow-sm h-100">
+                <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Tổng đợt KS</div>
+                        <div class="h3 fw-bold mb-0 tabular-nums">{{ number_format($tongQuan['tong_dot'] ?? 0) }}</div>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 48px; height: 48px; background: rgba(37, 99, 235, 0.12); color: #3b82f6;">
+                        <i class="bi bi-calendar-check fs-4"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Đang hoạt động</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ number_format($tongQuan['dot_active'] ?? 0) }}</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-play-circle fa-2x text-gray-300"></i>
-                        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card admin-kpi-card shadow-sm h-100">
+                <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Đang hoạt động</div>
+                        <div class="h3 fw-bold mb-0 tabular-nums">{{ number_format($tongQuan['dot_active'] ?? 0) }}</div>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.12); color: #10b981;">
+                        <i class="bi bi-play-circle fs-4"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Tổng phiếu KS</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ number_format($tongQuan['tong_phieu'] ?? 0) }}</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-file-text fa-2x text-gray-300"></i>
-                        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card admin-kpi-card shadow-sm h-100">
+                <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Tổng phiếu KS</div>
+                        <div class="h3 fw-bold mb-0 tabular-nums">{{ number_format($tongQuan['tong_phieu'] ?? 0) }}</div>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 48px; height: 48px; background: rgba(14, 165, 233, 0.12); color: #0ea5e9;">
+                        <i class="bi bi-file-text fs-4"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-warning shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Phiếu hoàn thành</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ number_format($tongQuan['phieu_hoanthanh'] ?? 0) }}</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-check-circle fa-2x text-gray-300"></i>
-                        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card admin-kpi-card shadow-sm h-100">
+                <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Phiếu hoàn thành</div>
+                        <div class="h3 fw-bold mb-0 tabular-nums">{{ number_format($tongQuan['phieu_hoanthanh'] ?? 0) }}</div>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                        style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
+                        <i class="bi bi-check-circle fs-4"></i>
                     </div>
                 </div>
             </div>

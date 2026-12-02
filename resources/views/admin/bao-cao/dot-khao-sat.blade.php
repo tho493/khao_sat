@@ -206,40 +206,67 @@
         @endif
 
         {{-- Thống kê tổng quan --}}
-        <div class="card shadow mb-4">
-            <div class="card-header">
-                <h6 class="m-0 font-weight-bold text-primary">
-                    Tổng quan Kết quả
-                </h6>
+        <div class="row g-3 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card admin-kpi-card shadow-sm h-100">
+                    <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Phiếu hoàn thành</div>
+                            <div class="h4 fw-bold mb-0 tabular-nums">
+                                {{ $tongQuan['phieu_hoan_thanh'] }}
+                                <span class="fs-6 text-muted fw-normal">/ {{ $tongQuan['tong_phieu_hoan_thanh'] }}</span>
+                            </div>
+                        </div>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 46px; height: 46px; background: rgba(16, 185, 129, 0.12); color: #10b981;">
+                            <i class="bi bi-check2-circle fs-4"></i>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <div class="row text-center">
-                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                        <i class="bi bi-check2-circle fs-1 text-success"></i>
-                        <div class="h4 mt-2 font-weight-bold text-gray-800">
-                            {{ $tongQuan['phieu_hoan_thanh'] }}
-                            <span class="fs-6 text-muted">/ {{ $tongQuan['tong_phieu_hoan_thanh'] }}</span>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card admin-kpi-card shadow-sm h-100">
+                    <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Tổng số câu hỏi</div>
+                            <div class="h4 fw-bold mb-0 tabular-nums">{{ $tongQuan['tong_cau_hoi'] }}</div>
                         </div>
-                        <div class="text-xs font-weight-bold text-success text-uppercase">Phiếu hoàn thành (Hợp lệ / Tổng)
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 46px; height: 46px; background: rgba(14, 165, 233, 0.12); color: #0ea5e9;">
+                            <i class="bi bi-card-checklist fs-4"></i>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                        <i class="bi bi-card-checklist fs-1 text-info"></i>
-                        <div class="h4 mt-2 font-weight-bold text-gray-800">{{ $tongQuan['tong_cau_hoi'] }}</div>
-                        <div class="text-xs font-weight-bold text-info text-uppercase">Tổng số câu hỏi</div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
-                        <i class="bi bi-clock-history fs-1 text-warning"></i>
-                        <div class="h4 mt-2 font-weight-bold text-gray-800">{{ $tongQuan['thoi_gian_tb'] }}</div>
-                        <div class="text-xs font-weight-bold text-warning text-uppercase">Thời gian làm bài (TB)</div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <i class="bi bi-stopwatch fs-1 text-secondary"></i>
-                        <div class="mt-2 font-weight-bold text-gray-800">
-                            <div><small>Nhanh nhất: {{ $tongQuan['thoi_gian_nhanh_nhat'] }}</small></div>
-                            <div><small>Lâu nhất: {{ $tongQuan['thoi_gian_lau_nhat'] }}</small></div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card admin-kpi-card shadow-sm h-100">
+                    <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Thời gian làm (TB)</div>
+                            <div class="h4 fw-bold mb-0 tabular-nums">{{ $tongQuan['thoi_gian_tb'] }}</div>
                         </div>
-                        <div class="text-xs font-weight-bold text-secondary text-uppercase mt-1">Biên độ thời gian</div>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 46px; height: 46px; background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
+                            <i class="bi bi-clock-history fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card admin-kpi-card shadow-sm h-100">
+                    <div class="card-body p-3 p-sm-4 d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">Biên độ thời gian</div>
+                            <div class="small fw-bold tabular-nums">Nhanh nhất: {{ $tongQuan['thoi_gian_nhanh_nhat'] }}</div>
+                            <div class="small fw-bold text-muted tabular-nums">Lâu nhất: {{ $tongQuan['thoi_gian_lau_nhat'] }}</div>
+                        </div>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width: 46px; height: 46px; background: rgba(100, 116, 139, 0.12); color: #64748b;">
+                            <i class="bi bi-stopwatch fs-4"></i>
+                        </div>
                     </div>
                 </div>
             </div>

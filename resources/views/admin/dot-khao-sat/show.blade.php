@@ -143,19 +143,33 @@
                 </div>
             </div>
 
-            <!-- Link khảo sát -->
+            <!-- Link khảo sát & Mã QR -->
             @if($dotKhaoSat->trangthai == 'active')
-                <div class="card shadow">
-                    <div class="card-body">
-                        <h6 class="card-title">Link khảo sát</h6>
+                <div class="card admin-kpi-card shadow-sm">
+                    <div class="card-body p-3 p-sm-4">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                            <h6 class="card-title fw-bold mb-0 d-flex align-items-center gap-2">
+                                <i class="bi bi-qr-code text-primary"></i>
+                                <span>Chia sẻ &amp; Mã QR</span>
+                            </h6>
+                            <button type="button" id="downloadQrBtn" class="btn btn-sm btn-outline-primary rounded-3 d-none">
+                                <i class="bi bi-download me-1"></i> Tải QR PNG
+                            </button>
+                        </div>
+
+                        <div class="text-center p-2 rounded-3 border mb-3 d-flex justify-content-center" style="background: rgba(148, 163, 184, 0.08);">
+                            <canvas id="surveyQrCanvas" class="d-block rounded-2" style="max-width: 196px; height: auto;" aria-label="Mã QR đợt khảo sát"></canvas>
+                            <div id="surveyQrFallback" class="d-none text-muted small py-3">Không tải được bộ tạo mã QR ngoại tuyến.</div>
+                        </div>
+
                         <div class="input-group">
-                            <input type="text" class="form-control" id="surveyLink" 
+                            <input type="text" class="form-control form-control-sm" id="surveyLink"
                                    value="{{ route('khao-sat.show', $dotKhaoSat) }}" readonly>
-                            <button class="btn btn-outline-secondary" onclick="copyLink()">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="copyLink()" title="Sao chép liên kết">
                                 <i class="bi bi-clipboard"></i>
                             </button>
                         </div>
-                        <small class="text-muted">Chia sẻ link này cho người tham gia khảo sát</small>
+                        <small class="text-muted d-block mt-1">Quét mã QR hoặc gửi liên kết cho người tham gia</small>
                     </div>
                 </div>
             @endif
@@ -166,16 +180,16 @@
     @if(!empty($thongKeCustomSelect) && count($thongKeCustomSelect) > 0)
         <div class="row mt-4">
             <div class="col-12">
-                <div class="card shadow mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0">Thống kê theo thông tin cá nhân (Custom Select)</h5>
+                <div class="card admin-kpi-card shadow-sm mb-4">
+                    <div class="card-header bg-transparent py-3">
+                        <h5 class="mb-0 fw-bold">Thống kê theo thông tin cá nhân (Custom Select)</h5>
                     </div>
                     <div class="card-body">
                         @foreach($thongKeCustomSelect as $stats)
                             <div class="mb-4 pb-4 {{ !$loop->last ? 'border-bottom' : '' }}">
                                 <h6 class="mb-3">
                                     <i class="bi bi-question-circle"></i> {{ $stats['cau_hoi']->noidung_cauhoi }}
-                                    <span class="badge bg-secondary ms-2">Tổng: {{ $stats['total'] }} phiếu</span>
+                                    <span class="badge bg-secondary ms-2 tabular-nums">Tổng: {{ $stats['total'] }} phiếu</span>
                                 </h6>
                                 
                                 @if($stats['total'] > 0 && count($stats['data']) > 0)
@@ -192,14 +206,14 @@
                                             <tbody>
                                                 @foreach($stats['data'] as $index => $item)
                                                     <tr>
-                                                        <td>{{ $index + 1 }}</td>
+                                                        <td class="tabular-nums">{{ $index + 1 }}</td>
                                                         <td>{{ $item->label }}</td>
-                                                        <td class="text-center">
+                                                        <td class="text-center tabular-nums">
                                                             <span class="badge bg-info">{{ $item->so_luong }}</span>
                                                         </td>
                                                         <td class="text-center">
                                                             <div class="progress" style="height: 20px;">
-                                                                <div class="progress-bar" role="progressbar" 
+                                                                <div class="progress-bar tabular-nums" role="progressbar" 
                                                                      style="width: {{ $item->ty_le }}%"
                                                                      aria-valuenow="{{ $item->ty_le }}" 
                                                                      aria-valuemin="0" 
@@ -227,12 +241,90 @@
     @endif
 </div>
 
+@if($dotKhaoSat->trangthai == 'active')
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+@endif
 <script>
 function copyLink() {
     const input = document.getElementById('surveyLink');
-    input.select();
-    document.execCommand('copy');
-    alert('success', 'Thành công', 'Đã copy link khảo sát!');
+    if (!input) return;
+    const text = input.value;
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('success', 'Thành công', 'Đã sao chép liên kết khảo sát!');
+        }).catch(() => {
+            input.select();
+            document.execCommand('copy');
+            alert('success', 'Thành công', 'Đã sao chép liên kết khảo sát!');
+        });
+    } else {
+        input.select();
+        document.execCommand('copy');
+        alert('success', 'Thành công', 'Đã sao chép liên kết khảo sát!');
+    }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const canvas = document.getElementById('surveyQrCanvas');
+    const linkInput = document.getElementById('surveyLink');
+    const downloadBtn = document.getElementById('downloadQrBtn');
+    const fallbackEl = document.getElementById('surveyQrFallback');
+    if (!canvas || !linkInput) return;
+
+    function renderQr() {
+        if (typeof window.qrcode !== 'function') return false;
+        const qr = window.qrcode(0, 'M');
+        qr.addData(linkInput.value);
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const size = 480;
+        const margin = 32;
+        const cell = (size - margin * 2) / count;
+
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = '#0b1c36';
+        for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) {
+                    const x = Math.round(margin + c * cell);
+                    const y = Math.round(margin + r * cell);
+                    const w = Math.ceil(cell);
+                    ctx.fillRect(x, y, w, w);
+                }
+            }
+        }
+
+        if (downloadBtn) {
+            downloadBtn.classList.remove('d-none');
+            downloadBtn.addEventListener('click', () => {
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png');
+                a.download = 'qr-khao-sat-{{ $dotKhaoSat->id }}.png';
+                a.click();
+            });
+        }
+        return true;
+    }
+
+    if (!renderQr()) {
+        let tries = 0;
+        const waitTimer = setInterval(() => {
+            tries++;
+            if (renderQr() || tries > 20) {
+                clearInterval(waitTimer);
+                if (tries > 20 && fallbackEl) {
+                    canvas.classList.add('d-none');
+                    fallbackEl.classList.remove('d-none');
+                }
+            }
+        }, 150);
+    }
+});
 </script>
 @endsection

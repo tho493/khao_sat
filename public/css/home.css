@@ -21,6 +21,29 @@ html {
     scroll-behavior: smooth;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+/* Cross-document optical morph (excluded while circular theme reveal is running) */
+html:not(.theme-transitioning)::view-transition-old(root) {
+    animation: pageOpticalOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:not(.theme-transitioning)::view-transition-new(root) {
+    animation: pageOpticalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageOpticalOut {
+    from { opacity: 1; filter: blur(0px); }
+    to { opacity: 0.72; filter: blur(3px); }
+}
+
+@keyframes pageOpticalIn {
+    from { opacity: 0.72; filter: blur(4px); transform: scale(1.01); }
+    to { opacity: 1; filter: blur(0px); transform: scale(1); }
+}
+
 body {
     font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
     background-color: var(--surface-bg);
@@ -709,10 +732,77 @@ html.dark .faq-panel-inner b {
     margin: 0.4rem 0;
 }
 
+/* Compact List Mode for Survey Directory */
+#survey-cards-grid.is-list-mode {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+}
+
+@media (min-width: 768px) {
+    #survey-cards-grid.is-list-mode .survey-card-link {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    #survey-cards-grid.is-list-mode .survey-cover-media {
+        width: 260px;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+        min-height: 170px;
+    }
+}
+
+/* SweetAlert2 Optical Glass & Dark Mode Alignment */
+.swal2-popup {
+    border-radius: 1.25rem !important;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.28) !important;
+}
+
+html.dark .swal2-popup {
+    background: rgba(15, 23, 42, 0.94) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+html.dark .swal2-title,
+html.dark .swal2-html-container {
+    color: #e2e8f0 !important;
+}
+
+/* Header-aware Toast Positioning */
+#custom-toast-container {
+    position: fixed;
+    top: calc(var(--header-height, 64px) + 12px);
+    right: 16px;
+    left: 16px;
+    z-index: 99999;
+    max-width: 380px;
+    margin-left: auto;
+    pointer-events: none;
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#custom-toast-container > * {
+    pointer-events: auto;
+}
+
+html.header-is-hidden #custom-toast-container {
+    top: 16px;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
     }
 
     .hero-depth-stage,

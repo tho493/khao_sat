@@ -8,6 +8,7 @@
         $totalActiveSurveys = $surveys->count();
         $totalResponses = $surveys->sum('responses_count');
         $nextClosingSurvey = $surveys->first();
+        $schoolYears = $surveys->map(fn ($s) => $s->namHoc?->namhoc)->filter()->unique()->values();
 
         $defaultFaqs = collect([
             (object) [
@@ -170,27 +171,58 @@
                         </button>
                     </div>
 
-                    <div id="survey-filter-group" role="group" aria-label="Lọc trạng thái khảo sát"
-                        class="survey-filter-group flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80">
-                        <span id="survey-filter-indicator" class="survey-filter-indicator" aria-hidden="true"></span>
-                        <button type="button" data-filter="all" aria-pressed="true"
-                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white">
-                            Tất cả (<span data-filter-count="all">{{ $totalActiveSurveys }}</span>)
-                        </button>
-                        <button type="button" data-filter="pending" aria-pressed="false"
-                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
-                            Chưa tham gia (<span data-filter-count="pending">{{ $totalActiveSurveys }}</span>)
-                        </button>
-                        <button type="button" data-filter="completed" aria-pressed="false"
-                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
-                            Đã khảo sát (<span data-filter-count="completed">0</span>)
-                        </button>
-                        <button type="button" data-filter="urgent" aria-pressed="false"
-                            class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
-                            Sắp hết hạn (<span data-filter-count="urgent">{{ $urgentCount }}</span>)
-                        </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div id="survey-filter-group" role="group" aria-label="Lọc trạng thái khảo sát"
+                            class="survey-filter-group flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80">
+                            <span id="survey-filter-indicator" class="survey-filter-indicator" aria-hidden="true"></span>
+                            <button type="button" data-filter="all" aria-pressed="true"
+                                class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-white">
+                                Tất cả (<span data-filter-count="all">{{ $totalActiveSurveys }}</span>)
+                            </button>
+                            <button type="button" data-filter="pending" aria-pressed="false"
+                                class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                                Chưa tham gia (<span data-filter-count="pending">{{ $totalActiveSurveys }}</span>)
+                            </button>
+                            <button type="button" data-filter="completed" aria-pressed="false"
+                                class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                                Đã khảo sát (<span data-filter-count="completed">0</span>)
+                            </button>
+                            <button type="button" data-filter="urgent" aria-pressed="false"
+                                class="survey-filter-btn relative z-10 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                                Sắp hết hạn (<span data-filter-count="urgent">{{ $urgentCount }}</span>)
+                            </button>
+                        </div>
+
+                        <div role="group" aria-label="Chế độ hiển thị" class="hidden md:inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/80">
+                            <button type="button" id="view-mode-grid" aria-pressed="true" title="Xem dạng lưới"
+                                class="survey-view-btn w-9 h-9 rounded-lg flex items-center justify-center bg-[#1f66b3] text-white transition cursor-pointer">
+                                <i class="bi bi-grid-fill text-sm" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" id="view-mode-list" aria-pressed="false" title="Xem dạng danh sách"
+                                class="survey-view-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                                <i class="bi bi-list-ul text-base" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
+
+                @if($schoolYears->count() > 1)
+                    <div id="survey-year-group" class="lens-reveal -mt-4 mb-6 flex flex-wrap items-center gap-2" style="--lens-delay: 80ms;">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+                            <i class="bi bi-mortarboard-fill mr-1" aria-hidden="true"></i>Năm học:
+                        </span>
+                        <button type="button" data-year="all" aria-pressed="true"
+                            class="survey-year-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1f66b3] text-white border border-transparent transition cursor-pointer">
+                            Tất cả năm
+                        </button>
+                        @foreach($schoolYears as $sy)
+                            <button type="button" data-year="{{ $sy }}" aria-pressed="false"
+                                class="survey-year-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1f66b3] transition cursor-pointer">
+                                {{ $sy }}
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
 
                 {{-- Survey Cards Grid --}}
                 <div id="survey-cards-grid" class="grid gap-6 lg:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -232,10 +264,11 @@
 
                         <a href="{{ route('khao-sat.show', $dot->id) }}"
                             data-survey-id="{{ $dot->id }}"
+                            data-school-year="{{ $schoolYear ?? '' }}"
                             data-search-text="{{ mb_strtolower($searchPayload, 'UTF-8') }}"
                             data-completed="0"
                             data-urgent="{{ $isUrgent ? '1' : '0' }}"
-                            style="--lens-delay: {{ min($loop->index, 5) * 55 }}ms;"
+                            style="--lens-delay: {{ min($loop->index, 5) * 55 }}ms; view-transition-name: survey-card-{{ $dot->id }};"
                             class="group survey-card-link lens-reveal rounded-2xl bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 overflow-hidden flex flex-col">
 
                             {{-- Card Cover Media --}}
@@ -448,12 +481,49 @@
             const filterGroup = document.getElementById('survey-filter-group');
             const filterIndicator = document.getElementById('survey-filter-indicator');
             const filterButtons = Array.from(document.querySelectorAll('.survey-filter-btn'));
+            const yearButtons = Array.from(document.querySelectorAll('.survey-year-btn'));
+            const cardsGrid = document.getElementById('survey-cards-grid');
+            const viewModeGridBtn = document.getElementById('view-mode-grid');
+            const viewModeListBtn = document.getElementById('view-mode-list');
             const emptyState = document.getElementById('survey-empty-filter');
             const resetFiltersBtn = document.getElementById('reset-survey-filters');
             const visibleCountEl = document.getElementById('visible-survey-count');
             const heroUserCompletedEl = document.getElementById('hero-user-completed');
 
             let activeFilter = 'all';
+            let activeYear = 'all';
+
+            // Grid vs Compact List view preference
+            function applyViewMode(mode) {
+                if (!cardsGrid) return;
+                const isList = mode === 'list';
+                cardsGrid.classList.toggle('is-list-mode', isList);
+                if (viewModeGridBtn) {
+                    viewModeGridBtn.setAttribute('aria-pressed', isList ? 'false' : 'true');
+                    viewModeGridBtn.className = `survey-view-btn w-9 h-9 rounded-lg flex items-center justify-center transition cursor-pointer ${isList ? 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' : 'bg-[#1f66b3] text-white'}`;
+                }
+                if (viewModeListBtn) {
+                    viewModeListBtn.setAttribute('aria-pressed', isList ? 'true' : 'false');
+                    viewModeListBtn.className = `survey-view-btn w-9 h-9 rounded-lg flex items-center justify-center transition cursor-pointer ${isList ? 'bg-[#1f66b3] text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`;
+                }
+            }
+
+            if (cardsGrid && (viewModeGridBtn || viewModeListBtn)) {
+                const savedView = localStorage.getItem('survey_view_mode');
+                if (savedView === 'list') applyViewMode('list');
+                if (viewModeGridBtn) {
+                    viewModeGridBtn.addEventListener('click', () => {
+                        localStorage.setItem('survey_view_mode', 'grid');
+                        applyViewMode('grid');
+                    });
+                }
+                if (viewModeListBtn) {
+                    viewModeListBtn.addEventListener('click', () => {
+                        localStorage.setItem('survey_view_mode', 'list');
+                        applyViewMode('list');
+                    });
+                }
+            }
 
             // Hero entrance (wait for splash if showing on first session visit)
             function startHeroEntrance() {
@@ -655,6 +725,7 @@
                 surveyCards.forEach(card => {
                     const isCompleted = card.getAttribute('data-completed') === '1';
                     const isUrgent = card.getAttribute('data-urgent') === '1';
+                    const cardYear = card.getAttribute('data-school-year') || '';
                     const text = card.getAttribute('data-search-normalized') || '';
 
                     const matchesFilter =
@@ -663,8 +734,9 @@
                         (activeFilter === 'completed' && isCompleted) ||
                         (activeFilter === 'urgent' && isUrgent);
 
+                    const matchesYear = activeYear === 'all' || cardYear === activeYear;
                     const matchesQuery = !query || text.includes(query);
-                    const shouldShow = matchesFilter && matchesQuery;
+                    const shouldShow = matchesFilter && matchesYear && matchesQuery;
 
                     card.classList.toggle('hidden', !shouldShow);
                     if (shouldShow) {
@@ -684,6 +756,24 @@
                 }
                 if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
             }
+
+            function setActiveYear(nextYear) {
+                activeYear = nextYear;
+                yearButtons.forEach(btn => {
+                    const isSelected = btn.getAttribute('data-year') === nextYear;
+                    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                    btn.className = isSelected
+                        ? 'survey-year-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1f66b3] text-white border border-transparent transition cursor-pointer'
+                        : 'survey-year-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1f66b3] transition cursor-pointer';
+                });
+                applyFilters();
+            }
+
+            yearButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveYear(btn.getAttribute('data-year') || 'all');
+                });
+            });
 
             function setActiveFilter(nextFilter) {
                 activeFilter = nextFilter;
@@ -725,6 +815,7 @@
             if (resetFiltersBtn) {
                 resetFiltersBtn.addEventListener('click', () => {
                     if (searchInput) searchInput.value = '';
+                    if (yearButtons.length) setActiveYear('all');
                     setActiveFilter('all');
                 });
             }

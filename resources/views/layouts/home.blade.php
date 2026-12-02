@@ -130,6 +130,10 @@
     <link rel="stylesheet" href="https://unpkg.com/nprogress@0.2.0/nprogress.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://code.jquery.com">
+
     {{-- Tailwind CSS + Class Dark Mode Config --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -160,17 +164,17 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
         /* View Transitions API styles for circular theme transition */
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
+        html.theme-transitioning::view-transition-old(root),
+        html.theme-transitioning::view-transition-new(root) {
             animation: none;
             mix-blend-mode: normal;
         }
 
-        ::view-transition-old(root) {
+        html.theme-transitioning::view-transition-old(root) {
             z-index: 1;
         }
 
-        ::view-transition-new(root) {
+        html.theme-transitioning::view-transition-new(root) {
             z-index: 9999;
         }
     </style>
@@ -276,11 +280,47 @@
                                 <i class="bi bi-shield-lock-fill text-sm" aria-hidden="true"></i>
                                 <span class="hidden xs:inline">Quản trị</span>
                             </a>
+
+                            <button type="button" id="mobile-nav-toggle"
+                                class="md:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 border border-white/15 transition backdrop-blur-sm cursor-pointer"
+                                aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                                <i class="bi bi-list text-lg" aria-hidden="true"></i>
+                            </button>
                         </nav>
                     </div>
                 </div>
                 <div id="header-scroll-progress" class="header-scroll-progress" aria-hidden="true"></div>
             </header>
+
+            {{-- Mobile Quick Navigation Drawer --}}
+            <div id="mobile-nav-drawer"
+                class="hidden md:hidden fixed inset-x-4 z-40 rounded-2xl bg-[#0f2f56]/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/15 shadow-2xl p-3 text-white transition-all duration-200"
+                style="top: calc(var(--header-height, 64px) + 8px);"
+                aria-label="Điều hướng di động">
+                <div class="flex flex-col gap-1">
+                    @if (Request::routeIs('khao-sat.index'))
+                        <a href="#survey-list" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold">
+                            <i class="bi bi-ui-checks-grid text-sky-300" aria-hidden="true"></i>
+                            <span>Đợt khảo sát đang mở</span>
+                        </a>
+                        <a href="#faq" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold">
+                            <i class="bi bi-question-circle text-sky-300" aria-hidden="true"></i>
+                            <span>Câu hỏi thường gặp</span>
+                        </a>
+                    @else
+                        <a href="{{ route('khao-sat.index') }}" class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold">
+                            <i class="bi bi-house-door text-sky-300" aria-hidden="true"></i>
+                            <span>Trang chủ khảo sát</span>
+                        </a>
+                    @endif
+                    <a href="https://saodo.edu.vn/vi/about/Gioi-thieu-ve-truong-Dai-hoc-Sao-Do.html"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mobile-nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold">
+                        <i class="bi bi-building text-sky-300" aria-hidden="true"></i>
+                        <span>Giới thiệu ĐH Sao Đỏ</span>
+                    </a>
+                </div>
+            </div>
 
             {{-- Page Content --}}
             <main id="main-content-body" class="flex-1">
@@ -450,6 +490,7 @@
                                 Math.max(y, window.innerHeight - y)
                             );
 
+                            document.documentElement.classList.add('theme-transitioning');
                             const transition = document.startViewTransition(() => {
                                 toggleTheme();
                             });
@@ -468,6 +509,10 @@
                                         pseudoElement: '::view-transition-new(root)'
                                     }
                                 );
+                            });
+
+                            transition.finished.finally(() => {
+                                document.documentElement.classList.remove('theme-transitioning');
                             });
                         } else {
                             toggleTheme();
@@ -494,6 +539,41 @@
                 loadMapBtn.addEventListener('click', function () {
                     mapContainer.className = 'relative h-52 rounded-xl overflow-hidden shadow-lg border border-white/15 bg-slate-900/40';
                     mapContainer.innerHTML = '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.080211255413!2d106.39125117529709!3d21.10936808500497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31357909df4b3bff%3A0xd8784721e55d91ca!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBTYW8gxJDhu48!5e0!3m2!1svi!2s!4v1757063624491!5m2!1svi!2s" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ vị trí Trường Đại học Sao Đỏ"></iframe>';
+                });
+            }
+
+            // Mobile quick-nav drawer
+            const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+            const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+            if (mobileNavToggle && mobileNavDrawer) {
+                const closeMobileNav = () => {
+                    mobileNavDrawer.classList.add('hidden');
+                    mobileNavToggle.setAttribute('aria-expanded', 'false');
+                    const icon = mobileNavToggle.querySelector('i');
+                    if (icon) icon.className = 'bi bi-list text-lg';
+                };
+
+                mobileNavToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isHidden = mobileNavDrawer.classList.contains('hidden');
+                    mobileNavDrawer.classList.toggle('hidden', !isHidden);
+                    mobileNavToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                    const icon = mobileNavToggle.querySelector('i');
+                    if (icon) icon.className = isHidden ? 'bi bi-x-lg text-base' : 'bi bi-list text-lg';
+                });
+
+                mobileNavDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', closeMobileNav);
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mobileNavDrawer.classList.contains('hidden') && !mobileNavDrawer.contains(e.target) && !mobileNavToggle.contains(e.target)) {
+                        closeMobileNav();
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeMobileNav();
                 });
             }
         });
@@ -850,17 +930,12 @@
             if (!toastContainer) {
                 toastContainer = document.createElement('div');
                 toastContainer.id = 'custom-toast-container';
-                toastContainer.style.position = 'fixed';
-                toastContainer.style.top = '24px';
-                toastContainer.style.right = '24px';
-                toastContainer.style.zIndex = 99999;
-                toastContainer.style.maxWidth = '350px';
                 document.body.appendChild(toastContainer);
             }
 
             const toastId = 'toast-' + Date.now() + Math.floor(Math.random() * 10000);
             const toastHtml = `
-                <div id="${toastId}" class="${alertClass} px-4 py-3 rounded-xl shadow-xl mb-3 flex items-center justify-between border border-white/10 min-w-[280px] max-w-[350px] transition-all duration-300 transform translate-y-0 opacity-100" role="alert">
+                <div id="${toastId}" class="${alertClass} px-4 py-3 rounded-xl shadow-xl mb-3 flex items-center justify-between border border-white/10 w-full transition-all duration-300 transform translate-y-0 opacity-100" role="alert">
                     <div class="flex items-center gap-3">
                         <i class="bi ${iconClass} text-lg flex-shrink-0" aria-hidden="true"></i>
                         <div class="text-sm font-medium text-left leading-snug">

@@ -1,594 +1,278 @@
 @extends('layouts.home')
 @section('title', 'Kết quả khảo sát của bạn')
 
-@section('content')
-    <style>
-        :root {
-            --primary: #0d6efd;
-            --primary-100: #e7f0ff;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --card: #ffffff;
-            --border: #e5e7eb;
+@push('styles')
+<style>
+    @media print {
+        header.sticky-header,
+        footer,
+        #back-to-top-btn,
+        #pwa-install-banner,
+        #pwa-ios-popup,
+        .review-actions {
+            display: none !important;
         }
 
+        body,
+        #main-content,
         .review-wrap {
-            background: #f5f9ff;
-            min-height: 100vh;
-            padding: 24px 0;
-            color: var(--text);
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            background: #ffffff !important;
+            color: #0f172a !important;
+            padding: 0 !important;
         }
 
-        .review-wrap .container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 16px;
+        .review-receipt {
+            box-shadow: none !important;
+            border: 1px solid #cbd5e1 !important;
+            background: #ffffff !important;
         }
 
-        .card-clean {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, .04);
-            overflow: hidden;
-            margin: 0 auto;
-            width: 100%;
+        .review-answer-card {
+            break-inside: avoid;
+            page-break-inside: avoid;
+            border-color: #cbd5e1 !important;
+            background: #ffffff !important;
         }
+    }
+</style>
+@endpush
 
-        .head {
-            background: var(--primary);
-            color: #fff;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            text-align: left;
-        }
+@section('content')
+    @php
+        $phieuInfo = $reviewData['phieu_info'] ?? [];
+        $personalAnswers = $reviewData['personal_info_answers'] ?? [];
+        $surveyAnswers = $reviewData['survey_answers'] ?? [];
+        $totalQuestions = (int) ($reviewData['total_questions'] ?? 0);
+        $personalCount = (int) ($reviewData['personal_info_count'] ?? 0);
+        $surveyCount = (int) ($reviewData['survey_questions_count'] ?? 0);
+    @endphp
 
-        .head .icon {
-            font-size: 36px;
-            line-height: 1;
-            margin: 0;
-            flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .18));
-        }
+    <section class="review-wrap py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="review-receipt glass-effect lens-reveal overflow-hidden border border-white/60 dark:border-white/10 shadow-2xl" role="region" aria-labelledby="kh-sr-head" style="--lens-delay: 0ms;">
 
-        .head .title-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
+                {{-- Architectural Receipt Header --}}
+                <div class="relative overflow-hidden bg-gradient-to-br from-[#0f2f56] via-[#174a7e] to-[#1f66b3] dark:from-[#0b1c36] dark:via-[#112749] dark:to-[#173968] text-white p-6 sm:p-8 border-b border-white/15">
+                    <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></div>
 
-        .head h1 {
-            font-size: 20px;
-            margin: 0;
-            font-weight: 800;
-            letter-spacing: .2px;
-        }
-
-        .head .subtitle {
-            opacity: .95;
-            font-size: 13px;
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .head .kpis {
-            margin-left: auto;
-            display: grid;
-            grid-auto-flow: column;
-            gap: 8px;
-        }
-
-        .kpi-pill {
-            display: inline-flex;
-            flex-direction: column;
-            justify-content: center;
-            min-width: 110px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, .14);
-            border: 1px solid rgba(255, 255, 255, .26);
-            text-align: center;
-            backdrop-filter: saturate(120%);
-        }
-
-        .kpi-pill .num {
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1.1;
-            color: #fff;
-        }
-
-        .kpi-pill .lbl {
-            font-size: 11px;
-            opacity: .9;
-        }
-
-        .block {
-            padding: 20px;
-        }
-
-        .block-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin: 0 0 12px 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text);
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .info-item {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px;
-            background: #fff;
-        }
-
-        .info-item h6 {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0 0 4px 0;
-            font-weight: 600;
-        }
-
-        .info-item h5 {
-            font-size: 16px;
-            margin: 0;
-            font-weight: 700;
-            color: var(--text);
-            word-break: break-word;
-        }
-
-        .table-clean {
-            width: 100%;
-            border-collapse: collapse;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            background: #fff;
-        }
-
-        .table-clean td {
-            padding: 10px 12px;
-            border-top: 1px solid var(--border);
-            vertical-align: top;
-            font-size: 14px;
-        }
-
-        .table-clean tr:first-child td {
-            border-top: none;
-        }
-
-        .table-clean td:first-child {
-            width: 40%;
-            background: var(--primary-100);
-            font-weight: 600;
-        }
-
-        .table-clean td:last-child {
-            color: var(--primary);
-            font-style: italic;
-        }
-
-        .answer {
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
-            background: #fff;
-            margin-bottom: 12px;
-            overflow: hidden;
-        }
-
-        .answer-head {
-            padding: 12px 12px 0 12px;
-        }
-
-        .qno {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            color: #fff;
-            background: var(--primary);
-            border-radius: 999px;
-            padding: 2px 10px;
-            margin-bottom: 6px;
-        }
-
-        .answer-head h5 {
-            font-size: 16px;
-            margin: 0 0 8px 0;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .answer-body {
-            padding: 12px;
-            border-top: 1px solid var(--border);
-            font-style: italic;
-            color: var(--text);
-        }
-
-        .answer-body i {
-            color: var(--primary);
-        }
-
-        .actions {
-            padding: 16px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            background: #fff;
-        }
-
-        .btn-main,
-        .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border-radius: 999px;
-            padding: 10px 16px;
-            font-weight: 600;
-            border: 1px solid transparent;
-            text-decoration: none;
-        }
-
-        .btn-main {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .btn-main:hover {
-            filter: brightness(.95);
-            color: #fff;
-        }
-
-        .btn-ghost {
-            background: #fff;
-            color: var(--text);
-            border-color: var(--border);
-        }
-
-        .btn-ghost:hover {
-            background: var(--primary-100);
-            color: var(--text);
-        }
-
-        /* Dark Mode Support for Review page */
-        html.dark {
-            --primary: #3b82f6;
-            --primary-100: rgba(59, 130, 246, 0.15);
-            --text: #cbd5e1;
-            --muted: #64748b;
-            --card: #1e293b;
-            --border: rgba(255, 255, 255, 0.05);
-        }
-
-        html.dark .review-wrap {
-            background: #0f172a;
-            color: var(--text);
-        }
-
-        html.dark .info-item,
-        html.dark .table-clean,
-        html.dark .answer,
-        html.dark .actions,
-        html.dark .btn-ghost {
-            background: #1e293b !important;
-        }
-
-        html.dark .info-item h5,
-        html.dark .block-title,
-        html.dark .answer-head h5,
-        html.dark .answer-body {
-            color: #cbd5e1 !important;
-        }
-
-        html.dark .qno {
-            background: #3b82f6 !important;
-            color: #ffffff !important;
-        }
-
-        html.dark .table-clean td:first-child {
-            background: rgba(59, 130, 246, 0.1) !important;
-            color: #cbd5e1 !important;
-        }
-
-        html.dark .table-clean td:last-child {
-            color: #60a5fa !important;
-        }
-
-        html.dark .btn-ghost {
-            border-color: rgba(255, 255, 255, 0.1) !important;
-            color: #cbd5e1 !important;
-        }
-
-        html.dark .btn-ghost:hover {
-            background: rgba(59, 130, 246, 0.1) !important;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .review-wrap {
-                padding: 16px 0;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .head {
-                padding: 12px;
-                flex-wrap: wrap;
-            }
-
-            .head .title-wrap {
-                flex: 1 1 100%;
-                text-align: left;
-            }
-
-            .head .kpis {
-                grid-auto-flow: row;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                width: 100%;
-                margin-top: 8px;
-            }
-
-            .head h1 {
-                font-size: 20px;
-            }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .answer {
-                transition: transform .2s ease, box-shadow .2s ease;
-            }
-
-            .answer:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
-            }
-        }
-
-        @media print {
-            .review-wrap {
-                background: #fff;
-                padding: 0;
-            }
-
-            .actions {
-                display: none !important;
-            }
-
-            .head {
-                color: #000;
-                background: #fff;
-                border-bottom: 1px solid #000;
-            }
-
-            .kpi-pill {
-                background: #fff;
-                border-color: #000;
-            }
-
-            .kpi-pill .num {
-                color: #000;
-            }
-
-            .qno {
-                color: #000;
-                background: #fff;
-                border: 1px solid #000;
-            }
-
-            a[href]:after {
-                content: "";
-            }
-        }
-    </style>
-
-    <div class="review-wrap">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="card-clean lens-reveal" role="region" aria-labelledby="kh-sr-head" style="--lens-delay: 0ms;">
-                        <div class="head" role="region" aria-labelledby="kh-sr-head">
-                            <div class="icon" aria-hidden="true">
-                                <i class="bi bi-check-circle-fill"></i>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-400/20 border border-emerald-300/35 text-emerald-300 flex items-center justify-center flex-shrink-0 shadow-inner">
+                                <i class="bi bi-patch-check-fill text-2xl sm:text-3xl" aria-hidden="true"></i>
                             </div>
-
-                            <div class="title-wrap">
-                                <h1 id="kh-sr-head">Đã hoàn thành khảo sát</h1>
-                                <p class="subtitle">
-                                    {{ $reviewData['phieu_info']['ten_dot'] ?? 'Đợt khảo sát' }} ·
-                                    Cảm ơn bạn đã tham gia khảo sát
+                            <div class="min-w-0">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-sky-200 mb-1">
+                                    Biên nhận phiếu khảo sát
+                                </span>
+                                <h1 id="kh-sr-head" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                                    Đã hoàn thành khảo sát
+                                </h1>
+                                <p class="text-sm text-sky-100/90 mt-1 leading-relaxed">
+                                    {{ $phieuInfo['ten_dot'] ?? 'Đợt khảo sát' }} · Cảm ơn bạn đã đóng góp ý kiến
                                 </p>
-                                @if(!empty($reviewData['has_duplicate_answer']))
-                                    <div class="alert alert-warning mt-3 fw-bold">
-                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                                        Tuy nhiên, một hoặc nhiều câu trả lời của bạn cho các câu hỏi sau đã được ghi nhận trước
-                                        đó trong đợt khảo sát này. Bạn không nên spam khảo sát này nữa
-                                    </div>
-                                @endif
-                            </div>
-
-                            <div class="kpis">
-                                <div class="kpi-pill">
-                                    <div class="num">{{ $reviewData['total_questions'] ?? 0 }}</div>
-                                    <div class="lbl">Tổng câu hỏi</div>
-                                </div>
-                                <div class="kpi-pill">
-                                    <div class="num">{{ $reviewData['personal_info_count'] ?? 0 }}</div>
-                                    <div class="lbl">Thông tin cá nhân</div>
-                                </div>
-                                <div class="kpi-pill">
-                                    <div class="num">{{ $reviewData['survey_questions_count'] ?? 0 }}</div>
-                                    <div class="lbl">Câu hỏi khảo sát</div>
-                                </div>
-                                {{-- <div class="kpi-pill">
-                                    <div class="num">{{ $reviewData['phieu_info']['id'] ?? 'N/A' }}</div>
-                                    <div class="lbl">Mã phiếu</div>
-                                </div> --}}
                             </div>
                         </div>
 
-                        <!-- Personal info compact -->
-                        <div class="block" aria-labelledby="block-info">
-                            <h3 class="block-title" id="block-info">
-                                <i class="bi bi-person-badge"></i> Thông tin phiếu khảo sát
-                            </h3>
-                            <div class="info-grid">
-                                <!-- <div class="info-item">
-                                                            <h6><i class="bi bi-journal-text me-1"></i>Tên đợt khảo sát</h6>
-                                                            <h5>{{ $reviewData['phieu_info']['ten_dot'] ?? 'N/A' }}</h5>
-                                                        </div> -->
-                                <div class="info-item">
-                                    <h6><i class="bi bi-hash me-1"></i>Mã định danh phiếu</h6>
-                                    <h5>{{ $reviewData['phieu_info']['id'] ?? 'N/A' }}</h5>
+                        <div class="grid grid-cols-3 gap-2.5 flex-shrink-0">
+                            <div class="rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-center backdrop-blur-sm">
+                                <div class="review-kpi-num text-lg sm:text-xl font-extrabold text-white tabular-nums" data-target="{{ $totalQuestions }}">
+                                    {{ $totalQuestions }}
                                 </div>
-                                <div class="info-item">
-                                    <h6><i class="bi bi-calendar-check me-1"></i>Thời gian nộp</h6>
-                                    <h5>{{ $reviewData['phieu_info']['thoi_gian_nop'] ?? 'N/A' }}</h5>
+                                <div class="text-[11px] text-sky-100/80 font-medium mt-0.5">Tổng câu</div>
+                            </div>
+                            <div class="rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-center backdrop-blur-sm">
+                                <div class="review-kpi-num text-lg sm:text-xl font-extrabold text-white tabular-nums" data-target="{{ $personalCount }}">
+                                    {{ $personalCount }}
                                 </div>
-                                <div class="info-item">
-                                    <h6><i class="bi bi-stopwatch me-1"></i>Thời gian làm bài</h6>
-                                    <h5>{{ $reviewData['phieu_info']['thoi_gian_lam_bai'] ?? 'N/A' }}</h5>
+                                <div class="text-[11px] text-sky-100/80 font-medium mt-0.5">Cá nhân</div>
+                            </div>
+                            <div class="rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-center backdrop-blur-sm">
+                                <div class="review-kpi-num text-lg sm:text-xl font-extrabold text-white tabular-nums" data-target="{{ $surveyCount }}">
+                                    {{ $surveyCount }}
                                 </div>
-                                <div class="info-item">
-                                    <h6><i class="bi bi-laptop me-1"></i>Thiết bị làm bài</h6>
-                                    <h5>{{ $reviewData['phieu_info']['thiet_bi'] ?? 'N/A' }}</h5>
-                                </div>
+                                <div class="text-[11px] text-sky-100/80 font-medium mt-0.5">Nội dung</div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Personal info answers -->
-                        @if(!empty($reviewData['personal_info_answers']))
-                            <div class="block" aria-labelledby="block-pi">
-                                <h3 class="block-title" id="block-pi">
-                                    <i class="bi bi-person-circle"></i> Câu trả lời thông tin cá nhân
-                                </h3>
-                                <div class="table-responsive">
-                                    <table class="table-clean">
-                                        <tbody>
-                                            @foreach($reviewData['personal_info_answers'] as $answer)
-                                                <tr>
-                                                    <td>{{ $answer['cau_hoi'] }}</td>
-                                                    <td>{{ $answer['cau_tra_loi'] }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
+                    @if(!empty($reviewData['has_duplicate_answer']))
+                        <div class="relative z-10 mt-5 rounded-xl bg-amber-500/20 border border-amber-300/40 px-4 py-3 text-sm text-amber-100 flex items-start gap-2.5">
+                            <i class="bi bi-exclamation-triangle-fill text-amber-300 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                            <span>Một hoặc nhiều câu trả lời của bạn đã được ghi nhận trước đó trong đợt khảo sát này. Vui lòng không gửi lặp lại nhiều lần.</span>
+                        </div>
+                    @endif
+                </div>
+
+                <div class="p-5 sm:p-8 space-y-8">
+                    {{-- Metadata Grid --}}
+                    <div aria-labelledby="block-info" class="lens-reveal" style="--lens-delay: 80ms;">
+                        <h2 id="block-info" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+                            <i class="bi bi-person-badge text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                            <span>Thông tin phiếu khảo sát</span>
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="rounded-xl bg-white/80 dark:bg-slate-800/75 border border-slate-200/80 dark:border-white/10 p-3.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i class="bi bi-hash" aria-hidden="true"></i> Mã định danh
+                                </p>
+                                <p class="mt-1 font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                                    #{{ $phieuInfo['id'] ?? 'N/A' }}
+                                </p>
                             </div>
-                        @endif
+                            <div class="rounded-xl bg-white/80 dark:bg-slate-800/75 border border-slate-200/80 dark:border-white/10 p-3.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i class="bi bi-calendar-check" aria-hidden="true"></i> Thời gian nộp
+                                </p>
+                                <p class="mt-1 font-semibold text-slate-900 dark:text-white text-sm tabular-nums">
+                                    {{ $phieuInfo['thoi_gian_nop'] ?? 'N/A' }}
+                                </p>
+                            </div>
+                            <div class="rounded-xl bg-white/80 dark:bg-slate-800/75 border border-slate-200/80 dark:border-white/10 p-3.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i class="bi bi-stopwatch" aria-hidden="true"></i> Thời gian làm
+                                </p>
+                                <p class="mt-1 font-semibold text-slate-900 dark:text-white text-sm tabular-nums">
+                                    {{ $phieuInfo['thoi_gian_lam_bai'] ?? 'N/A' }}
+                                </p>
+                            </div>
+                            <div class="rounded-xl bg-white/80 dark:bg-slate-800/75 border border-slate-200/80 dark:border-white/10 p-3.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i class="bi bi-laptop" aria-hidden="true"></i> Thiết bị
+                                </p>
+                                <p class="mt-1 font-semibold text-slate-900 dark:text-white text-sm truncate" title="{{ $phieuInfo['thiet_bi'] ?? 'N/A' }}">
+                                    {{ $phieuInfo['thiet_bi'] ?? 'N/A' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
-                        <!-- Survey answers -->
-                        @if(!empty($reviewData['survey_answers']))
-                            <div class="block" aria-labelledby="block-survey">
-                                <h3 class="block-title" id="block-survey">
-                                    <i class="bi bi-card-checklist"></i> Câu trả lời khảo sát
-                                </h3>
-                                @foreach($reviewData['survey_answers'] as $index => $answer)
-                                    <div class="answer">
-                                        <div class="answer-head d-flex align-items-baseline gap-2">
-                                            <span class="qno flex-shrink-0">Câu {{ $index + 1 }}: {{ $answer['cau_hoi'] }}</span>
+                    {{-- Personal Info Answers --}}
+                    @if(!empty($personalAnswers))
+                        <div aria-labelledby="block-pi" class="lens-reveal" style="--lens-delay: 140ms;">
+                            <h2 id="block-pi" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+                                <i class="bi bi-person-circle text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                                <span>Thông tin người tham gia</span>
+                            </h2>
+                            <div class="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-800/60 divide-y divide-slate-200/70 dark:divide-white/10">
+                                @foreach($personalAnswers as $answer)
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 px-4 py-3 text-sm">
+                                        <div class="sm:col-span-5 font-semibold text-slate-600 dark:text-slate-300">
+                                            {{ $answer['cau_hoi'] }}
                                         </div>
-                                        <div class="answer-body">
-                                            @if(is_array($answer['cau_tra_loi']))
-                                                <ul class="mb-0 ps-3">
-                                                    @forelse($answer['cau_tra_loi'] as $item)
-                                                        <li><i class="bi bi-check2-square me-1"></i>{{ $item }}</li>
-                                                    @empty
-                                                        <li class="text-muted">(Không trả lời)</li>
-                                                    @endforelse
-                                                </ul>
-                                            @else
-                                                <p class="mb-0">
-                                                    <i class="bi bi-chat-quote me-1"></i>{{ $answer['cau_tra_loi'] }}
-                                                </p>
-                                            @endif
+                                        <div class="sm:col-span-7 font-bold text-slate-900 dark:text-white">
+                                            {{ $answer['cau_tra_loi'] }}
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
-                        @endif
-                        @if(empty($reviewData['personal_info_answers']) && empty($reviewData['survey_answers']))
-                            <div class="block text-center">
-                                <i class="bi bi-inbox display-6 text-muted"></i>
-                                <p class="text-muted mt-2 mb-0">Không có dữ liệu câu trả lời.</p>
-                            </div>
-                        @endif
-
-                        <!-- Actions -->
-                        <div class="actions">
-                            <button class="btn-main me-2" onclick="window.print()">
-                                <i class="bi bi-printer"></i> In kết quả
-                            </button>
-                            <a href="{{ route('khao-sat.index') }}" class="btn-ghost">
-                                <i class="bi bi-arrow-left"></i> Quay lại danh sách </a>
                         </div>
-                    </div><!-- /card -->
+                    @endif
+
+                    {{-- Survey Question Answers --}}
+                    @if(!empty($surveyAnswers))
+                        <div aria-labelledby="block-survey" class="lens-reveal" style="--lens-delay: 190ms;">
+                            <h2 id="block-survey" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+                                <i class="bi bi-card-checklist text-[#1f66b3] dark:text-sky-400" aria-hidden="true"></i>
+                                <span>Chi tiết câu trả lời khảo sát</span>
+                            </h2>
+
+                            <div class="space-y-3">
+                                @foreach($surveyAnswers as $index => $answer)
+                                    <div class="review-answer-card lens-reveal rounded-2xl bg-white/85 dark:bg-slate-800/70 border border-slate-200/80 dark:border-white/10 border-l-4 border-l-[#1f66b3] dark:border-l-sky-400 p-4 sm:p-5 transition hover:-translate-y-0.5 hover:shadow-md" style="--lens-delay: {{ min($loop->index, 8) * 35 }}ms;">
+                                        <div class="flex items-start gap-3">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#1f66b3] dark:bg-sky-500 text-white text-xs font-bold flex-shrink-0 mt-0.5 tabular-nums">
+                                                Câu {{ $index + 1 }}
+                                            </span>
+                                            <div class="min-w-0 flex-1">
+                                                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                                                    {{ $answer['cau_hoi'] }}
+                                                </h3>
+
+                                                <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/10 text-sm text-slate-700 dark:text-slate-200">
+                                                    @if(is_array($answer['cau_tra_loi']))
+                                                        <ul class="space-y-1.5">
+                                                            @forelse($answer['cau_tra_loi'] as $item)
+                                                                <li class="flex items-start gap-2">
+                                                                    <i class="bi bi-check2-square text-[#1f66b3] dark:text-sky-400 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                                                    <span class="font-medium">{{ $item }}</span>
+                                                                </li>
+                                                            @empty
+                                                                <li class="text-slate-400 dark:text-slate-500 italic">(Không trả lời)</li>
+                                                            @endforelse
+                                                        </ul>
+                                                    @else
+                                                        <p class="flex items-start gap-2 font-medium">
+                                                            <i class="bi bi-chat-quote-fill text-[#1f66b3] dark:text-sky-400 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                                            <span>{{ $answer['cau_tra_loi'] ?: '(Không trả lời)' }}</span>
+                                                        </p>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if(empty($personalAnswers) && empty($surveyAnswers))
+                        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+                            <i class="bi bi-inbox text-4xl text-slate-400" aria-hidden="true"></i>
+                            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">Không có dữ liệu câu trả lời.</p>
+                        </div>
+                    @endif
+
+                    {{-- Footer Actions --}}
+                    <div class="review-actions pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button type="button" onclick="window.print()"
+                            class="w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-xl bg-[#1f66b3] hover:bg-[#174a7e] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
+                            <i class="bi bi-printer-fill" aria-hidden="true"></i>
+                            <span>In / Lưu PDF biên nhận</span>
+                        </button>
+                        <a href="{{ route('khao-sat.index') }}"
+                            class="w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                            <span>Quay lại danh sách</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
+    @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            if (typeof window.revealLensIn === 'function') {
+                window.revealLensIn(document.querySelector('.review-wrap'));
+            }
+
+            if (typeof window.updateNumberWithAnimation === 'function') {
+                document.querySelectorAll('.review-kpi-num').forEach(el => {
+                    const target = el.getAttribute('data-target');
+                    if (!target) return;
+                    el.setAttribute('data-ios-value', '0');
+                    setTimeout(() => window.updateNumberWithAnimation(el, target), 220);
+                });
+            }
+
             @if(!empty($isNewSubmission))
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 const scriptConfetti = document.createElement('script');
                 scriptConfetti.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js";
                 scriptConfetti.defer = true;
                 scriptConfetti.onload = function () {
-                    var duration = 4.5 * 1000;
-                    var end = Date.now() + duration;
-
+                    const duration = 3500;
+                    const end = Date.now() + duration;
                     (function frame() {
-                        confetti({
-                            particleCount: 5,
-                            angle: 60,
-                            spread: 60,
-                            origin: { x: 0, y: 0.55 }
-                        });
-                        confetti({
-                            particleCount: 5,
-                            angle: 120,
-                            spread: 60,
-                            origin: { x: 1, y: 0.55 }
-                        });
-
-                        if (Date.now() < end) {
-                            requestAnimationFrame(frame);
-                        }
+                        confetti({ particleCount: 4, angle: 60, spread: 58, origin: { x: 0, y: 0.55 } });
+                        confetti({ particleCount: 4, angle: 120, spread: 58, origin: { x: 1, y: 0.55 } });
+                        if (Date.now() < end) requestAnimationFrame(frame);
                     }());
                 };
                 document.head.appendChild(scriptConfetti);
             @endif
-
-                            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const els = document.querySelectorAll('.answer');
-            els.forEach((el, i) => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(8px)';
-                setTimeout(() => {
-                    el.style.transition = 'all .2s ease';
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                }, 60 * i);
-            });
         });
     </script>
+    @endpush
 @endsection

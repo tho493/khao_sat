@@ -308,6 +308,12 @@
         from { transform: translateX(-100%) scale(1.03); opacity: 0; filter: blur(5px); }
         to { transform: translateX(0) scale(1); opacity: 1; filter: blur(0); }
     }
+
+    #mobile-sticky-nav.is-at-bottom {
+        opacity: 0;
+        transform: translate3d(0, 120%, 0);
+        pointer-events: none;
+    }
 </style>
 @endpush
 
@@ -393,7 +399,7 @@
                 <div class="w-full lg:w-2/3 space-y-6">
                     
                     {{-- Header của khảo sát --}}
-                    <div class="glass-effect lens-reveal p-4 sm:p-6 text-center" style="--lens-delay: 0ms;">
+                    <div class="glass-effect lens-reveal p-4 sm:p-6 text-center" style="--lens-delay: 0ms; view-transition-name: survey-card-{{ $dotKhaoSat->id }};">
                         <nav class="text-xs sm:text-sm text-slate-600 mb-3 sm:mb-4 flex flex-wrap justify-center items-center gap-1">
                             <a href="{{ url('/') }}" class="hover:text-blue-700">Trang chủ</a>
                             <span>/</span>
@@ -429,6 +435,8 @@
                                         <div class="question-card bg-white/30 p-3 sm:p-4 rounded-lg border border-white/30"
                                              id="question-{{ $cauHoi->id }}"
                                              data-question-id="{{ $cauHoi->id }}"
+                                             data-question-num="{{ $questionCounterGlobal }}"
+                                             data-page-index="-1"
                                              data-originally-required="{{ $isRequired ? 'true' : 'false' }}"
                                              @if($isConditionalChild)
                                                         data-conditional-parent-id="{{ $conditionalMap[$cauHoi->id]['parentId'] }}"
@@ -537,12 +545,19 @@
                                                     @break
 
                                                 @case('likert')
-                                                    <div 
+                                                    <div
                                                             class="flex flex-col justify-center items-stretch mt-3 gap-2"
                                                             x-data="{
                                                                 selected: '{{ $isRequired && isset($cauHoi->phuongAnTraLoi) ? ($cauHoi->phuongAnTraLoi->last()->id ?? '') : '' }}',
-                                                                setSelected(val) { this.selected = val },
+                                                                dirty: false,
+                                                                setSelected(val) { this.selected = val; this.dirty = true; },
                                                             }">
+                                                            @if($isRequired && isset($cauHoi->phuongAnTraLoi) && $cauHoi->phuongAnTraLoi->count())
+                                                                <div x-show="!dirty" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-400/25 px-2.5 py-0.5 rounded-full w-fit mb-0.5">
+                                                                    <i class="bi bi-stars text-[10px]" aria-hidden="true"></i>
+                                                                    <span>Gợi ý mặc định · Chạm để đổi</span>
+                                                                </div>
+                                                            @endif
                                                             @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                                 <label
                                                                     @click="setSelected('{{ $phuongAn->id }}')"
@@ -576,36 +591,28 @@
                                                     @break
 
                                                 @case('rating')
-                                                    <div 
-                                                        class="flex flex-col justify-center items-stretch mt-3 gap-2"
+                                                    <div class="flex flex-col justify-center items-stretch mt-3 gap-2"
                                                         x-data="{
                                                             selected: '',
+                                                            hoverVal: 0,
                                                             setSelected(val) { this.selected = val },
                                                         }">
-                                                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 w-full">
+                                                        <div class="grid grid-cols-5 gap-2 w-full" @mouseleave="hoverVal = 0">
                                                             @for($i = 1; $i <= 5; $i++)
                                                                 <label
                                                                     @click="setSelected('{{ $i }}')"
-                                                                    class="selectable-likert-card flex flex-row items-center justify-center min-w-[44px] flex-1 max-w-[64px] h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
-                                                                    :class="selected == '{{ $i }}' 
-                                                                        ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800 font-bold' 
-                                                                        : 'text-slate-700 font-normal'">
-                                                                    <input 
-                                                                        type="radio" 
-                                                                        class="sr-only" 
-                                                                        name="cau_tra_loi[{{ $cauHoi->id }}]" 
-                                                                        value="{{ $i }}"
-                                                                        x-model="selected"
-                                                                        {{ $isRequired ? 'required' : '' }}>
-                                                                    <div 
-                                                                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all"
-                                                                        :class="selected == '{{ $i }}'
-                                                                            ? 'bg-blue-500 border-blue-600 text-white' 
-                                                                            : 'bg-white/80 border-blue-300 text-slate-600'">
-                                                                        {{ $i }}
-                                                                    </div>
+                                                                    @mouseenter="hoverVal = {{ $i }}"
+                                                                    class="selectable-likert-card flex flex-col items-center justify-center h-14 sm:h-16 rounded-xl border cursor-pointer transition-all bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
+                                                                    :class="Number(hoverVal || selected || 0) >= {{ $i }} ? 'bg-blue-100/80 ring-2 ring-blue-400/50 text-blue-800 font-bold' : 'text-slate-700 font-normal'">
+                                                                    <input type="radio" class="sr-only" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $i }}" x-model="selected" {{ $isRequired ? 'required' : '' }}>
+                                                                    <span class="text-sm sm:text-base leading-none font-extrabold tabular-nums">{{ $i }}</span>
+                                                                    <i class="bi mt-1 text-xs transition-transform" :class="Number(hoverVal || selected || 0) >= {{ $i }} ? 'bi-star-fill text-amber-500 scale-110' : 'bi-star text-slate-400'" aria-hidden="true"></i>
                                                                 </label>
                                                             @endfor
+                                                        </div>
+                                                        <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 px-0.5">
+                                                            <span>1 · Chưa hài lòng</span>
+                                                            <span>5 · Rất hài lòng</span>
                                                         </div>
                                                     </div>
                                                     @break
@@ -650,6 +657,30 @@
                             </div>
                         </div>
 
+                        <!-- Stepper theo trang -->
+                        @if($questionsByPage->count() > 1)
+                            <div id="survey-stepper" class="glass-effect lens-reveal p-3 sm:px-5 sm:py-3.5" style="--lens-delay: 110ms;">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        Lộ trình khảo sát
+                                    </span>
+                                    <span class="text-xs font-bold text-blue-600 dark:text-sky-400 tabular-nums" id="stepper-page-label">
+                                        Phần 1 / {{ $questionsByPage->count() }}
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Chuyển phần khảo sát">
+                                    @foreach($questionsByPage as $stepPageNumber => $stepQuestions)
+                                        <button type="button"
+                                            class="survey-step-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer {{ $loop->first ? 'bg-blue-600 text-white shadow-sm' : 'bg-white/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-blue-400' }}"
+                                            data-step-index="{{ $loop->index }}">
+                                            <span>Phần {{ $stepPageNumber }}</span>
+                                            <span class="opacity-75 text-[10px]">({{ $stepQuestions->count() }})</span>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+
                         <!-- Phần câu hỏi khảo sát -->
                         <div id="survey-pages-container">
                             @forelse($questionsByPage as $pageNumber => $questionsOnPage)
@@ -668,6 +699,8 @@
                                                 <div class="question-card bg-white/30 p-3 sm:p-4 rounded-lg border border-white/30"
                                                      id="question-{{ $cauHoi->id }}"
                                                      data-question-id="{{ $cauHoi->id }}"
+                                                     data-question-num="{{ $questionCounterGlobal }}"
+                                                     data-page-index="{{ $loop->parent->index }}"
                                                      data-originally-required="{{ $isRequired ? 'true' : 'false' }}"
                                                      @if($isConditionalChild)
                                                         data-conditional-parent-id="{{ $conditionalMap[$cauHoi->id]['parentId'] }}"
@@ -775,12 +808,19 @@
                                                             @break
                                                         
                                                         @case('likert')
-                                                        <div 
+                                                        <div
                                                             class="flex flex-col justify-center items-stretch mt-3 gap-2"
                                                             x-data="{
                                                                 selected: '{{ $isRequired && isset($cauHoi->phuongAnTraLoi) ? ($cauHoi->phuongAnTraLoi->last()->id ?? '') : '' }}',
-                                                                setSelected(val) { this.selected = val },
+                                                                dirty: false,
+                                                                setSelected(val) { this.selected = val; this.dirty = true; },
                                                             }">
+                                                            @if($isRequired && isset($cauHoi->phuongAnTraLoi) && $cauHoi->phuongAnTraLoi->count())
+                                                                <div x-show="!dirty" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-400/25 px-2.5 py-0.5 rounded-full w-fit mb-0.5">
+                                                                    <i class="bi bi-stars text-[10px]" aria-hidden="true"></i>
+                                                                    <span>Gợi ý mặc định · Chạm để đổi</span>
+                                                                </div>
+                                                            @endif
                                                             @foreach($cauHoi->phuongAnTraLoi as $phuongAn)
                                                                 <label
                                                                     @click="setSelected('{{ $phuongAn->id }}')"
@@ -814,36 +854,28 @@
                                                         @break
                 
                                                         @case('rating')
-                                                            <div 
-                                                                class="flex flex-col justify-center items-stretch mt-3 gap-2"
+                                                            <div class="flex flex-col justify-center items-stretch mt-3 gap-2"
                                                                 x-data="{
                                                                     selected: '',
+                                                                    hoverVal: 0,
                                                                     setSelected(val) { this.selected = val },
                                                                 }">
-                                                                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 w-full">
+                                                                <div class="grid grid-cols-5 gap-2 w-full" @mouseleave="hoverVal = 0">
                                                                     @for($i = 1; $i <= 5; $i++)
                                                                         <label
                                                                             @click="setSelected('{{ $i }}')"
-                                                                            class="selectable-likert-card flex flex-row items-center justify-center min-w-[44px] flex-1 max-w-[64px] h-12 rounded-xl border cursor-pointer transition bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
-                                                                            :class="selected == '{{ $i }}' 
-                                                                                ? 'bg-blue-100/80 ring-4 ring-blue-400/40 text-blue-800 font-bold' 
-                                                                                : 'text-slate-700 font-normal'">
-                                                                            <input 
-                                                                                type="radio" 
-                                                                                class="sr-only" 
-                                                                                name="cau_tra_loi[{{ $cauHoi->id }}]" 
-                                                                                value="{{ $i }}"
-                                                                                x-model="selected"
-                                                                                {{ $isRequired ? 'required' : '' }}>
-                                                                            <div 
-                                                                                class="flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all"
-                                                                                :class="selected == '{{ $i }}'
-                                                                                    ? 'bg-blue-500 border-blue-600 text-white' 
-                                                                                    : 'bg-white/80 border-blue-300 text-slate-600'">
-                                                                                {{ $i }}
-                                                                            </div>
+                                                                            @mouseenter="hoverVal = {{ $i }}"
+                                                                            class="selectable-likert-card flex flex-col items-center justify-center h-14 sm:h-16 rounded-xl border cursor-pointer transition-all bg-white/50 border-blue-200 hover:ring-2 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-500 dark:focus-within:ring-sky-400"
+                                                                            :class="Number(hoverVal || selected || 0) >= {{ $i }} ? 'bg-blue-100/80 ring-2 ring-blue-400/50 text-blue-800 font-bold' : 'text-slate-700 font-normal'">
+                                                                            <input type="radio" class="sr-only" name="cau_tra_loi[{{ $cauHoi->id }}]" value="{{ $i }}" x-model="selected" {{ $isRequired ? 'required' : '' }}>
+                                                                            <span class="text-sm sm:text-base leading-none font-extrabold tabular-nums">{{ $i }}</span>
+                                                                            <i class="bi mt-1 text-xs transition-transform" :class="Number(hoverVal || selected || 0) >= {{ $i }} ? 'bi-star-fill text-amber-500 scale-110' : 'bi-star text-slate-400'" aria-hidden="true"></i>
                                                                         </label>
                                                                     @endfor
+                                                                </div>
+                                                                <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 px-0.5">
+                                                                    <span>1 · Chưa hài lòng</span>
+                                                                    <span>5 · Rất hài lòng</span>
                                                                 </div>
                                                             </div>
                                                             @break
@@ -891,7 +923,7 @@
                         </div>
 
                         <!-- Captcha, nút Submit và điều hướng -->
-                        <div class="glass-effect lens-reveal p-4 sm:p-6" style="--lens-delay: 170ms;">
+                        <div id="survey-nav-card" class="glass-effect lens-reveal p-4 sm:p-6" style="--lens-delay: 170ms;">
                             {{-- Captcha --}}
                             <!-- <div id="captcha-container" class="mb-4 flex justify-center" style="display: none;">
                                 <div class="g-recaptcha transform scale-90 sm:scale-100" data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"></div> 
@@ -918,6 +950,10 @@
                                 <button type="submit" class="inline-flex items-center justify-center px-6 sm:px-8 py-2.5 sm:py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition shadow-lg font-semibold text-sm sm:text-base" id="submitBtn" style="display: none;">
                                     <i class="bi bi-send mr-2"></i> <span class="hidden xs:inline">Gửi khảo sát</span><span class="xs:hidden">Gửi</span>
                                 </button>
+                            </div>
+                            <div class="hidden lg:flex items-center justify-center gap-4 mt-3 pt-3 border-t border-slate-200/50 dark:border-white/10 text-[11px] text-slate-500 dark:text-slate-400">
+                                <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 font-mono text-[10px]">1–5</kbd> chọn nhanh đáp án</span>
+                                <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 font-mono text-[10px]">Alt</kbd> + <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 font-mono text-[10px]">←/→</kbd> chuyển phần</span>
                             </div>
                         </div>
                     </form>
@@ -959,6 +995,29 @@
                                         <span class="text-red-600 dark:text-rose-400"><i class="bi bi-asterisk" aria-hidden="true"></i> Bắt buộc: <span id="requiredCount">0</span></span>
                                         <span class="text-slate-500"><i class="bi bi-circle" aria-hidden="true"></i> Không bắt buộc: <span id="optionalCount">0</span></span>
                                     </div>
+                                </div>
+
+                                {{-- Trạng thái Auto-save & Xóa nháp --}}
+                                <div class="mt-3 pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between gap-2 text-[11px]">
+                                    <span id="autosave-status-badge" class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-medium">
+                                        <i class="bi bi-cloud-check text-emerald-500" aria-hidden="true"></i>
+                                        <span>Tự động lưu trên máy</span>
+                                    </span>
+                                    <button type="button" id="btn-clear-draft"
+                                        class="hidden text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer">
+                                        Xóa nháp
+                                    </button>
+                                </div>
+
+                                {{-- Bản đồ câu hỏi --}}
+                                <div class="mt-3.5 pt-3 border-t border-slate-200/60 dark:border-white/10">
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                            Bản đồ câu hỏi
+                                        </span>
+                                        <span class="text-[10px] text-slate-400 dark:text-slate-500">Bấm số để tới</span>
+                                    </div>
+                                    <div id="question-navigator-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5"></div>
                                 </div>
                             </div>
 
@@ -1203,6 +1262,35 @@
                 </div>
             </div>
         </div>
+
+        <div class="h-20 lg:hidden" aria-hidden="true"></div>
+        <div id="mobile-sticky-nav"
+            class="lg:hidden fixed inset-x-3 bottom-3 z-40 rounded-2xl glass-effect border border-slate-200/80 dark:border-white/15 shadow-2xl px-3 py-2.5 flex items-center justify-between gap-2 transition-all duration-300">
+            <button type="button" id="mobilePrevBtn"
+                class="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                style="display: none;">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                <span>Trước</span>
+            </button>
+
+            <span id="mobile-bar-status" class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums px-1">
+                Phần 1
+            </span>
+
+            <div class="flex items-center gap-2 ml-auto">
+                <button type="button" id="mobileNextBtn"
+                    class="min-h-[42px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                    <span>Tiếp theo</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="mobileSubmitBtn"
+                    class="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                    style="display: none;">
+                    <i class="bi bi-send-fill" aria-hidden="true"></i>
+                    <span>Gửi khảo sát</span>
+                </button>
+            </div>
+        </div>
     </div>
 
 <script src="https://unpkg.com/alpinejs" defer></script>
@@ -1265,7 +1353,11 @@
 
         if (Object.keys(data).length > 0) {
             localStorage.setItem(storageKey, JSON.stringify(data));
-            console.log("AutoSave Success");
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            $('#autosave-status-badge').html(`<i class="bi bi-cloud-check-fill text-emerald-500" aria-hidden="true"></i><span>Đã lưu nháp lúc ${hh}:${mm}</span>`);
+            $('#btn-clear-draft').removeClass('hidden');
         }
     }
 
@@ -1274,6 +1366,7 @@
             
             if (savedData) {
                 fillFormWithData(savedData);
+                $('#btn-clear-draft').removeClass('hidden');
                 if (typeof alert === 'function') {
                     alert('success', 'Khôi phục tiến trình', 'Đã tự động khôi phục các câu trả lời từ phiên làm việc trước của bạn.');
                 }
@@ -1324,6 +1417,9 @@
                                     } else {
                                         alpineData.selected = savedValue;
                                     }
+                                    if ('dirty' in alpineData) {
+                                        alpineData.dirty = true;
+                                    }
                                 }
                             }
                         } else {
@@ -1353,7 +1449,8 @@
 
         function clearProgress() {
             localStorage.removeItem(storageKey);
-            console.log('Survey progress cleared.');
+            $('#autosave-status-badge').html('<i class="bi bi-cloud-check text-emerald-500" aria-hidden="true"></i><span>Tự động lưu trên máy</span>');
+            $('#btn-clear-draft').addClass('hidden');
         }
         
         window.updateProgress = function() {
@@ -1361,6 +1458,7 @@
             let totalVisibleQuestions = 0;
             let totalRequiredQuestions = 0;
             let totalOptionalQuestions = 0;
+            const navItems = [];
 
             $('.question-card').each(function() {
                 const $card = $(this);
@@ -1406,18 +1504,25 @@
                     }
                 });
 
+                const isTouched = $card.data('touched') === true;
+                const isInvalid = !isAnswered && isRequiredOriginally && isTouched;
+
                 if (isAnswered) {
                     answeredQuestions++;
                     $card.removeClass('unanswered-question');
+                } else if (isInvalid) {
+                    $card.addClass('unanswered-question');
                 } else {
-                    // Chỉ highlight màu đỏ cho câu bắt buộc đã touched nhưng chưa trả lời
-                    const isTouched = $card.data('touched') === true;
-                    if (isRequiredOriginally && isTouched) {
-                        $card.addClass('unanswered-question');
-                    } else {
-                        $card.removeClass('unanswered-question');
-                    }
+                    $card.removeClass('unanswered-question');
                 }
+
+                navItems.push({
+                    id: $card.attr('id'),
+                    num: $card.attr('data-question-num') || String(totalVisibleQuestions),
+                    pageIndex: parseInt($card.attr('data-page-index') ?? '-1', 10),
+                    answered: isAnswered,
+                    invalid: isInvalid
+                });
             });
 
             const progress =
@@ -1425,22 +1530,38 @@
                     ? Math.round((answeredQuestions / totalVisibleQuestions) * 100)
                     : 0;
 
-            const bar = document.getElementById('progressBar');
-            bar.classList.remove('progress-almost', 'progress-done');
-            if (progress >= 80) {
-                bar.classList.add('progress-done');
-            } else if (progress >= 45) {
-                bar.classList.add('progress-almost');
-            }
-
-            $('#progressBar')
-                .css('width', progress + '%')
+            ['progressBar', 'progressBarCollapsed'].forEach(barId => {
+                const barEl = document.getElementById(barId);
+                if (!barEl) return;
+                barEl.classList.remove('progress-almost', 'progress-done');
+                if (progress >= 80) {
+                    barEl.classList.add('progress-done');
+                } else if (progress >= 45) {
+                    barEl.classList.add('progress-almost');
+                }
+                barEl.style.width = progress + '%';
+            });
 
             updateNumberWithAnimation($('#progressBar'), progress.toString() + "%");
+            updateNumberWithAnimation($('#progressBarCollapsed'), progress.toString() + "%");
             updateNumberWithAnimation($('#answeredCount'), answeredQuestions.toString());
             updateNumberWithAnimation($('#totalCount'), totalVisibleQuestions.toString());
+            updateNumberWithAnimation($('#answeredCountCollapsed'), answeredQuestions.toString());
+            updateNumberWithAnimation($('#totalCountCollapsed'), totalVisibleQuestions.toString());
             updateNumberWithAnimation($('#requiredCount'), totalRequiredQuestions.toString());
             updateNumberWithAnimation($('#optionalCount'), totalOptionalQuestions.toString());
+
+            const navGrid = document.getElementById('question-navigator-grid');
+            if (navGrid) {
+                navGrid.innerHTML = navItems.map(item => {
+                    const cls = item.answered
+                        ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-400/50 hover:bg-emerald-500/25'
+                        : item.invalid
+                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/60 hover:bg-rose-500/25'
+                            : 'bg-white/60 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700 hover:border-blue-400';
+                    return `<button type="button" class="qnav-btn h-8 rounded-lg border text-xs font-bold tabular-nums transition cursor-pointer ${cls}" data-jump-id="${item.id}" data-jump-page="${item.pageIndex}" title="Tới câu ${item.num}">${item.num}</button>`;
+                }).join('');
+            }
         };
 
         function checkAllConditions() {
@@ -1796,9 +1917,28 @@ function updateNavigationButtons() {
     $('#prevBtn').toggle(currentPageIndex > 0);
     $('#prev-placeholder').toggle(currentPageIndex <= 0);
 
+    // Đồng bộ Stepper & Mobile Sticky Bar
+    $('#stepper-page-label').text(`Phần ${currentPageIndex + 1} / ${totalPages}`);
+    $('#mobile-bar-status').text(totalPages > 1 ? `Phần ${currentPageIndex + 1}/${totalPages}` : 'Khảo sát');
+    $('#mobilePrevBtn').toggle(currentPageIndex > 0);
+    $('.survey-step-btn').each(function() {
+        const stepIdx = parseInt($(this).attr('data-step-index'), 10);
+        const isCurrent = stepIdx === currentPageIndex;
+        const isPast = stepIdx < currentPageIndex;
+        $(this).attr('class', 'survey-step-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ' + (
+            isCurrent
+                ? 'bg-blue-600 text-white shadow-sm'
+                : isPast
+                    ? 'bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-400/30'
+                    : 'bg-white/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-blue-400'
+        ));
+    });
+
     if (currentPageIndex >= totalPages - 1) {
         $('#nextBtn').hide();
         $('#submitBtn').show();
+        $('#mobileNextBtn').hide();
+        $('#mobileSubmitBtn').show();
         
         // Hiện container trước
         $('#captcha-container').show(); 
@@ -1808,11 +1948,13 @@ function updateNavigationButtons() {
         $('#nextBtn').show();
         $('#captcha-container').hide();
         $('#submitBtn').hide();
+        $('#mobileNextBtn').show();
+        $('#mobileSubmitBtn').hide();
     }
 }
 
     function goToPage(newIndex) {
-        if (newIndex < 0 || newIndex >= totalPages) return;
+        if (newIndex < 0 || newIndex >= totalPages) return false;
 
         const currentPageKey = pageKeys[currentPageIndex];
 
@@ -1828,7 +1970,7 @@ function updateNavigationButtons() {
                     firstInvalidCard[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
                     firstInvalidCard.find('input, textarea, select').first().focus();
                 }
-                return;
+                return false;
             }
         } else {
             // Xóa báo lỗi cũ khi quay lại
@@ -1851,7 +1993,7 @@ function updateNavigationButtons() {
             if (containerEl) {
                 containerEl.scrollIntoView({ behavior: 'auto' });
             }
-            return;
+            return true;
         }
         
         const isNext = newIndex > currentPageIndex;
@@ -1896,11 +2038,124 @@ function updateNavigationButtons() {
                 containerEl.scrollIntoView({ behavior: 'smooth' });
             }
         }, 400);
+        return true;
     }
 
     // Gắn sự kiện
     $('#nextBtn').on('click', () => goToPage(currentPageIndex + 1));
     $('#prevBtn').on('click', () => goToPage(currentPageIndex - 1));
+
+    // Stepper jump
+    $(document).on('click', '.survey-step-btn', function() {
+        const targetIdx = parseInt($(this).attr('data-step-index'), 10);
+        if (!Number.isNaN(targetIdx) && targetIdx !== currentPageIndex) {
+            goToPage(targetIdx);
+        }
+    });
+
+    // Bản đồ câu hỏi nhảy nhanh
+    function focusAndFlashCard(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-blue-500', 'dark:ring-sky-400');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-blue-500', 'dark:ring-sky-400'), 1400);
+    }
+
+    $(document).on('click', '.qnav-btn', function() {
+        const jumpId = $(this).attr('data-jump-id');
+        const jumpPage = parseInt($(this).attr('data-jump-page') ?? '-1', 10);
+        const cardEl = jumpId ? document.getElementById(jumpId) : null;
+        if (!cardEl) return;
+
+        if (jumpPage >= 0 && jumpPage !== currentPageIndex) {
+            const switched = goToPage(jumpPage);
+            if (switched !== false) {
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                setTimeout(() => focusAndFlashCard(cardEl), reduced ? 40 : 440);
+            }
+        } else {
+            focusAndFlashCard(cardEl);
+        }
+    });
+
+    // Xóa bản nháp làm lại
+    $('#btn-clear-draft').on('click', function() {
+        Swal.fire({
+            title: 'Xóa bản nháp đã lưu?',
+            text: 'Toàn bộ câu trả lời tạm trên trình duyệt cho đợt này sẽ được đặt lại về mặc định.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e11d48',
+            confirmButtonText: 'Xóa nháp',
+            cancelButtonText: 'Giữ lại'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                clearProgress();
+                location.reload();
+            }
+        });
+    });
+
+    // Phím tắt 1-9 chọn nhanh & Alt + mũi tên chuyển phần
+    let lastActiveQuestionCard = null;
+    $(document).on('mouseenter focusin click', '.question-card', function() {
+        lastActiveQuestionCard = this;
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.altKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+            e.preventDefault();
+            if (e.key === 'ArrowRight' && currentPageIndex < totalPages - 1) {
+                goToPage(currentPageIndex + 1);
+            } else if (e.key === 'ArrowLeft' && currentPageIndex > 0) {
+                goToPage(currentPageIndex - 1);
+            }
+            return;
+        }
+
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        const type = (e.target && e.target.type) ? String(e.target.type).toLowerCase() : '';
+        if (tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && !['radio', 'checkbox'].includes(type))) {
+            return;
+        }
+
+        if (/^[1-9]$/.test(e.key)) {
+            const cardEl = (e.target && e.target.closest) ? (e.target.closest('.question-card') || lastActiveQuestionCard) : lastActiveQuestionCard;
+            if (!cardEl || !$(cardEl).is(':visible')) return;
+            const choices = cardEl.querySelectorAll('.selectable-likert-card');
+            const idx = parseInt(e.key, 10) - 1;
+            if (choices[idx]) {
+                e.preventDefault();
+                choices[idx].click();
+            }
+        }
+    });
+
+    // Mobile sticky action bar & IntersectionObserver auto-hide at form bottom
+    $('#mobilePrevBtn').on('click', () => goToPage(currentPageIndex - 1));
+    $('#mobileNextBtn').on('click', () => goToPage(currentPageIndex + 1));
+    $('#mobileSubmitBtn').on('click', () => {
+        const captchaEl = document.getElementById('captcha-container');
+        const tokenInput = document.querySelector('input[name="g-recaptcha-response"]');
+        if (captchaEl && captchaEl.style.display !== 'none' && (!tokenInput || !tokenInput.value)) {
+            captchaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            alert('Vui lòng hoàn thành xác thực bảo mật trước khi gửi khảo sát.');
+            return;
+        }
+        $('#submitBtn').trigger('click');
+    });
+
+    const mobileStickyBar = document.getElementById('mobile-sticky-nav');
+    const bottomNavCard = document.getElementById('survey-nav-card');
+    if (mobileStickyBar && bottomNavCard && 'IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                mobileStickyBar.classList.toggle('is-at-bottom', entry.isIntersecting);
+            });
+        }, { threshold: 0.15 });
+        navObserver.observe(bottomNavCard);
+    }
 
     updateNavigationButtons();
     });

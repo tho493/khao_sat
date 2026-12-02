@@ -1,9 +1,11 @@
 const CACHE_NAME = 'sdu-survey-cache-v4';
+const OFFLINE_URL = '/offline.html';
 const ASSETS_TO_CACHE = [
   '/favicon.ico',
   '/image/logo.png',
   '/css/splash-screen.css',
-  '/js/splash-screen.js'
+  '/js/splash-screen.js',
+  OFFLINE_URL
 ];
 
 const CDN_HOSTS = [
@@ -15,7 +17,7 @@ const CDN_HOSTS = [
   'code.jquery.com'
 ];
 
-// Install Service Worker and cache core static assets
+// Install Service Worker and cache core static assets + offline fallback page
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -41,7 +43,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch events: cache-first for static assets & CDNs only; never cache HTML/auth/dynamic routes
+// Fetch events: network-only for HTML/routes (with offline fallback); cache-first for static assets & CDNs
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') {
     return;
@@ -59,6 +61,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Never cache HTML pages or auth routes; serve offline.html only when network navigation fails
+  if (isSameOrigin && event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(OFFLINE_URL))
+    );
+    return;
+  }
+
   // Only cache immutable/static assets (CSS, JS, images, fonts, CDN resources)
   const isStaticAsset = isCDN || (
     url.pathname.endsWith('.css') ||
@@ -70,7 +80,8 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('.ico') ||
     url.pathname.endsWith('.woff') ||
     url.pathname.endsWith('.woff2') ||
-    url.pathname.endsWith('.ttf')
+    url.pathname.endsWith('.ttf') ||
+    url.pathname === OFFLINE_URL
   );
 
   if (!isStaticAsset) {

@@ -183,6 +183,15 @@
                     <i class="bi bi-list fs-3"></i>
                 </button>
                 <div class="ms-auto d-flex align-items-center gap-2">
+                    <button type="button" id="adminCmdKTrigger"
+                        class="btn btn-sm d-none d-md-inline-flex align-items-center gap-2 border px-3 py-1 rounded-pill"
+                        style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.28) !important; color: inherit;"
+                        title="Mở điều hướng nhanh (Ctrl+K)">
+                        <i class="bi bi-search small"></i>
+                        <span class="small fw-medium">Đi nhanh...</span>
+                        <kbd class="small px-1.5 py-0 rounded" style="background: rgba(148, 163, 184, 0.22); color: inherit; font-size: 0.7rem;">Ctrl+K</kbd>
+                    </button>
+
                     {{-- Nút cài đặt PWA --}}
                     <button id="pwa-install-btn"
                         class="btn btn-success btn-sm d-none align-items-center gap-1.5 shadow-sm"
@@ -198,6 +207,11 @@
                     </button>
                     <div class="profile-dropdown d-lg-none">
                         <div class="dropdown">
+                            <button type="button" class="btn btn-link p-1 dropdown-toggle text-decoration-none"
+                                style="color: inherit; font-size: 1.25rem;"
+                                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tài khoản">
+                                <i class="bi bi-person-circle"></i>
+                            </button>
                             <ul class="dropdown-menu dropdown-menu-end glass-effect">
                                 <li>
                                     <a class="dropdown-item" href="{{ route('admin.users.edit', auth()->user()->id) }}">
@@ -325,55 +339,103 @@
     </script>
     @stack('scripts')
 
-    <style>
-        #cookie-consent {
-            position: fixed;
-            bottom: 1rem;
-            right: 1rem;
-            z-index: 1050;
-            max-width: 380px;
-            transition: opacity 0.5s, transform 0.5s;
-            opacity: 0;
-            transform: translateY(100%);
-        }
-
-        #cookie-consent.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-    <div id="cookie-consent">
-        <div class="card glass-effect shadow-lg border-0">
-            <div class="card-body d-flex align-items-start">
-                <i class="bi bi-cookie fs-3 text-primary me-3"></i>
-                <div>
-                    <p class="card-text mb-2">
-                        Trang web này sử dụng cookie để đảm bảo bạn có trải nghiệm tốt nhất. Vui lòng chấp nhận để tiếp
-                        tục.
-                    </p>
-                    <div class="d-flex justify-content-end">
-                        <button id="cookie-accept" class="btn btn-primary btn-sm px-3">Chấp nhận</button>
-                    </div>
-                </div>
+    {{-- Quick Jump Command Palette Modal (Ctrl+K) --}}
+    <div id="adminCmdKModal" class="admin-cmdk-backdrop d-none" role="dialog" aria-modal="true" aria-label="Điều hướng nhanh">
+        <div class="admin-cmdk-dialog">
+            <div class="p-3 border-bottom d-flex align-items-center gap-2">
+                <i class="bi bi-search text-muted"></i>
+                <input type="text" id="adminCmdKInput" class="form-control border-0 shadow-none" placeholder="Tìm nhanh trang quản trị..." autocomplete="off">
+                <button type="button" id="adminCmdKClose" class="btn btn-sm btn-outline-secondary py-0 px-2">ESC</button>
             </div>
+            <div id="adminCmdKList" class="p-2" style="max-height: 340px; overflow-y: auto;"></div>
         </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const cookieConsent = document.getElementById('cookie-consent');
-            const acceptButton = document.getElementById('cookie-accept');
+            const modal = document.getElementById('adminCmdKModal');
+            const input = document.getElementById('adminCmdKInput');
+            const list = document.getElementById('adminCmdKList');
+            const trigger = document.getElementById('adminCmdKTrigger');
+            const closeBtn = document.getElementById('adminCmdKClose');
+            if (!modal || !input || !list) return;
 
-            if (!localStorage.getItem('cookie_accepted')) {
-                setTimeout(() => {
-                    cookieConsent.classList.add('show');
-                }, 1000);
+            const items = [
+                { title: 'Dashboard tổng quan', href: '{{ route('admin.dashboard') }}', icon: 'bi-grid-fill', group: 'Hệ thống' },
+                { title: 'Đợt khảo sát', href: '{{ route('admin.dot-khao-sat.index') }}', icon: 'bi-calendar-check-fill', group: 'Khảo sát' },
+                { title: 'Tạo đợt khảo sát mới', href: '{{ route('admin.dot-khao-sat.create') }}', icon: 'bi-plus-circle-fill', group: 'Tác vụ nhanh' },
+                { title: 'Mẫu khảo sát', href: '{{ route('admin.mau-khao-sat.index') }}', icon: 'bi-file-earmark-text-fill', group: 'Khảo sát' },
+                { title: 'Báo cáo & Thống kê', href: '{{ route('admin.bao-cao.index') }}', icon: 'bi-bar-chart-fill', group: 'Phân tích' },
+                { title: 'Câu hỏi tùy chỉnh (Data source)', href: '{{ route('admin.data-source.index') }}', icon: 'bi-database-fill', group: 'Khảo sát' },
+                { title: 'Quản lý Năm học', href: '{{ route('admin.nam-hoc.index') }}', icon: 'bi-calendar3-fill', group: 'Khảo sát' },
+                { title: 'Quản lý Người dùng', href: '{{ route('admin.users.index') }}', icon: 'bi-people-fill', group: 'Quản trị' },
+                { title: 'Nhật ký hoạt động', href: '{{ route('admin.logs.index') }}', icon: 'bi-journal-richtext', group: 'Quản trị' },
+                { title: 'Sao lưu CSDL', href: '{{ route('admin.dbbackups.index') }}', icon: 'bi-device-hdd-fill', group: 'Quản trị' },
+                { title: 'Xem trang chủ khảo sát (Public)', href: '{{ route('khao-sat.index') }}', icon: 'bi-globe2', group: 'Bên ngoài' }
+            ];
+
+            let selectedIdx = 0;
+
+            function renderCmdList(filterText) {
+                const q = (filterText || '').trim().toLowerCase();
+                const matched = items.filter(it => !q || it.title.toLowerCase().includes(q) || it.group.toLowerCase().includes(q));
+                selectedIdx = 0;
+                if (!matched.length) {
+                    list.innerHTML = '<div class="text-center text-muted py-4 small">Không tìm thấy mục phù hợp.</div>';
+                    return;
+                }
+                list.innerHTML = matched.map((it, idx) => `
+                    <a href="${it.href}" class="admin-cmdk-item ${idx === 0 ? 'is-selected' : ''}" data-cmdk-idx="${idx}">
+                        <span class="d-flex align-items-center gap-2.5 fw-semibold small">
+                            <i class="bi ${it.icon} text-primary"></i>
+                            <span>${it.title}</span>
+                        </span>
+                        <span class="badge bg-light text-secondary" style="font-size:0.7rem;">${it.group}</span>
+                    </a>
+                `).join('');
             }
 
-            acceptButton.addEventListener('click', function () {
-                localStorage.setItem('cookie_accepted', 'true');
-                cookieConsent.classList.remove('show'); // Bắt đầu hiệu ứng ẩn
-                setTimeout(() => cookieConsent.style.display = 'none', 500); // Ẩn hoàn toàn sau khi hiệu ứng kết thúc
+            function openCmdK() {
+                modal.classList.remove('d-none');
+                input.value = '';
+                renderCmdList('');
+                setTimeout(() => input.focus(), 20);
+            }
+
+            function closeCmdK() {
+                modal.classList.add('d-none');
+            }
+
+            if (trigger) trigger.addEventListener('click', openCmdK);
+            if (closeBtn) closeBtn.addEventListener('click', closeCmdK);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeCmdK(); });
+
+            input.addEventListener('input', () => renderCmdList(input.value));
+            input.addEventListener('keydown', (e) => {
+                const els = Array.from(list.querySelectorAll('.admin-cmdk-item'));
+                if (!els.length) return;
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    selectedIdx = (selectedIdx + 1) % els.length;
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    selectedIdx = (selectedIdx - 1 + els.length) % els.length;
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    els[selectedIdx]?.click();
+                    return;
+                }
+                els.forEach((el, i) => el.classList.toggle('is-selected', i === selectedIdx));
+                els[selectedIdx]?.scrollIntoView({ block: 'nearest' });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    modal.classList.contains('d-none') ? openCmdK() : closeCmdK();
+                } else if (e.key === 'Escape' && !modal.classList.contains('d-none')) {
+                    closeCmdK();
+                }
             });
         });
 
