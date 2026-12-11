@@ -24,8 +24,8 @@
             --bg-top: #eff6ff;
             --bg-bottom: #f8fafc;
             --grid-line: rgba(15, 23, 42, 0.045);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --card-border: rgba(15, 23, 42, 0.09);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-border: rgba(15, 23, 42, 0.1);
             --card-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.14);
             --text-primary: #0f172a;
             --text-secondary: #475569;
@@ -34,16 +34,16 @@
             --brand-hover: #1e40af;
             --brand-soft: rgba(37, 99, 235, 0.1);
             --brand-border: rgba(37, 99, 235, 0.24);
-            --surface-soft: rgba(241, 245, 249, 0.85);
-            --surface-border: rgba(148, 163, 184, 0.28);
-            --warn-bg: rgba(245, 158, 11, 0.1);
-            --warn-border: rgba(245, 158, 11, 0.28);
+            --surface-soft: rgba(241, 245, 249, 0.88);
+            --surface-border: rgba(148, 163, 184, 0.3);
+            --warn-bg: rgba(245, 158, 11, 0.12);
+            --warn-border: rgba(245, 158, 11, 0.3);
             --warn-text: #b45309;
-            --ok-bg: rgba(16, 185, 129, 0.1);
-            --ok-border: rgba(16, 185, 129, 0.28);
+            --ok-bg: rgba(16, 185, 129, 0.11);
+            --ok-border: rgba(16, 185, 129, 0.3);
             --ok-text: #047857;
-            --feedback-bg: rgba(239, 68, 68, 0.08);
-            --feedback-border: rgba(239, 68, 68, 0.24);
+            --feedback-bg: rgba(239, 68, 68, 0.09);
+            --feedback-border: rgba(239, 68, 68, 0.25);
             --feedback-text: #b91c1c;
         }
 
@@ -51,7 +51,7 @@
             --bg-top: #071327;
             --bg-bottom: #0b172a;
             --grid-line: rgba(148, 163, 184, 0.06);
-            --card-bg: rgba(15, 23, 42, 0.88);
+            --card-bg: rgba(15, 23, 42, 0.9);
             --card-border: rgba(148, 163, 184, 0.16);
             --card-shadow: 0 28px 70px -18px rgba(2, 6, 23, 0.72);
             --text-primary: #f8fafc;
@@ -59,15 +59,15 @@
             --text-muted: #94a3b8;
             --brand: #3b82f6;
             --brand-hover: #2563eb;
-            --brand-soft: rgba(59, 130, 246, 0.14);
+            --brand-soft: rgba(59, 130, 246, 0.15);
             --brand-border: rgba(96, 165, 250, 0.28);
-            --surface-soft: rgba(30, 41, 59, 0.72);
-            --surface-border: rgba(148, 163, 184, 0.2);
-            --warn-bg: rgba(245, 158, 11, 0.12);
-            --warn-border: rgba(251, 191, 36, 0.26);
+            --surface-soft: rgba(30, 41, 59, 0.74);
+            --surface-border: rgba(148, 163, 184, 0.22);
+            --warn-bg: rgba(245, 158, 11, 0.13);
+            --warn-border: rgba(251, 191, 36, 0.28);
             --warn-text: #fcd34d;
-            --ok-bg: rgba(16, 185, 129, 0.12);
-            --ok-border: rgba(52, 211, 153, 0.26);
+            --ok-bg: rgba(16, 185, 129, 0.13);
+            --ok-border: rgba(52, 211, 153, 0.28);
             --ok-text: #6ee7b7;
             --feedback-bg: rgba(239, 68, 68, 0.14);
             --feedback-border: rgba(248, 113, 113, 0.28);
@@ -167,6 +167,7 @@
             align-items: center;
             gap: 12px;
             min-width: 0;
+            flex: 1;
         }
 
         .brand-lockup img {
@@ -178,6 +179,7 @@
 
         .brand-meta {
             min-width: 0;
+            flex: 1;
         }
 
         .brand-kicker {
@@ -515,7 +517,7 @@
 
             <header class="card-topbar">
                 <div class="brand-lockup">
-                    <img src="/image/logo.png" alt="Logo Trường Đại học Sao Đỏ">
+                    <img id="brandLogo" src="/image/logo.png" alt="Logo Trường Đại học Sao Đỏ">
                     <div class="brand-meta">
                         <div class="brand-kicker">Đại học Sao Đỏ</div>
                         <div class="brand-title">Hệ thống khảo sát trực tuyến</div>
@@ -625,6 +627,7 @@
 
     <script>
         (function () {
+            const brandLogo = document.getElementById('brandLogo');
             const themeToggle = document.getElementById('offlineThemeToggle');
             const draftCard = document.getElementById('offline-draft-card');
             const draftTitle = document.getElementById('offline-draft-title');
@@ -635,6 +638,12 @@
             const retryFeedback = document.getElementById('retry-feedback');
             const retryFeedbackText = document.getElementById('retry-feedback-text');
             const networkState = document.getElementById('offline-network-state');
+
+            if (brandLogo) {
+                brandLogo.addEventListener('error', function () {
+                    brandLogo.hidden = true;
+                }, { once: true });
+            }
 
             if (themeToggle) {
                 themeToggle.addEventListener('click', function () {
@@ -648,13 +657,14 @@
             }
 
             if (goBackBtn) {
-                if (window.history.length <= 1) {
-                    goBackBtn.hidden = true;
-                } else {
-                    goBackBtn.addEventListener('click', function () {
+                goBackBtn.addEventListener('click', function () {
+                    const hasReferrer = Boolean(document.referrer && new URL(document.referrer).origin === window.location.origin);
+                    if (window.history.length > 1 && hasReferrer) {
                         window.history.back();
-                    });
-                }
+                    } else {
+                        window.location.assign('/');
+                    }
+                });
             }
 
             function inspectLocalDrafts() {
@@ -698,7 +708,12 @@
             let checking = false;
 
             function getRecoveryTarget() {
-                return window.location.pathname === '/offline.html' ? '/' : window.location.href;
+                const url = new URL(window.location.href);
+                if (url.pathname === '/offline.html') {
+                    return '/';
+                }
+                url.searchParams.set('_reconnect', String(Date.now()));
+                return url.toString();
             }
 
             function setFeedback(message) {
@@ -712,28 +727,47 @@
                 retryFeedback.classList.remove('is-visible');
             }
 
+            async function probeServer(targetUrl, signal) {
+                const headRes = await fetch(targetUrl, {
+                    method: 'HEAD',
+                    cache: 'no-store',
+                    signal: signal
+                });
+
+                if (headRes.status === 405) {
+                    return fetch(targetUrl, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        signal: signal
+                    });
+                }
+
+                return headRes;
+            }
+
             async function attemptReconnect() {
                 if (checking || !retryBtn || !retryBtnLabel) return;
 
                 checking = true;
                 clearFeedback();
                 retryBtn.disabled = true;
+                retryBtn.setAttribute('aria-busy', 'true');
                 retryBtn.classList.add('is-loading');
                 retryBtnLabel.textContent = 'Đang kiểm tra kết nối...';
                 if (networkState) networkState.textContent = 'Trạng thái: Đang kiểm tra...';
 
                 const targetUrl = getRecoveryTarget();
                 const controller = typeof AbortController === 'function' ? new AbortController() : null;
-                const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 4000) : null;
+                const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 4500) : null;
 
                 try {
-                    await fetch(targetUrl, {
-                        method: 'HEAD',
-                        cache: 'no-store',
-                        signal: controller ? controller.signal : undefined
-                    });
-
+                    const response = await probeServer(targetUrl, controller ? controller.signal : undefined);
                     if (timeoutId) clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status);
+                    }
+
                     if (networkState) networkState.textContent = 'Trạng thái: Đã kết nối';
 
                     if (window.location.pathname === '/offline.html') {
@@ -745,6 +779,7 @@
                     if (timeoutId) clearTimeout(timeoutId);
                     checking = false;
                     retryBtn.disabled = false;
+                    retryBtn.removeAttribute('aria-busy');
                     retryBtn.classList.remove('is-loading');
                     retryBtnLabel.textContent = 'Thử kết nối lại';
                     if (networkState) networkState.textContent = 'Trạng thái: Ngoại tuyến';
